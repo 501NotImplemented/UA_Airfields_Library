@@ -1,13 +1,15 @@
 # UA_Airfields_Library
 
-Object library for Ukrainian airfields in **X-Plane 12**: static aircraft, airfield vehicles, radars, buildings, fences, navigation aids, signs and more.
+Object library for Ukrainian airfields in **X-Plane 12** and **Microsoft Flight Simulator 2024**: static aircraft, airfield vehicles, radars, buildings, fences, navigation aids, signs and more.
 Most objects also suit other airfields of the former Soviet Union and Eastern Europe.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue) ![X-Plane 12](https://img.shields.io/badge/X--Plane-12-informational)
+![Version](https://img.shields.io/badge/version-1.0.0-blue) ![X-Plane 12](https://img.shields.io/badge/X--Plane-12-informational) ![MSFS 2024](https://img.shields.io/badge/MSFS-2024-informational)
 
-> **Note:** the pictures here are Blender renders. The assets have not all been checked inside the simulator yet, so please report anything that looks wrong in [Issues](https://github.com/501NotImplemented/UA_Airfields_Library/issues).
+> **Note:** the pictures here are Blender renders. The assets have not all been checked inside the simulators yet, so please report anything that looks wrong in [Issues](https://github.com/501NotImplemented/UA_Airfields_Library/issues).
 
 ## Install
+
+### X-Plane 12
 
 1. Download `UA_Airfields_Library_<version>.zip` from the [latest release](https://github.com/501NotImplemented/UA_Airfields_Library/releases/latest) (2.1 GB, about 3.3 GB unpacked).
 2. Unpack the `UA_Airfields_Library` folder into `X-Plane 12/Custom Scenery`.
@@ -15,12 +17,37 @@ Most objects also suit other airfields of the former Soviet Union and Eastern Eu
 
 If you clone the repository instead, `_src` and `docs` are not needed in the simulator.
 
+### MSFS 2024
+
+The library is split into four packages. Each works on its own, so take only what you or the scenery you use need. All are in the [latest release](https://github.com/501NotImplemented/UA_Airfields_Library/releases/latest).
+
+| Package | Contents | Download | Unpacked |
+|---|---|---|---|
+| `airfield` | buildings, fences, masts, signs, navigation aids, apron equipment, pavement | 0.2 GB | 0.5 GB |
+| `vehicles` | vehicles, radars, ground support equipment | 0.6 GB | 1.3 GB |
+| `aircraft-transport` | airliners, transports, helicopters, aeroclub aircraft | 0.5 GB | 1.7 GB |
+| `aircraft-combat` | combat, naval and training aircraft | 0.5 GB | 1.4 GB |
+
+1. Download `UA_Airfields_Library_MSFS2024_<package>_<version>.zip`.
+2. Unpack the `uaairfields-library-<package>` folder into the MSFS 2024 `Community` folder.
+3. Restart the simulator. To update, replace the whole folder.
+
+The packages only add models: nothing appears at an airport until a scenery places them.
+
 ## Use in your scenery
+
+**X-Plane 12**
 
 - In World Editor (WED) the assets are in the library list under `ua_airfields`.
 - Tell your users to install this library, version 1.0.0 or newer. Please link to it instead of copying files into your package.
 - Do not submit sceneries that use it to the X-Plane Scenery Gateway: only the default X-Plane library is accepted there.
 - At heading 0 aircraft and vehicles face north. Signs, boards and most buildings face south.
+
+**MSFS 2024**
+
+- The models are named `uaaf_<category>_<name>`. `models.csv` in each package lists names and GUIDs, and the GUIDs stay the same in later versions.
+- Tell your users which of the four packages your scenery needs.
+- Fences come as separate panel models, and ground parts of some objects as separate `_ground` models. Windsocks and flags do not move.
 
 From version 1.0.0 on, published paths stay, and an asset keeps its origin, size and direction. A different shape gets a new name.
 
