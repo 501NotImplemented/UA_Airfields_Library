@@ -9,11 +9,11 @@ Most objects also suit other airfields of the former Soviet Union and Eastern Eu
 
 ## Install
 
-1. Download the repository: **Code > Download ZIP**, or `git clone` it. It takes about 3.3 GB unpacked.
-2. Put the folder into `X-Plane 12/Custom Scenery` and name it `UA_Airfields_Library`.
+1. Download `UA_Airfields_Library_<version>.zip` from the [latest release](https://github.com/501NotImplemented/UA_Airfields_Library/releases/latest) (2.1 GB, about 3.3 GB unpacked).
+2. Unpack the `UA_Airfields_Library` folder into `X-Plane 12/Custom Scenery`.
 3. Restart X-Plane. To update, replace the whole folder.
 
-`_src` and `docs` are not needed in the simulator and may be deleted.
+If you clone the repository instead, `_src` and `docs` are not needed in the simulator.
 
 ## Use in your scenery
 

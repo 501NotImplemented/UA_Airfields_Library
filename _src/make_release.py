@@ -104,7 +104,8 @@ def pack():
     with zipfile.ZipFile(out, 'w') as z:
         for p in list(PACK) + [os.path.relpath(f, ROOT) for d in ('objects', 'textures') for f in sorted(glob.glob(os.path.join(ROOT, d, '**', '*'), recursive=True)) if os.path.isfile(f)]:
             src = os.path.join(SRC, 'releases', 'README_package.md') if p == 'README.md' else os.path.join(ROOT, p)
-            z.write(src, 'UA_Airfields_Library/' + p.replace('\\', '/'), zipfile.ZIP_STORED if p.endswith('.png') else zipfile.ZIP_DEFLATED, None if p.endswith('.png') else 5); n += 1
+            z.write(src, 'UA_Airfields_Library/' + p.replace('\\', '/'), zipfile.ZIP_STORED if p.endswith('.png') else zipfile.ZIP_DEFLATED, None if p.endswith('.png') else 9); n += 1
+    if os.path.getsize(out) >= 2 ** 31: raise SystemExit('архів завеликий для GitHub Releases: має бути < 2 ГіБ')
     print(out, 'файлів', n, 'ГБ %.2f' % (os.path.getsize(out) / 1e9))
 
 
