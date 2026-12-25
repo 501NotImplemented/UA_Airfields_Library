@@ -1,0 +1,4 @@
+_src/_tmp/
+__pycache__/
+*.zip
+*.blend1

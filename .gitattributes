@@ -1,0 +1,6 @@
+* text=auto
+*.obj text eol=lf
+*.fac text eol=lf
+*.pol text eol=lf
+*.py text eol=lf
+*.png binary

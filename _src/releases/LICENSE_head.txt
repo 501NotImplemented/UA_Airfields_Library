@@ -1,0 +1,12 @@
+UA_Airfields_Library - licence
+
+1. Assets derived from third-party models are listed in CREDITS.md. They keep the licence stated there
+   (CC BY 4.0, CC BY 3.0 or CC0 1.0). Keep CREDITS.md with every copy.
+2. Everything else in this library was made by 501NotImplemented and is covered by the
+   GNU General Public License, version 3, printed below, as is the source repository.
+
+Sceneries may refer to the ua_airfields/... paths and ask users to install this library separately.
+Do not copy the assets into a scenery package without the matching credits.
+
+================================================================================
+
