@@ -1,0 +1,11 @@
+A
+850
+DRAPED_POLYGON
+
+# Плити ПАГ 6 x 2 м, рівні; довга сторона плити вздовж курсу полігона
+TEXTURE ../../textures/pag_slabs_new.png
+TEXTURE_NORMAL 1.0 ../../textures/pag_slabs_new_NML.png
+NORMAL_METALNESS
+SCALE 18.0 18.0
+LAYER_GROUP taxiways 1
+SURFACE concrete

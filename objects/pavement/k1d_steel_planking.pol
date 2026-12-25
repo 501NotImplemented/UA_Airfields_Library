@@ -1,0 +1,10 @@
+A
+850
+DRAPED_POLYGON
+
+# Soviet perforated steel airfield planking (K-1D-like), olive paint
+TEXTURE ../../textures/k1d_steel_planking.png
+TEXTURE_NORMAL 1.0 ../../textures/k1d_steel_planking_NML.png
+SCALE 3.0 3.0
+LAYER_GROUP TAXIWAYS 1
+SURFACE concrete

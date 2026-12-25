@@ -1,0 +1,11 @@
+A
+850
+DRAPED_POLYGON
+
+# Бруківка-мікс 0.2 x 0.1 м; довга сторона каменю поперек курсу полігона (heading = напрям доріжки)
+TEXTURE ../../textures/pavers_mixed.png
+TEXTURE_NORMAL 1.0 ../../textures/pavers_mixed_NML.png
+NORMAL_METALNESS
+SCALE 3.2 3.2
+LAYER_GROUP taxiways 1
+SURFACE concrete

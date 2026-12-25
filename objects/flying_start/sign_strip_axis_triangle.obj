@@ -1,0 +1,24 @@
+I
+800
+OBJ
+
+TEXTURE	../../textures/runway_signs.png
+TEXTURE_NORMAL	../../textures/runway_signs_NML.png
+NORMAL_METALNESS
+TEXTURE_DRAPED	../../textures/runway_signs.png
+TEXTURE_DRAPED_NORMAL	1 ../../textures/runway_signs_NML.png
+ATTR_LOD_draped	3000
+ATTR_layer_group_draped	markings	1
+POINT_COUNTS	3	0	0	3
+
+VT	-1.5	0	0.866	0	1	0	0.564	0.5059
+VT	0	0	-1.7321	0	1	0	0.625	0.7441
+VT	1.5	0	0.866	0	1	0	0.686	0.5059
+
+IDX	0
+IDX	1
+IDX	2
+
+ATTR_LOD	0	3000
+ATTR_draped
+TRIS	0	3

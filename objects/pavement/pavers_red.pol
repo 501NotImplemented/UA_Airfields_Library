@@ -1,0 +1,11 @@
+A
+850
+DRAPED_POLYGON
+
+# Бруківка 0.2 x 0.1 м, перев'язка зі зсувом; довга сторона каменю вздовж курсу полігона
+TEXTURE ../../textures/pavers_red.png
+TEXTURE_NORMAL 1.0 ../../textures/pavers_plain_NML.png
+NORMAL_METALNESS
+SCALE 3.2 3.2
+LAYER_GROUP taxiways -1
+SURFACE concrete

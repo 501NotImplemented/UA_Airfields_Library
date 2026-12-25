@@ -1,0 +1,22 @@
+I
+800
+OBJ
+
+TEXTURE_DRAPED	../../textures/stand_numbers_large.png
+ATTR_layer_group_draped	markings	1
+POINT_COUNTS	4	0	0	6
+
+VT	1.2	0	-1.5	0	1	0	0.37402	0.68555
+VT	1.2	0	1.5	0	1	0	0.37402	0.37695
+VT	-1.2	0	1.5	0	1	0	0.25098	0.37695
+VT	-1.2	0	-1.5	0	1	0	0.25098	0.68555
+
+IDX	0
+IDX	1
+IDX	2
+IDX	0
+IDX	2
+IDX	3
+
+ATTR_draped
+TRIS	0 6
