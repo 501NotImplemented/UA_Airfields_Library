@@ -18,7 +18,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <tr>
 <td align="center" valign="top" width="25%"><a name="blanik_white"></a><img src="../previews/aircraft/blanik_white.jpg" width="200" alt="LET L-13 Blanik glider, white"><br><b>LET L-13 Blanik glider, white</b><br><code>blanik_white</code><br>15.8 x 8.48 x 3.33 m</td>
 <td align="center" valign="top" width="25%"><a name="glider_trailer"></a><img src="../previews/aircraft/glider_trailer.jpg" width="200" alt="Glider trailer"><br><b>Glider trailer</b><br><code>glider_trailer</code><br>2 x 10.6 x 2.55 m</td>
-<td align="center" valign="top" width="25%"><a name="pzl101_gawron"></a><img src="../previews/aircraft/pzl101_gawron.jpg" width="200" alt="PZL-101 Gawron, gawron"><br><b>PZL-101 Gawron, gawron</b><br><code>pzl101_gawron</code><br>12.7 x 9 x 3.09 m</td>
+<td align="center" valign="top" width="25%"><a name="pzl101_gawron"></a><img src="../previews/aircraft/pzl101_gawron.jpg" width="200" alt="PZL-101 Gawron"><br><b>PZL-101 Gawron</b><br><code>pzl101_gawron</code><br>12.7 x 9 x 3.09 m</td>
 <td align="center" valign="top" width="25%"><a name="trike_blue"></a><img src="../previews/aircraft/trike_blue.jpg" width="200" alt="Weight-shift trike, blue"><br><b>Weight-shift trike, blue</b><br><code>trike_blue</code><br>10 x 3.91 x 4.14 m</td>
 </tr>
 <tr>
