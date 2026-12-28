@@ -16,17 +16,25 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 import make_su17_variants as V
+import su27_shape
 from library_paths import LIBRARY, object_path, texture_path
-from make_su17_variants import KV, N, PNG, STRIP, box, cloud, img, line, mesh, nml, parts, quad, squeeze, surf, tidy
+from make_su17_variants import KV, N, PNG, STRIP, box, cloud, line, mesh, nml, parts, quad, squeeze, surf, tidy
 from xpobj import write_obj8
 
-SW = {k: (3800 + (i % 2) * 140, 3092 + (i // 2) * 140, 120, 120) for i, k in enumerate(('tub', 'dash', 'black', 'metal', 'cloth', 'belt', 'paint', 'green', 'lens', 'white', 'red', 'low'))}
+SW = {k: (3800 + (i % 2) * 140, 3092 + (i // 2) * 140, 120, 120) for i, k in enumerate(('tub', 'dash', 'black', 'metal', 'cloth', 'belt', 'paint', 'green', 'lens', 'white', 'red', 'low', 'leg', 'dark'))}
 rng = np.random.default_rng(27)
+
+
+BASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '_tmp', 'bases')           # вихід make_su27.py і make_mig21.py до make_single_canopies.py (той переписує su27_*, mig21_*)
+
+
+def base_path(*p): q = os.path.join(BASES, *p); return q if os.path.exists(q) else os.path.join(LIBRARY, *p)
+def img(name): return np.array(Image.open(base_path('textures', name)).convert('RGBA'))
 
 
 def load(name):
     V_, I, S = [], [], []
-    for l in open(os.path.join(LIBRARY, 'objects/aircraft/%s.obj' % name), encoding='utf-8'):
+    for l in open(base_path('objects', 'aircraft', '%s.obj' % name), encoding='utf-8'):
         if l.startswith('VT'): V_.append([float(q) for q in l.split()[1:9]])
         elif l.startswith('IDX'): I += [int(q) for q in l.split()[1:]]
         elif l.startswith('TRIS'): S.append([int(q) for q in l.split()[1:3]])
@@ -191,12 +199,12 @@ def build(S):
             t = V_WARN((yy - dy) / sz, (PZ - dz) / sz); col = np.where((t[..., 3:] > 0) & (tt < .4)[..., None] | (t[..., 3:] > 0) & (tt > .6)[..., None], t[..., :3], col)
         e = np.clip(1 - np.abs(g + .007) / .007, 0, 1)[..., None]; col = col * (1 - e * .75) + np.array((38, 40, 40), np.float32) * e * .75; gc = np.array((150, 168, 176), np.float32) * (1 + .10 * np.clip((PZ - H.zs(yy) - .3) / .3, -1, 1))[..., None]; m = al[..., None]; col = col * (1 - m) + gc * m; A = 255 - al * (255 - 46)
         out = np.zeros((N, N, 4), np.uint8); out[..., :3] = (70, 72, 70); out[..., 3] = 255; out[:int(N * KV)] = cv2.resize(t0, (N, int(N * KV)), interpolation=cv2.INTER_AREA); out[r - 12:r + Q + 12, x - 12:x + W + 12] = pad(np.dstack([col, A])).clip(0, 255)
-        for k, q in dict(tub=S.get('tubc', (96, 128, 132)), dash=(58, 66, 68), black=(27, 28, 29), metal=(120, 124, 126), cloth=(62, 72, 56), belt=(150, 142, 118), paint=paint, green=S.get('belly', {}).get(v, (58, 104, 70)), lens=(30, 38, 48), white=(196, 200, 198), red=(168, 40, 34), low=(48, 52, 54)).items(): a, b, w, h = SW[k]; out[b - 8:b + h + 8, a - 8:a + w + 8, :3] = (np.array(q) * (1 + rng.normal(0, .035, (h + 16, w + 16, 1)))).clip(0, 255)
+        for k, q in dict(tub=S.get('tubc', (96, 128, 132)), dash=(58, 66, 68), black=(27, 28, 29), metal=(120, 124, 126), cloth=(62, 72, 56), belt=(150, 142, 118), paint=paint, green=S.get('belly', {}).get(v, (58, 104, 70)), lens=(30, 38, 48), white=(196, 200, 198), red=(168, 40, 34), low=(48, 52, 54), leg=(158, 171, 172), dark=(92, 96, 100)).items(): a, b, w, h = SW[k]; out[b - 8:b + h + 8, a - 8:a + w + 8, :3] = (np.array(q) * (1 + rng.normal(0, .035, (h + 16, w + 16, 1)))).clip(0, 255)
         a, b, w, h = SW['dash']
         for i in range(5):
             for j in range(3): o = (a + 14 + i * 23, b + 22 + j * 30); cv2.circle(out, o, 10, (16, 17, 18, 255), -1, cv2.LINE_AA); cv2.circle(out, o, 10, (128, 132, 128, 255), 1, cv2.LINE_AA); cv2.line(out, o, (o[0] + 4, o[1] - 6), (212, 212, 200, 255), 1, cv2.LINE_AA)
         a, b, w, h = SW['tub']; cv2.line(out, (a, b + 60), (a + w, b + 60), (60, 80, 84, 255), 2); S.get('grille', True) and [cv2.rectangle(out, (a + 8 + i * 38, b + 70), (a + 36 + i * 38, b + 104), (52, 58, 60, 255), -1) for i in range(3)]
-        Image.fromarray(out).save(texture_path('%s_%s.png' % (S['name'], v)), compress_level=PNG); L0, L1 = S['lod']; n2, bl, f2, fb = map(tidy, (near2, np.concatenate([inn, can]), far2, canf)); print('  ', v, len(n2) + len(bl), len(f2) + len(fb))
+        Image.fromarray(out).save(texture_path('%s_%s.png' % (S['name'], v)), compress_level=PNG); L0, L1 = S['lod']; n2, bl, f2, fb = map(tidy, map(S.get('post', lambda T: T), (near2, np.concatenate([inn, can]), far2, canf))); print('  ', v, len(n2) + len(bl), len(f2) + len(fb))
         lod = lambda p, q, o, w_: (p, q, [(mesh(o), ['ATTR_no_blend\t0.5']), (mesh(w_), ['ATTR_blend'])]); write_obj8(object_path('aircraft/%s_%s.obj' % (S['name'], v)), [lod(0, L0, n2, bl), lod(L0, L1, f2, fb)], '../../textures/%s_%s.png' % (S['name'], v), '../../textures/%s_NML.png' % S['name'])
 
 
@@ -262,7 +270,7 @@ def su27_extra(H, near):
     return [(False, np.concatenate(o))]
 
 
-SU27UB = dict(name='su27ub', base='su27_blue', base_nml='su27_NML.png', lod=(250, 3500), y=(7.25, 1.4), xm=1.25, old=(3.7, 7.35, 2.5),
+SU27UB = dict(name='su27ub', pre=su27_shape.shape(V, SW, clip), base='su27_blue', base_nml='su27_NML.png', lod=(250, 3500), y=(7.25, 1.4), xm=1.25, old=(3.7, 7.35, 2.5),
               zb=[(7.25, 2.95), (6.5, 2.97), (4.7, 3.02), (3.0, 3.10), (1.4, 3.10)], top=[(7.25, 3.15), (6.95, 3.24), (6.52, 3.50), (6.08, 3.73), (5.5, 3.96), (4.98, 4.11), (4.32, 4.20), (3.71, 4.21), (3.22, 4.14), (2.52, 3.96), (1.8, 3.74), (1.4, 3.65)],
               sill=[(7.25, 3.05), (6.95, 3.10), (6.03, 3.24), (4.89, 3.49), (3.86, 3.72), (3.5, 3.76), (2.9, 3.70), (2.2, 3.52), (1.4, 3.36)], ws=[(7.25, .20), (6.95, .24), (6.5, .35), (6.03, .415), (5.4, .45), (4.8, .465), (3.6, .47), (2.9, .45), (2.2, .42), (1.4, .4)],
               blend=[(7.25, 1), (7.0, .0), (3.0, 0), (1.5, 1), (1.4, 1)], glass=(7.0, 3.4), mask=su27_mask, lines=su27_lines, frames=(6.2, 5.4, 4.6, 3.8, 3.0, 2.2), fix=su27_fix, extra=su27_extra, tub=(7.01, 3.42, 2.62),
@@ -270,11 +278,12 @@ SU27UB = dict(name='su27ub', base='su27_blue', base_nml='su27_NML.png', lod=(250
               liv={'blue': ('su27_blue', [(128, 147, 166), (60, 106, 168), (112, 121, 128)], -.42, (128, 147, 166), (92, 108, 124)), 'pixel': ('su27_pixel', [(48, 98, 174), (92, 154, 206), (140, 150, 158)], .10, (92, 154, 206), (84, 128, 166))})
 
 # ------------------------------------------------------------------ МіГ-21УМ
-def mig21_pre(T):
+def mig21_pre(T, um=True):
     """планер основи видовжено (13,3 м від губи до сопла замість 12,3) і шасі стоїть зарано: довжина x 0,925, крило без змін, стійки назад, конус глибше, без ГШ-23"""
     T = T.copy(); P = T[..., :3]; x, y, z = np.abs(P[..., 0]), P[..., 1].copy(), P[..., 2]; all_ = lambda m: m.all(1)
     gun = all_((x < .085) & (y > 1.5) & (y < 2.5) & (z < .84)); leg = all_((x < .135) & (z < 1.07) & (y > 4.5) & (y < 5.4)); door = all_((x > .14) & (x < .32) & (z < 1.07) & (y > 4.5)); main = all_((x > .78) & (x < 1.55) & (z < 1.35) & (y > -.45) & (y < .6)); rods = all_((x > .57) & (x < 1.12) & (z > 1.08) & (z < 1.38) & (y > -.06) & (y < .27)) & (P[..., 2].max(1) - P[..., 2].min(1) + P[..., 1].max(1) - P[..., 1].min(1) < .45); cone = all_((x < .36) & (y > 4.7) & (z < 1.93) & (np.hypot(P[..., 0], z - 1.57) < .37))
     w = np.clip((x - .62) / .15, 0, 1) * (z > .95) * (z < 2) * (y < 2.4) * (y > -3.6); Y = y * (.925 + .075 * w); Y[leg] = y[leg] - 4.95 + 3.67; Y[door] = y[door] * .925 - .42; main |= rods; Y[main] = y[main] - .05 - 1.28; Y[cone] = y[cone] * .925 - .42; T[..., 1] = Y; T[door, :, 2] = 1.06 - (1.06 - z[door]) * .52
+    if not um: return T[~door]
     fin = (x < .14) & (z > 3.86) & (Y < -4); TE = np.interp(z, (3.86, 4.2), (-6.93, -7.12)); a, b = np.interp(z, (3.87, 4.2), (-5.18, -6.48)), np.interp(z, (3.87, 4.2), (-5.18, -5.92)); T[..., 1] = np.where(fin, TE + (Y - TE) * (b - TE) / (a - TE), Y)
     keel = all_((x < .10) & (z < 1.22) & (y < -2.4)) & (z.min(1) < .97); return T[~gun & ~keel & ~door]
 
@@ -302,6 +311,12 @@ def mig21_extra(H, near):
     """перископ інструктора на другій стулці, ручки й петлі ліхтарів, ножова антена на гаргроті"""
     B, M, W = SW['black'], SW['metal'], SW['paint']; zt = float(H.top(1.82)); o = [plate([(1.98, zt - .02), (2.03, zt + .10), (1.97, zt + .13), (1.72, zt + .02), (1.70, zt - .02)], 0, .13, W), plate([(2.0, zt + .015), (2.035, zt + .095), (2.03, zt + .10), (1.99, zt + .015)], 0, .10, SW['lens']),
          plate([(-1.88, 2.66), (-2.10, 3.02), (-2.18, 3.02), (-2.05, 2.66)], 0, .025, W), plate([(-2.85, 1.10), (-2.88, .90), (-3.0, .77), (-3.25, .69), (-3.6, .69), (-4.8, .87), (-5.7, 1.05), (-5.72, 1.22), (-4.2, 1.20)], 0, .045, W), cone([(-6.98, .006), (-7.18, .046), (-7.41, .060), (-7.58, .058), (-7.72, .044), (-7.84, .012)], 4.11, W), plate([(-6.44, 3.585), (-6.46, 3.64), (-6.955, 3.64), (-6.925, 3.585)], 0, .008, W)]      # обтічник на кілі; закладка щілини над кермом
+    return [(False, np.concatenate(o + mig21_doors(H) + [box(-.03, .03, .60, .72, 2.74, 2.80, W)] + mig21_latches(H, (2.95, 2.45, 1.75, 1.25), (2.65, 1.5))))]
+
+
+def mig21_doors(H):
+    """стулки ніш основних коліс і носової стійки та днища ніш"""
+    M = SW['metal']; o = []
     for s in (1, -1):                                                                          # стулки ніш основних коліс, відкриті вниз
         q = plate([(.03, 1.14), (.03, .66), (-.04, .58), (-.80, .58), (-.87, .66), (-.87, 1.14)], .50, .03, M, .10); q = np.concatenate([q] + [plate([(a + .02, 1.10), (a + .02, .62), (a - .02, .62), (a - .02, 1.10)], .47, .03, SW['low'], .10) for a in (-.12, -.42, -.72)])
         q = np.concatenate([q, plate([(4.50, 1.05), (4.44, .80), (3.60, .80), (3.54, 1.04)], .19, .022, SW['green'], .50)])      # носова стулка
@@ -309,11 +324,16 @@ def mig21_extra(H, near):
         o.append(q); G = [(3.45, .95, 1.03), (4.0, .955, 1.05), (4.4, .965, 1.065), (4.7, .975, 1.085), (5.0, .99, 1.10), (5.2, 1.01, 1.12), (5.4, 1.025, 1.14), (5.6, 1.045, 1.165), (5.8, 1.07, 1.195)]
         for a, b in zip(G, G[1:]): o.append(lit([(s * .10, a[0], a[1] + .004), (s * .34, a[0], a[2] + .004), (s * .34, b[0], b[2] + .004), (s * .10, b[0], b[1] + .004)], SW['green' if a[0] > 4.45 else 'low'], (0, 0, -1)))      # днище попереду зсунутої стулки
     for d, z in ((-1, 1.15), (1, 1.155)): o.append(lit([(-.30, 3.72, z), (.30, 3.72, z), (.30, 5.25, z), (-.30, 5.25, z)], SW['low'], (0, 0, d)))
-    o += [ box(-.03, .03, .60, .72, 2.74, 2.80, W)]
-    for y in (2.95, 2.45, 1.75, 1.25):
+    return o
+
+
+def mig21_latches(H, right, left):
+    """петлі ліхтаря праворуч і ручки ліворуч"""
+    M = SW['metal']; o = []
+    for y in right:
         o.append(box(H.ws(y) - .01, H.ws(y) + .025, y - .05, y + .05, H.zs(y) - .06, H.zs(y) - .02, M))
-    for y in (2.65, 1.5): o.append(box(-H.ws(y) - .03, -H.ws(y) + .01, y - .07, y + .07, H.zs(y) - .055, H.zs(y) - .03, M))
-    return [(False, np.concatenate(o))]
+    for y in left: o.append(box(-H.ws(y) - .03, -H.ws(y) + .01, y - .07, y + .07, H.zs(y) - .055, H.zs(y) - .03, M))
+    return o
 
 
 MIG21UM = dict(name='mig21um', base='mig21_camo', base_nml='mig21_NML.png', lod=(220, 3500), pre=mig21_pre, y=(4.55, -.4), xm=.55, repaint=mig21_repaint, belly=dict(camo=(143, 154, 161), metal=(101, 105, 109)), old=(2.1, 4.45, 1.55),
@@ -326,8 +346,8 @@ MIG21UM = dict(name='mig21um', base='mig21_camo', base_nml='mig21_NML.png', lod=
 def su25_dz(y): return .065 * (y + .56) + .19
 
 
-def su25_pre(T):
-    """стоянкове положення з фото: планер піднято носом на 3,7° (стійки довші), кіль спарки вищий на 0,5 м"""
+def su25_pre(T, ub=True):
+    """стоянкове положення з фото: планер піднято носом на 3,7° (стійки довші), кіль спарки вищий на 0,5 м; ub=False - кіль одномісного за кресленням"""
     T = T.copy(); c = parts(T); z0 = T[..., 2].copy(); dz = su25_dz(T[..., 1])
     for i in np.unique(c):
         m = c == i; q = z0[m]; lo, hi = q.min(), q.max(); w = np.ones_like(q)
@@ -336,8 +356,11 @@ def su25_pre(T):
             w = np.clip((q - .45) / .37, 0, 1)                                                     # стійки тягнуться до днища
             if hi > 1.5: k = (T[m][..., 1] > 3.3) & (q < .80); q = np.where(k, .80 - (.80 - q) * .35, q); w = np.where(k, 1, w)      # стулка носової ніші коротша
         T[m, :, 2] = q + dz[m] * w
-    x, y, z = np.abs(T[..., 0]), T[..., 1], T[..., 2]; f = (x.max(1) < .30) & (y.max(1) < -2.6); q = T[f]; h = q[..., 2]; q[..., 2] = np.where(h > 4.85, h + .508, np.where(h > 2.75, 2.75 + (h - 2.75) * 1.242, h)); T[f] = q      # верхівка кіля лишається рідної висоти
-    f = (np.abs(T[..., 0]) < .5) & (T[..., 1] < -2.) & (T[..., 2] > 2.5); e = np.clip((T[..., 1] + 4.8) / 2.4, 0, 1); T[..., 2] += f * .16 * e * e * (3 - 2 * e) * np.clip((T[..., 2] - 2.5) / .2, 0, 1)      # гаргрот прямо сходить до кіля
+    if ub:
+        x, y, z = np.abs(T[..., 0]), T[..., 1], T[..., 2]; f = (x.max(1) < .30) & (y.max(1) < -2.6); q = T[f]; h = q[..., 2]; q[..., 2] = np.where(h > 4.85, h + .508, np.where(h > 2.75, 2.75 + (h - 2.75) * 1.242, h)); T[f] = q      # верхівка кіля лишається рідної висоти
+        f = (np.abs(T[..., 0]) < .5) & (T[..., 1] < -2.) & (T[..., 2] > 2.5); e = np.clip((T[..., 1] + 4.8) / 2.4, 0, 1); T[..., 2] += f * .16 * e * e * (3 - 2 * e) * np.clip((T[..., 2] - 2.5) / .2, 0, 1)      # гаргрот прямо сходить до кіля
+    else:                                                                                      # кіль джерела на 0,47 м вищий: верх сходить уздовж передньої кромки
+        f = (np.abs(T[..., 0]).max(1) < .30) & (T[..., 1].max(1) < -2.6); q = T[f]; w = np.clip((q[..., 2] - 2.75) / 1.25, 0, 1); q[..., 2] -= .47 * w; q[..., 1] += .38 * w; T[f] = q
     P = T[..., :3]; drop = np.zeros(len(T), bool)
     for i in np.unique(c):
         m = c == i; q = P[m]; lo, hi = q.reshape(-1, 3).min(0), q.reshape(-1, 3).max(0); ax = np.abs(q[..., 0]).min()
@@ -368,13 +391,17 @@ def su25_extra(H, near):
     M, W = SW['metal'], SW['paint']; t = lambda y: float(H.top(y)); o = [rod((0, -.38, t(-.38) - .03), (0, -.56, t(-.5) + .27), .016, W), box(-.09, .09, 1.62, 1.98, t(1.8) - .05, t(1.8) + .03, W)]
     for y in (3.9, 3.35, 2.25, 1.95):
         for s in (1, -1): o.append(box(min(s * (H.ws(y) - .03), s * (H.ws(y) + .016)), max(s * (H.ws(y) - .03), s * (H.ws(y) + .016)), y - .06, y + .06, H.zs(y) - .062, H.zs(y) - .038, W))
-    G = SW['green']; o.append(plate([(3.46, 1.32), (3.06, 1.32), (3.10, .92), (3.42, .92)], -.21, .02, G)); zc = lambda y, x: 1.30 + (y - 3.38) * .05 + .10 * x * x      # мала стулка біля стійки, закрита ніша
-    X = np.linspace(-.5, .5, 9); o += [lit([(a, 3.38, zc(3.38, a)), (b, 3.38, zc(3.38, b)), (b, 4.62, zc(4.62, b)), (a, 4.62, zc(4.62, a))], G, (0, 0, -1)) for a, b in zip(X, X[1:])]
+    return [(False, np.concatenate(o + su25_common([(-5.40, 3.2), (-6.0, 3.2), (-6.0, 5.45), (-5.40, 5.45)]))), (True, su25_lid(near))]
+
+
+def su25_common(rudder):
+    """закриті стулки носової ніші, складені гальмівні щитки, лист у щілинах керма"""
+    o = []; W = SW['paint']; G = SW['green']; o.append(plate([(3.46, 1.32), (3.06, 1.32), (3.10, .92), (3.42, .92)], -.21, .02, G)); zc = lambda y, x: 1.303 + (y - 3.38) * .047 + float(np.interp(abs(x), (0, .35, .4, .5), (0, .004, .014, .075)))      # мала стулка біля стійки, закрита ніша
+    X = (-.5, -.45, -.4, -.35, -.2, 0, .2, .35, .4, .45, .5); o += [lit([(a, 3.38, zc(3.38, a)), (b, 3.38, zc(3.38, b)), (b, 4.62, zc(4.62, b)), (a, 4.62, zc(4.62, a))], G, (0, 0, -1)) for a, b in zip(X, X[1:])]
     for s in (1, -1):                                                                        # складені гальмівні щитки - хвіст гондол на кінцівках крила
         A = [(s * x, -1.82, z) for x, z in ((6.69, 2.0), (6.73, 1.945), (7.11, 1.945), (7.15, 2.0), (7.15, 2.12), (7.10, 2.168), (6.74, 2.168), (6.69, 2.12))]; B = [(s * x, -2.60, z) for x, z in ((6.69, 2.012), (6.73, 2.005), (7.11, 2.005), (7.15, 2.012), (7.15, 2.032), (7.11, 2.04), (6.73, 2.04), (6.69, 2.032))]
         o += [lit([A[i], A[(i + 1) % 8], B[(i + 1) % 8], B[i]], G if i in (0, 1, 2) else W, np.mean([A[i], A[(i + 1) % 8]], 0) - (s * 6.92, -1.82, 2.06)) for i in range(8)] + [lit([B[0], B[i], B[i + 1], B[0]], G, (0, -1, 0)) for i in range(1, 7)]
-    o.append(plate([(-5.40, 3.2), (-6.0, 3.2), (-6.0, 5.45), (-5.40, 5.45)], 0, .012, W))              # щілини керма не просвічують
-    return [(False, np.concatenate(o)), (True, su25_lid(near))]
+    o.append(plate(rudder, 0, .012, W)); return o                                             # щілини керма не просвічують
 
 
 def su25_lid(T):

@@ -36,11 +36,21 @@ for k in range(N):
 a[256:, :256] = (238, 238, 232)                                             # білий кілок
 a[256:, 256:512] = (200, 168, 34)                                           # торці щита
 a[256:, 512:] = 90
+def nz(w, h, s, seed):                                                     # плавний шум -1..1, s - розмір плями (x, y)
+    r = np.random.default_rng(seed); q = r.normal(size=(max(int(h / s[1]), 2), max(int(w / s[0]), 2))).astype(np.float32); q = np.asarray(Image.fromarray(q).resize((w, h), Image.BICUBIC)); return q / (q.std() + 1e-6)
+
+
+# знос: вицвітання й патьоки згори, бруд від бризок знизу, сколи до ґрунту по краях, іржа з кріплень
+for k in range(N):
+    c = a[:256, k * 256:k * 256 + 256]; yy, xx = np.mgrid[0:256, 0:256] / 256.; big, mid, fine = nz(256, 256, (70, 70), 40 + k), nz(256, 256, (16, 16), 50 + k), nz(256, 256, (3, 3), 60 + k); run = nz(256, 256, (5, 120), 70 + k); edge = np.clip(1 - np.minimum(np.minimum(xx, .832 - xx), np.minimum(yy, 1 - yy)) / .05, 0, 1)
+    c *= (1 + .05 * big + .03 * mid)[..., None]
+    for m, col in ((np.clip(run - .6, 0, 1) * .22, (120, 104, 66)), (np.clip((yy - .72) * 1.3 + .10 * mid, 0, .42), (118, 104, 82)), (np.clip(fine + .5 * mid - 2.5 + 1.5 * edge, 0, 1) * .85, (118, 96, 74)), (np.clip(1 - np.hypot((np.minimum(xx, .832 - xx) - .035) * 9, np.maximum(np.minimum(yy, 1 - yy) - .08, 0) * 6 + .02), 0, 1) * np.clip(.35 + .3 * run, 0, .7), (112, 62, 32))): c += (np.array(col, np.float32) - c) * m[..., None]
+for x0, col in ((0, (128, 116, 96)), (256, (110, 74, 40))):
+    c = a[256:, x0:x0 + 256]; m = np.clip(nz(256, 256, (10, 40), 80 + x0) * .16 + nz(256, 256, (3, 3), 81 + x0) * .06 + .10, 0, .55)[..., None]; c += (np.array(col, np.float32) - c) * m
 img = Image.fromarray(a.clip(0, 255).astype(np.uint8))
 img.save(texture_path(os.path.basename(TEX)))
 
 uv = lambda px, py: (px / 1024.0, 1.0 - py / 512.0)
-WHITE, EDGE = uv(128, 384), uv(384, 384)
 for k in range(N):
     m = Mesh()
     x0 = k * 256
@@ -52,8 +62,8 @@ for k in range(N):
     # тил на +Y - теж читається (дзеркальні U)
     p = [(W / 2, y, Z0), (-W / 2, y, Z0), (-W / 2, y, Z0 + H), (W / 2, y, Z0 + H)]
     m.quad(*p, *[fu(q[0], q[2], True) for q in p])
-    m.box(-W / 2, W / 2, -y, y, Z0, Z0 + H, lambda f, q: EDGE, faces='ewtb')
+    m.box(-W / 2, W / 2, -y, y, Z0, Z0 + H, lambda f, q: uv(262 + (q[0] + W / 2) / W * 240, 506 - (q[2] - Z0) / H * 244), faces='ewtb')
     for px in (-PX, PX):                                                    # два кілки по краях щита
-        m.box(px - PW / 2, px + PW / 2, -PW / 2, PW / 2, 0.0, PH, lambda f, q: WHITE, faces='nsewt')
+        m.box(px - PW / 2, px + PW / 2, -PW / 2, PW / 2, 0.0, PH, lambda f, q, c=px: uv(60 + 90 * (c > 0) + (q[0] - c + q[1]) * 1200, 506 - q[2] / PH * 244), faces='nsewt')
     nv, nt = write_obj8(object_path('signs/taxiway_%d_board.obj' % (k + 1)), [(m, 0, 1500)], TEX)
     print('taxiway_%d_board.obj' % (k + 1), nv, nt)

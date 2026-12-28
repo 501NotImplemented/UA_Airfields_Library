@@ -1,214 +1,202 @@
 """В'їзд до військової частини: будівля КПП, ворота з двох стулок на цегляних стовпах (зачинені й відчинені), шлагбаум (опущений і піднятий).
 
 Без зірок, гербів, табличок і будь-якої символіки.
-Джерело: висота огорожі об'єкта з пропускним режимом не менше 2.5 м (РД 78.147-93,
-https://noginsky-sc.organizations.mchs.gov.ru/uploads/document/2022-06-22/3c62dc796b1ddb79237099723b61f118.pdf), тому стулки 2.5 м.
-Норм на розміри воріт, КПП і шлагбаума не знайдено; усе інше - припущення: проїзд 6 м (дві стулки по 3 м), стовпи 0.51 x 0.51 м
-з червоної цегли з бетонною шапкою, стулки з профілю й листа, зелена фарба; КПП 6 x 4 м, 3 м заввишки, плаский дах,
-тиньк, вікна ПВХ, цоколь 0.3 м; стріла шлагбаума 4.5 м на висоті 1 м, смуги 0.5 м червоні й білі, противага.
-Осі: x схід, y північ, z вгору; при курсі 0 зовнішній бік (дорога ззовні) - південь, частина - північ.
-КПП ставиться на схід від проїзду: вхід і велике вікно на південь, вікно на захід (на проїзд), вихід на північ. Ворота: стовпи на x = +-3.25, стулки
-відчиняються всередину (на північ). Шлагбаум: тумба в нулі, стріла 4.5 м на схід по південний бік тумби. Запуск: python make_checkpoint.py [тека виводу]"""
+Джерела: огорожа об'єкта з пропускним режимом не нижча за 2,5 м (РД 78.147-93), тому стулки 2,5 м. Шлагбаум - ручний із противагою за фото й ескізом виробу
+(magznak.ru «шлагбаум механический с противовесом», incap.com.ua, ar-go.ru): вісь на 1,0 м, плече противаги 0,9 м із квадратної труби, перехід у круглу стрілу,
+дві стійки з косинками на плиті з анкерами, вловлювач - кругла стійка з двома вухами й навісним замком.
+Припущення (конкретної будівлі-зразка немає): проїзд 6 м, стовпи 0,51 x 0,51 м у дві цеглини з бетонною шапкою, КПП 6 x 4 x 3 м з пласким дахом, вікна ПВХ, стріла 4,5 м.
+Осі: x схід, y північ, z вгору; при курсі 0 зовнішній бік - південь. КПП ставиться на схід від проїзду: вхід і велике вікно на південь, вікно на захід, вихід на північ.
+Ворота: стовпи на x = +-3,25, стулки відчиняються на північ. Шлагбаум: стійка в нулі, стріла на схід. Запуск: python make_checkpoint.py [тека виводу]"""
 import math
 
 import numpy as np
-from PIL import Image
 
-from library_paths import object_path, texture_path
-from tileable import noise, normal_map
-from xpobj import Mesh, write_obj8
+from asset_kit import DUST, Kit, Z, face, made, moved, turn, wall
+from make_stand_equipment import box, pipe
+from xpobj import Mesh
 
-W = H = 1024
-REG = {'brick': (0, 0, 128, 704), 'leaf': (128, 0, 512, 432), 'fs': (128, 432, 512, 256), 'fn': (128, 688, 512, 256),
-       'fw': (640, 0, 384, 288), 'fe': (640, 288, 384, 288), 'conc': (640, 576, 128, 128), 'roof': (768, 576, 128, 128),
-       'metal': (896, 576, 128, 128), 'glass': (640, 704, 64, 64), 'dark': (704, 704, 64, 64), 'ceil': (768, 704, 128, 64),
-       'stripe': (640, 768, 384, 32), 'post': (640, 800, 128, 64), 'black': (768, 800, 64, 64)}
-# вікна й двері фасадів: (u0, u1, z0, z1) у метрах, u зліва направо, якщо дивитися ззовні
-OPEN = {'fs': {'win': [(2.2, 5.4, 1.0, 2.3)], 'door': [(0.6, 1.5, 0.3, 2.4)]}, 'fw': {'win': [(1.0, 3.0, 1.0, 2.3)], 'door': []},
-        'fn': {'win': [(1.0, 2.5, 1.0, 2.3)], 'door': [(4.5, 5.4, 0.3, 2.4)]}, 'fe': {'win': [(1.5, 2.5, 1.4, 2.3)], 'door': []}}
-SIZE = {'fs': (6.0, 3.0), 'fn': (6.0, 3.0), 'fw': (4.0, 3.0), 'fe': (4.0, 3.0)}
-GREEN = np.array((52, 74, 54.))
+LONG = ('green', 'red', 'white', 'steel', 'pvc', 'dark', 'wood', 'grey')
+REG = {'plaster': (0, 0, 1536, 680), 'brick': (1536, 0, 512, 700), 'leaf': (0, 690, 764, 640), 'inner': (774, 690, 680, 340), 'plinth': (774, 1040, 680, 80), 'conc': (774, 1130, 300, 200), 'roof': (1084, 1130, 380, 200),
+       'cap': (1536, 710, 512, 256), 'floor': (1536, 976, 256, 256), 'ceil': (1802, 976, 246, 256), 'door': (1536, 1242, 200, 460), 'glass': (1750, 1242, 64, 64), 'stripe': (0, 1340, 1500, 64), **{k: (0, 1412 + 72 * i, 1024, 64) for i, k in enumerate(LONG)}}
+KX, KY, KH, T = 3.0, 2.0, 3.0, .25
+# (u0, u1, z0, z1, вид), u зліва направо, якщо дивитися ззовні
+WALLS = [((-KX, -KY), 0, 6.0, [(2.2, 5.4, 1.0, 2.3, 3), (.6, 1.5, .3, 2.4, 0)]), ((KX, -KY), 90, 4.0, [(1.5, 2.5, 1.4, 2.3, 1)]),
+         ((KX, KY), 180, 6.0, [(1.0, 2.5, 1.0, 2.3, 2), (4.5, 5.4, .3, 2.4, 0)]), ((-KX, KY), 270, 4.0, [(1.0, 3.0, 1.0, 2.3, 2)])]
 
 
-def uv(name, u, v):
-    x, y, w, h = REG[name]
-    return (x + 1.5 + u * (w - 3)) / W, 1 - (y + h - 1.5 - v * (h - 3)) / H
-
-
-def textures():
-    rng = np.random.default_rng(20); n = lambda h, w, *s: noise(rng, h, w, *s)
-    rgb = np.zeros((H, W, 3)); alpha = np.full((H, W), 255.0); relief = np.zeros((H, W)); gloss = np.full((H, W), 25.0); metal = np.zeros((H, W))
-
-    def put(name, c, rel=None, gl=25, mt=0):
-        x, y, w, h = REG[name]; rgb[y:y + h, x:x + w] = c
-        if rel is not None: relief[y:y + h, x:x + w] = rel
-        gloss[y:y + h, x:x + w] = gl; metal[y:y + h, x:x + w] = mt
-
-    # цегла 250 x 65 мм, шов 10 мм, ложковий ряд з перев'язкою; регіон 0.52 x 2.86 м
-    x, y, w, h = REG['brick']; ppm = w / 0.52; yy, xx = np.mgrid[0:h, 0:w]
-    row = (yy / ppm / .075).astype(int); xo = (xx / ppm + (row % 2) * .13) % .26; zo = (yy / ppm) % .075
-    mortar = (xo < .01) | (zo < .01)
-    tone = n(h, w, 1) * 6 + np.array([rng.normal(0, 9) for _ in range(row.max() + 1)])[row] * 0
-    bc = np.array((150., 72, 52)) + (tone + n(h, w, 4, 12) * 8)[..., None]
-    bc[mortar] = (170, 165, 155)
-    put('brick', bc, np.where(mortar, -1.0, 0.0) + n(h, w, 1) * .15)
-    # стулка 3 x 2.53 м: рама з профілю 60 мм, дві поперечки, раскіс, лист; зелена фарба, іржа, бруд знизу
-    x, y, w, h = REG['leaf']; ppm = w / 3.0; yy, xx = np.mgrid[0:h, 0:w]; zm = (h - yy) / ppm; um = xx / ppm
-    c = GREEN + (n(h, w, 2) * 3)[..., None]
-    rib = (um < .06) | (um > 2.94) | (zm < .06) | (zm > 2.47) | (abs(zm - .9) < .03) | (abs(zm - 1.7) < .03)
-    rib |= abs(zm - (.06 + um * (2.41 / 2.94))) < .035
-    c[rib] = GREEN * 1.12; c[(abs(um - .06) < .006) | (abs(um - 2.94) < .006)] *= .7
-    rust = np.clip(n(h, w, 6, 30) * .5 - .55, 0, .7); c = c * (1 - rust[..., None]) + np.array((110., 70, 46)) * rust[..., None]
-    dirt = np.clip((.5 - zm) * 1.5 + n(h, w, 8) * .2, 0, .6); c = c * (1 - dirt[..., None]) + np.array((90., 80, 62)) * dirt[..., None]
-    put('leaf', c, np.where(rib, 2.0, 0.0), 45, 90)
-    # фасади КПП: тиньк, цоколь 0.3 м, віконні рами ПВХ (білі), двері металеві сірі, отвори вікон прозорі
-    for name, (Wm, Hm) in SIZE.items():
-        x, y, w, h = REG[name]; ppm = w / Wm; yy, xx = np.mgrid[0:h, 0:w]; zm = (h - yy) / ppm; um = xx / ppm
-        c = np.array((214., 204, 178)) + (n(h, w, 2) * 5 + n(h, w, 20) * 6)[..., None]
-        streak = np.clip(n(h, w, 30, 3) * .4 - .2, 0, .4) * np.clip((zm - 1.5) / 1.5, 0, 1)
-        c = c * (1 - streak[..., None] * .3)
-        c[zm < .3] = (128, 126, 120); c[(zm >= .3) & (zm < .34)] = (110, 108, 102)
-        c[zm > 2.9] *= .92
-        a = np.full((h, w), 255.0)
-        for u0, u1, z0, z1 in OPEN[name]['win']:
-            box = (um >= u0) & (um < u1) & (zm >= z0) & (zm < z1); c[box] = (236, 236, 232)
-            inner = (um >= u0 + .06) & (um < u1 - .06) & (zm >= z0 + .06) & (zm < z1 - .06)
-            panes = max(1, int(round((u1 - u0) / 1.0)))
-            for k in range(1, panes): inner &= ~(abs(um - (u0 + k * (u1 - u0) / panes)) < .04)
-            a[inner] = 0
-            sill = (um >= u0 - .05) & (um < u1 + .05) & (zm >= z0 - .06) & (zm < z0); c[sill] = (160, 160, 158)
-        for u0, u1, z0, z1 in OPEN[name]['door']:
-            box = (um >= u0) & (um < u1) & (zm >= z0) & (zm < z1); c[box] = (112, 116, 114)
-            c[box & ((um < u0 + .04) | (um > u1 - .04) | (zm > z1 - .04))] = (84, 86, 86)
-            c[(abs(um - (u1 - .12)) < .03) & (abs(zm - 1.3) < .05)] = (40, 40, 40)
-        put(name, c, None, 20, 0); alpha[y:y + h, x:x + w] = a
-    put('conc', np.array((150., 148, 142)) + (n(128, 128, 1) * 6 + n(128, 128, 10) * 5)[..., None], n(128, 128, 1) * .2)
-    put('roof', np.array((62., 60, 58)) + (n(128, 128, 1) * 6)[..., None], n(128, 128, 1) * .3, 15)
-    put('metal', np.array((140., 142, 140)) + (n(128, 128, 2) * 4)[..., None], None, 60, 150)
-    put('glass', np.array((190., 202, 212)) * np.ones((64, 64, 3)), None, 235, 0); x, y, w, h = REG['glass']; alpha[y:y + h, x:x + w] = 45
-    put('dark', np.full((64, 64, 3), 40.0)); put('ceil', np.full((64, 128, 3), 225.0) + (n(64, 128, 2) * 3)[..., None])
-    x, y, w, h = REG['stripe']; xx = np.mgrid[0:h, 0:w][1]; ppm = w / 4.5
-    put('stripe', np.where(((xx / ppm / .5).astype(int) % 2 == 0)[..., None], np.array((200., 30, 30)), np.array((238., 238, 234))), None, 70, 0)
-    put('post', np.array((150., 150, 146)) * np.ones((64, 128, 3)) + (n(64, 128, 2) * 4)[..., None], None, 50, 120)
-    put('black', np.full((64, 64, 3), 30.0), None, 40, 0)
-    rgba = np.dstack([rgb.clip(0, 255), alpha]).astype(np.uint8)
-    Image.fromarray(rgba, 'RGBA').save(texture_path('checkpoint.png'), optimize=True)
-    Image.fromarray(normal_map(relief, gloss, metal), 'RGBA').resize((W // 2, H // 2), Image.BOX).save(texture_path('checkpoint_NML.png'), optimize=True)
-
-
-def rbox(m, x0, x1, y0, y1, z0, z1, reg, faces='nsewtb', scale=None):
-    """коробка з одним регіоном: кожна грань розтягнута на регіон (або scale = (м на u, м на v) для однорідного масштабу)"""
-    def f(face, p):
-        if face in 'ns': a, b, A, B = p[0] - x0, p[2] - z0, x1 - x0, z1 - z0
-        elif face in 'ew': a, b, A, B = p[1] - y0, p[2] - z0, y1 - y0, z1 - z0
-        else: a, b, A, B = p[0] - x0, p[1] - y0, x1 - x0, y1 - y0
-        if scale: return uv(reg, min(a / scale[0], 1), min(b / scale[1], 1))
-        return uv(reg, a / A if A else 0, b / B if B else 0)
-    m.box(x0, x1, y0, y1, z0, z1, f, faces)
+def textures(K):
+    K.fill('plaster', (204, 192, 168), 16, 0, .035, .035); K.cut(K.rel, 'plaster')[:] += K.n('plaster', 1.6) * .5 + K.n('plaster', 4) * .3                          # тиньк «шуба»: зерно, патьоки, латки, тріщини
+    K.blend('plaster', np.clip(K.n('plaster', 90, 3) * .28 + np.linspace(.12, -.6, 680)[:, None] - .05, 0, .32), (132, 124, 108)); K.blend('plaster', np.clip(K.n('plaster', 40) * .16 + np.linspace(-1.9, .38, 680)[:, None], 0, .45), DUST)
+    p = np.clip((K.n('plaster', 34) - 2.3) * 9, 0, 1); K.blend('plaster', p * .55, (176, 170, 156)); q = K.n('plaster', 26); g = np.clip(1 - np.abs(q - 1.0) * 60, 0, 1) * (K.n('plaster', 60) > .6); K.blend('plaster', g * .6, (96, 88, 74)); K.cut(K.rel, 'plaster')[:] -= g * 1.2
+    K.brick('brick', (146, 74, 54), (158, 152, 140), 251, .09); K.blend('brick', np.clip(K.n('brick', 14) * .3 + np.linspace(-1.3, .5, 700)[:, None], 0, .5), (92, 80, 66)); K.blend('brick', np.clip(K.n('brick', 30, 6) * .5 - .6, 0, .5), (196, 190, 180))   # висоли
+    G = (54, 80, 58); K.paint('leaf', G, 1.7, .05, 55, 0, .35); K.lines('leaf', us=(1 / 3, 2 / 3), w=2, dark=.72); K.blend('leaf', np.clip(K.n('leaf', 34, 60) * .14 + np.linspace(-2.6, .5, 640)[:, None], 0, .65), (98, 86, 66))
+    for u in (.02, .34, .66, .98):
+        for j in range(26): K.dot(min(max(int(u * 764), 3), 759), 702 + j * 24)                                                   # прихватки зварювання вздовж рами
+    K.fill('inner', (206, 210, 198), 24, 0, .02, .03); c = K.cut(K.rgb, 'inner'); c[170:] = c[170:] * np.array((.62, .74, .72)); K.lines('inner', vs=(.5,), w=2, dark=.6)     # фарбована панель понизу
+    K.concrete('plinth', (128, 126, 120), .5, None, 0, .5); K.concrete('conc', (150, 147, 138), .4, None, 0, .3); K.concrete('cap', (158, 155, 146), .5, None, 0, .45)
+    K.fill('roof', (62, 61, 60), 14, 0, .12, .06); K.lines('roof', vs=(.25, .5, .75), w=3, dark=.6); K.blend('roof', np.clip(K.n('roof', 24) * .3 - .1, 0, .5), DUST)
+    K.fill('floor', (128, 96, 74), 60, 0, .05, .05); K.lines('floor', us=(0, .25, .5, .75), vs=(.25, .5, .75, 1), w=2, dark=.65); K.fill('ceil', (222, 221, 214), 20, 0, .02, .04)
+    K.paint('door', (92, 98, 98), 1.6, .10, 70, 0, .3); K.lines('door', us=(.10, .90), vs=(.05, .47, .52, .95), w=2, dark=.75); K.fill('glass', (150, 168, 176), 235, 0, .01, .02); K.cut(K.alpha, 'glass')[:] = 60
+    def bands(d, w, h): [d.rectangle([i * w / 9, 0, (i + 1) * w / 9, h], fill=(176, 34, 30)) for i in range(0, 9, 2)]
+    K.paint('stripe', (222, 221, 214), 9, 0, 80); K.draw('stripe', bands); m = np.clip((K.n('stripe', 1.6, 3) * .5 + K.n('stripe', 9, 14) * .7 - 1.25) * 2.2, 0, 1); K.blend('stripe', m, (112, 66, 42)); K.blend('stripe', np.clip(K.n('stripe', 20, 8) * .12 + .08, 0, .35), DUST); K.cut(K.rel, 'stripe')[:] -= m * .6
+    K.paint('green', G, 1.35, .12, 55, 0, .3); K.paint('red', (164, 36, 30), 1.4, .10, 80, 0, .2); K.paint('white', (218, 217, 208), 1.6, .10, 75, 0, .2); K.paint('steel', (126, 128, 126), 1.4, .12, 90, 90, .2)
+    K.fill('pvc', (224, 224, 218), 120, 0, .008, .02); K.blend('pvc', np.clip(K.n('pvc', 60, 12) * .04 + .04, 0, .12), DUST); K.paint('dark', (46, 47, 47), 1.7, .10, 70, 40); K.wood('wood', (138, 104, 68)); K.paint('grey', (92, 98, 98), 1.6, .1, 70)
 
 
 # ---------------------------------------------------------------- КПП
-KX, KY, KH = 3.0, 2.0, 3.0
+def q(m, P, n, reg, U=((.1, .1), (.9, .1), (.9, .9), (.1, .9))): face(m, P, n, [Z.uv(reg, *u) for u in U])
 
 
-def kpp(near=True):
-    m, glass = Mesh(), Mesh()
-    walls = {'fs': ((-KX, -KY), (KX, -KY)), 'fe': ((KX, -KY), (KX, KY)), 'fn': ((KX, KY), (-KX, KY)), 'fw': ((-KX, KY), (-KX, -KY))}
-    for name, ((ax, ay), (bx, by)) in walls.items():
-        m.quad((ax, ay, 0), (bx, by, 0), (bx, by, KH), (ax, ay, KH), uv(name, 0, 0), uv(name, 1, 0), uv(name, 1, 1), uv(name, 0, 1))
-        m.quad((ax, ay, -.25), (bx, by, -.25), (bx, by, 0), (ax, ay, 0), uv(name, 0, .01), uv(name, 1, .01), uv(name, 1, .05), uv(name, 0, .05))   # цоколь у землю
-        if not near: continue
-        Lw = math.hypot(bx - ax, by - ay); tx, ty = (bx - ax) / Lw, (by - ay) / Lw; nx, ny = ty, -tx        # назовні
-        P = lambda u, d, z: (ax + tx * u - nx * d, ay + ty * u - ny * d, z)
-        m.quad(P(Lw, .2, 0), P(0, .2, 0), P(0, .2, KH), P(Lw, .2, KH), uv(name, 1, 0), uv(name, 0, 0), uv(name, 0, 1), uv(name, 1, 1))  # внутрішній бік стіни 20 см
-        for u0, u1, z0, z1 in OPEN[name]['win']:
-            g = uv('glass', .5, .5)
-            glass.quad(P(u0, .1, z0), P(u1, .1, z0), P(u1, .1, z1), P(u0, .1, z1), g, g, g, g)
-            for (pa, pb) in (((u0, z0), (u1, z0)), ((u1, z0), (u1, z1)), ((u1, z1), (u0, z1)), ((u0, z1), (u0, z0))):   # укоси отвору
-                c = uv('ceil', .5, .5)
-                a0, a1 = P(pa[0], 0, pa[1]), P(pb[0], 0, pb[1]); b0, b1 = P(pa[0], .2, pa[1]), P(pb[0], .2, pb[1])
-                m.quad(a1, a0, b0, b1, c, c, c, c)
-    if near:
-        rbox(m, -KX + .2, KX - .2, -KY + .2, KY - .2, .28, .3, 'conc', 't')                          # підлога
-        c = uv('ceil', .5, .5); z = KH - .05
-        m.quad((-KX, -KY, z), (-KX, KY, z), (KX, KY, z), (KX, -KY, z), c, c, c, c)                    # стеля, видно знизу
-        rbox(m, -KX + .25, -KX + 1.2, -KY + .25, -KY + .9, .3, 1.05, 'dark', 'nsewt')                 # стіл чергового під вікном
-    rbox(m, -KX - .3, KX + .3, -KY - .3, KY + .3, KH, KH + .2, 'metal', 'nsew')                       # звис даху з металевим карнизом
-    rbox(m, -KX - .3, KX + .3, -KY - .3, KY + .3, KH + .2, KH + .2, 'roof', 't', (1.5, 1.5))
-    rbox(m, -KX - .3, KX + .3, -KY - .3, KY + .3, KH, KH, 'ceil', 'b')
-    for (u0, u1, z0, z1), side in ((OPEN['fs']['door'][0], 's'), (OPEN['fn']['door'][0], 'n')):      # ґанок 0.3 м перед дверима
-        xa, xb = (-KX + u0 - .3, -KX + u1 + .3) if side == 's' else (KX - u1 - .3, KX - u0 + .3)
-        sg = -1 if side == 's' else 1; y0 = sg * KY
-        for d, z1 in ((.9, .15), (.6, .3)):                                  # дві сходинки по 15 см
-            ya, yb = sorted((y0, y0 + sg * d)); rbox(m, xa, xb, ya, yb, -.2, z1, 'conc', 'nsewt', (1, 1))
-    return m, glass
+def window(m, u0, u1, z0, z1, n):
+    """віконний блок ПВХ у чверті: рама 60 мм, стулки 45 мм із виступом, відлив, підвіконня, ручки"""
+    y0, y1 = .10, .17; f = .06; step = (u1 - u0) / n
+    if Z.LOW:
+        for a, b, c, d in ((u0, u1, z0, z0 + f), (u0, u1, z1 - f, z1), *((u0 + k * step - f * (k > 0) * .5 - f * (k == n) * .5, u0 + k * step + f * (k < n) * .5 + f * (k == 0) * .5, z0, z1) for k in range(n + 1))): q(m, [(a, y0, c), (b, y0, c), (b, y0, d), (a, y0, d)], (0, -1, 0), 'pvc', ((.1, .4), (.12, .4), (.12, .6), (.1, .6)))
+        return
+    box(m, u0, u1, y0, y1, z0, z0 + f, 'pvc', .004); box(m, u0, u1, y0, y1, z1 - f, z1, 'pvc', .004)
+    for k in range(n + 1): c = u0 + f / 2 if k == 0 else u1 - f / 2 if k == n else u0 + k * step; box(m, c - f / 2, c + f / 2, y0, y1, z0 + f, z1 - f, 'pvc', .004)
+    for k in range(n):
+        a, b = u0 + k * step + f * (1 if k == 0 else .5), u0 + (k + 1) * step - f * (1 if k == n - 1 else .5); e = .012; s = .045; c, d = z0 + f, z1 - f
+        for w in ((a, b, c, c + s), (a, b, d - s, d), (a, a + s, c + s, d - s), (b - s, b, c + s, d - s)): box(m, w[0], w[1], y0 + .01, y1 + e, w[2], w[3], 'pvc', .004)
+        g = .008
+        for w in ((a + s, b - s, c + s, c + s + g), (a + s, b - s, d - s - g, d - s), (a + s, a + s + g, c + s, d - s), (b - s - g, b - s, c + s, d - s)): box(m, w[0], w[1], .125, .15, w[2], w[3], 'dark', .001)      # ущільнювач
+        box(m, a + .012, a + .032, y1 + e, y1 + e + .035, (c + d) / 2 - .06, (c + d) / 2 + .06, 'pvc', .006)
+    box(m, u0 - .03, u1 + .03, -.045, y0, z0 - .025, z0 - .004, 'steel', .003); box(m, u0 - .03, u1 + .03, -.050, -.045, z0 - .045, z0 - .004, 'steel', .001); box(m, u0 - .05, u1 + .05, y1, T + .06, z0 - .03, z0 + .002, 'pvc', .006)
+
+
+def door(m, u0, u1, z0, z1):
+    """сталеві двері: коробка з кутника, полотно з відбортовкою, завіси, ручка на планці, поріг"""
+    f = .05
+    for a, b, c, d in ((u0, u0 + f, z0, z1), (u1 - f, u1, z0, z1), (u0, u1, z1 - f, z1)): box(m, a, b, .04, .13, c, d, 'grey', .004)
+    a, b, c, d = u0 + f + .004, u1 - f - .004, z0 + .015, z1 - f - .004; y = .055
+    q(m, [(a, y, c), (b, y, c), (b, y, d), (a, y, d)], (0, -1, 0), 'door', ((0, 0), (1, 0), (1, 1), (0, 1)))
+    if Z.LOW: return
+    q(m, [(a, y + .05, c), (b, y + .05, c), (b, y + .05, d), (a, y + .05, d)], (0, 1, 0), 'door', ((0, 0), (1, 0), (1, 1), (0, 1)))
+    for w in ((a - .012, a + .02, c, d), (b - .02, b + .012, c, d), (a, b, d - .02, d + .012)): box(m, w[0], w[1], y - .012, y, w[2], w[3], 'grey', .003)                                              # напуск
+    for z in (z0 + .35, z1 - .4): turn(m, [(0, 0), (.011, .001), (.011, .06), (.0125, .061), (.0125, .119), (0, .12)], 'steel', (u0 + f - .006, .035, z), n=12)
+    h = z0 + 1.02; box(m, b - .085, b - .045, y - .008, y, h - .11, h + .11, 'steel', .003); pipe(m, [(b - .065, y, h + .04), (b - .065, y - .045, h + .04), (b - .185, y - .045, h + .04)], .008, 'steel', 10, .012)
+    turn(m, [(0, 0), (.011, .001), (.011, .006), (0, .007)], 'dark', (b - .065, y - .008, h - .05), (0, -1, 0), 14); box(m, u0, u1, -.005, .13, z0 - .01, z0 + .015, 'steel', .003)
+
+
+def one_wall(m, L, holes):
+    H = [h[:4] for h in holes]; wall(m, (0, 0, .34), (1, 0, 0), L, KH - .34, 'plaster', (6., 2.66), [(a, b, max(c - .34, -.1), d - .34) for a, b, c, d in H], off=((6 - L) * .5, 0))
+    for a, b in ([(0, L)] if not [h for h in holes if not h[4]] else (lambda h: [(0, h[0]), (h[1], L)])([h for h in holes if not h[4]][0])):                       # цоколь виступає на 3 см, розірваний дверима
+        if Z.LOW: wall(m, (a, -.03, -.25), (1, 0, 0), b - a, .59, 'plinth', (4., .59)); continue
+        e0, e1 = (-.03 if a == 0 else 0), (.03 if b == L else 0); wall(m, (a + e0, -.03, -.25), (1, 0, 0), b - a + e1 - e0, .57, 'plinth', (4., .59)); q(m, [(a + e0, -.03, .32), (b + e1, -.03, .32), (b, 0, .34), (a, 0, .34)], (0, -.5, .86), 'plinth', ((.1, .9), (.9, .9), (.9, 1), (.1, 1)))
+        for x, s in ((a, -1), (b, 1)):
+            if 0 < x < L: q(m, [(x, -.03, -.2), (x, 0, -.2), (x, 0, .33), (x, -.03, .32)], (s, 0, 0), 'plinth')
+    for a, b, c, d, n in holes:                                                                       # укоси
+        for P, nn in (([(a, 0, c), (a, T, c), (a, T, d), (a, 0, d)], (1, 0, 0)), ([(b, 0, c), (b, T, c), (b, T, d), (b, 0, d)], (-1, 0, 0)), ([(a, 0, d), (b, 0, d), (b, T, d), (a, T, d)], (0, 0, -1)), ([(a, 0, c), (b, 0, c), (b, T, c), (a, T, c)], (0, 0, 1))): q(m, P, nn, 'ceil')
+        window(m, a, b, c, d, n) if n else door(m, a, b, c, d)
+    wall(m, (L - T, T, .3), (-1, 0, 0), L - 2 * T, KH - .35, 'inner', (6., 2.65), [(L - T - b, L - T - a, c - .3, d - .3) for a, b, c, d in H], n=(0, 1, 0))
+
+
+def kpp(m):
+    for (x, y), yaw, L, holes in WALLS: m.tris += moved(made(one_wall, L, holes), x, y, 0, math.radians(yaw)).tris
+    a, b = KX - T, KY - T; wall(m, (-a, -b, .3), (1, 0, 0), 2 * a, 2 * b, 'floor', (1.2, 1.2), dv=(0, 1, 0)); wall(m, (-a, -b, KH - .05), (1, 0, 0), 2 * a, 2 * b, 'ceil', (3, 2), dv=(0, 1, 0), n=(0, 0, -1))
+    X, Y = KX + .3, KY + .3; wall(m, (-X, -Y, KH), (1, 0, 0), 2 * X, 2 * Y, 'conc', (3, 2), dv=(0, 1, 0), n=(0, 0, -1)); wall(m, (-X, -Y, KH + .2), (1, 0, 0), 2 * X, 2 * Y, 'roof', (3.8, 2), dv=(0, 1, 0))
+    for o, d, L in (((-X, -Y, KH), (1, 0, 0), 2 * X), ((X, -Y, KH), (0, 1, 0), 2 * Y), ((X, Y, KH), (-1, 0, 0), 2 * X), ((-X, Y, KH), (0, -1, 0), 2 * Y)): wall(m, o, d, L, .2, 'conc', (3, 2))
+    if not Z.LOW:                                                                                     # оцинкований фартух по краю даху з капельником
+        for s in (-1, 1): box(m, -X - .02, X + .02, s * (Y + .02), s * (Y - .10), KH + .20, KH + .212, 'steel', .003); box(m, -X - .02, X + .02, s * (Y + .02), s * (Y + .012), KH + .09, KH + .2, 'steel', .002); box(m, s * (X + .02), s * (X - .10), -Y + .1, Y - .1, KH + .2, KH + .211, 'steel', .003); box(m, s * (X + .02), s * (X + .012), -Y, Y, KH + .09, KH + .2, 'steel', .002)
+        x, y = -KX + T + .08, -KY + T                                                                 # стіл чергового під західним вікном і стілець
+        box(m, x, x + .7, -.7, .7, 1.03, 1.058, 'wood', .004); [box(m, x + i, x + i + .04, j, j + .04, .3, 1.03, 'wood', .004) for i in (.03, .62) for j in (-.67, .63)]; box(m, x + .04, x + .66, -.66, -.64, .88, 1.03, 'wood', .003); box(m, x + .04, x + .66, .64, .66, .88, 1.03, 'wood', .003)
+        cx = x + 1.0; box(m, cx, cx + .4, -.2, .2, .74, .77, 'wood', .006); [box(m, cx + i, cx + i + .03, j, j + .03, .3, .74 if i < .1 else 1.18, 'dark', .003) for i in (.01, .36) for j in (-.19, .16)]; box(m, cx + .355, cx + .375, -.19, .19, .98, 1.18, 'wood', .004)
+    for (u0, u1), s in (((.6, 1.5), -1), ((4.5, 5.4), 1)):
+        xa, xb = sorted((s * (KX - u0 + .3) * 1., s * (KX - u1 - .3) * 1.)); xa, xb = (-KX + u0 - .3, -KX + u1 + .3) if s < 0 else (KX - u1 - .3, KX - u0 + .3)
+        for d, z in ((.9, .15), (.6, .285)): y0, y1 = sorted((s * KY, s * (KY + d))); box(m, xa, xb, y0, y1, -.2, z, 'conc', .012)
+
+
+def kpp_glass(g):
+    for (x, y), yaw, L, holes in WALLS:
+        t = Mesh(); c = Z.uv('glass', .5, .5)
+        for a, b, z0, z1, n in holes:
+            if n:
+                for d, s in ((.13, -1), (.146, 1)): face(t, [(a + .05, d, z0 + .05), (b - .05, d, z0 + .05), (b - .05, d, z1 - .05), (a + .05, d, z1 - .05)], (0, s, 0), [c] * 4)
+        g.tris += moved(t, x, y, 0, math.radians(yaw)).tris
 
 
 # ---------------------------------------------------------------- ворота
-PX, PW, PH, LH = 3.25, 0.51, 2.75, 2.5           # вісь стовпа, ширина стовпа, висота стовпа без шапки, висота стулки
+PX, PW, PH, LH, LL = 3.25, .51, 2.75, 2.5, 2.92
 
 
-def pillar(m, x):
-    rbox(m, x - PW / 2 - .03, x + PW / 2 + .03, -PW / 2 - .03, PW / 2 + .03, -.25, .02, 'conc', 'nsewt', (1, 1))   # фундамент
-    rbox(m, x - PW / 2, x + PW / 2, -PW / 2, PW / 2, .02, PH, 'brick', 'nsew', (.52, 2.86))
-    rbox(m, x - PW / 2 - .05, x + PW / 2 + .05, -PW / 2 - .05, PW / 2 + .05, PH, PH + .1, 'conc', 'nsewt', (1, 1))
+def pillar(m, x, s):
+    """стовп у дві цеглини; s - бік проїзду, туди дивляться закладні пластини завіс"""
+    h = PW / 2; box(m, x - h - .04, x + h + .04, -h - .04, h + .04, -.3, .03, 'conc', .015)
+    for k, (o, d) in enumerate((((x - h, -h, .03), (1, 0, 0)), ((x + h, -h, .03), (0, 1, 0)), ((x + h, h, .03), (-1, 0, 0)), ((x - h, h, .03), (0, -1, 0)))): wall(m, o, d, PW, PH - .03, 'brick', (2.04, 2.79), off=(k * PW, 0))
+    c = h + .05; T0, T1 = PH + .06, PH + .13                                                          # шапка: плита з пологими скатами й сльозником
+    P = [(x - c, -c), (x + c, -c), (x + c, c), (x - c, c)]
+    for i in range(4):
+        (a, b), (d, e) = P[i], P[(i + 1) % 4]; n = np.array([(a + d) / 2 - x, (b + e) / 2, 0]); n /= np.linalg.norm(n); q(m, [(a, b, PH), (d, e, PH), (d, e, T0), (a, b, T0)], n, 'cap', ((0, 0), (.5, 0), (.5, .12), (0, .12))); q(m, [(a, b, T0), (d, e, T0), (x, 0, T1)], n * .22 + (0, 0, 1), 'cap', ((0, .15), (.6, .15), (.3, .9)))
+    q(m, [(p[0], p[1], PH) for p in P], (0, 0, -1), 'cap')
+    if not Z.LOW:
+        for z in (.45, 2.2): box(m, x + s * h, x + s * (h + .008), -.17, -.03, z - .09, z + .09, 'steel', .002)
 
 
-def leaf(m, hinge_x, sign, angle):
-    """стулка 3 м від завіси в бік sign (-1 ліва, +1 права); angle 0 - зачинена, 90 - відчинена на північ"""
-    t = Mesh(); L = 3.0 - .02
-    x0, x1 = (0, L) if sign < 0 else (-L, 0)
-    um = lambda x: (x - x0) / L
-    def f(face, p):
-        u = um(p[0]) if sign < 0 else 1 - um(p[0])                          # права стулка дзеркальна до лівої: розкіс симетричний
-        if face in 'ns': return uv('leaf', u if face == 's' else 1 - u, (p[2] - .1) / LH)
-        return uv('leaf', .01, .5)                                           # торці кольору рами
-    t.box(x0, x1, -.025, .025, .1, .1 + LH, f)
-    for z in (.45, .1 + LH - .35):                                           # дві завіси
-        hx0, hx1 = (-.04, .06) if sign < 0 else (-.06, .04)
-        t.box(hx0, hx1, -.04, .04, z, z + .12, lambda fc, p: uv('black', .5, .5))
-    rot = (-sign) * angle
-    m.extend(t.transformed(rot, (hinge_x, -.12, 0)))
+def leaf(m):
+    """ліва стулка від завіси в нулі на схід: рама 60 x 40, дві поперечки, розкіс, лист 2 мм спереду, приварений ззовні"""
+    z0, z1 = .1, .1 + LH; y0, y1 = -.02, .02; x0, x1 = .03, .03 + LL
+    for s, y in ((-1, y0 - .003), (1, y0 - .001)): q(m, [(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], (0, s, 0), 'leaf', ((0, 0), (1, 0), (1, 1), (0, 1)))
+    if Z.LOW: return
+    for a, b, c, d in ((x0, x1, z0, z0 + .06), (x0, x1, z1 - .06, z1), (x0, x0 + .06, z0 + .06, z1 - .06), (x1 - .06, x1, z0 + .06, z1 - .06), (x0 + .06, x1 - .06, 1.0, 1.05), (x0 + .06, x1 - .06, 1.8, 1.85)): box(m, a, b, y0, y1, c, d, 'green', .005)
+    for a, b in (((x0 + .06, z0 + .07), (x1 - .08, 1.0)), ((x0 + .06, 1.06), (x1 - .08, 1.79)), ((x0 + .06, 1.86), (x1 - .08, z1 - .07))):                 # розкоси в кожній комірці - від завіси вгору
+        d = np.array([b[0] - a[0], 0, b[1] - a[1]]); L = np.linalg.norm(d); t = made(box, 0, L, -.018, .018, -.02, .02, 'green', .004); m.tris += moved(t, a[0], 0, a[1], roll=-math.atan2(d[2], d[0])).tris
+    for z in (.45, 2.2):                                                                              # точені завіси з «краплею»
+        turn(m, [(0, -.075), (.012, -.066), (.016, -.05), (.016, -.002), (.0145, 0), (.0145, .002), (.016, .004), (.016, .05), (.012, .066), (0, .075)], 'dark', (0, -.02, z), n=16, hard=40); box(m, .008, .05, -.026, -.014, z + .006, z + .05, 'dark', .002)
 
 
-def gates(open_):
-    m = Mesh(); pillar(m, -PX); pillar(m, PX)
-    hx = PX - PW / 2 - .06                                                  # 6 см від стовпа: відчинена стулка не заходить у цеглу
-    leaf(m, -hx, -1, 90 if open_ else 0); leaf(m, hx, 1, 90 if open_ else 0)
-    if not open_: rbox(m, -.04, .04, -.08, -.02, .1, 1.0, 'metal', 'nsewt')                         # засув
-    rbox(m, -.06, .06, -.06, .06, 0, .05, 'metal', 't')                                               # стопор у землі
-    return m
+def mirrored(t): r = Mesh(); r.tris = [tuple((np.asarray(p) * (-1, 1, 1), np.asarray(n) * (-1, 1, 1), u) for p, n, u in tri[::-1]) for tri in t.tris]; return r
+
+
+def gates(m, open_):
+    for s in (-1, 1): pillar(m, s * PX, -s)
+    hx = PX - PW / 2 - .035; a = math.radians(90 if open_ else 0); L = moved(made(leaf), yaw=a); m.tris += moved(L, -hx, -.10).tris + moved(mirrored(L), hx, -.10).tris
+    if Z.LOW: return
+    if not open_:                                                                                     # засув у трьох скобах і навісний замок
+        z = 1.2; pipe(m, [(-.42, -.135, z), (.24, -.135, z)], .013, 'steel', 12); [box(m, x - .012, x + .012, -.156, -.123, z - .022, z + .022, 'dark', .002) for x in (-.30, -.08, .10)]; pipe(m, [(-.40, -.135, z), (-.40, -.20, z)], .009, 'steel', 10); padlock(m, .10, -.165, z - .02)
+    box(m, -.03, .03, .0 if not open_ else -.13, .03 if not open_ else -.10, -.05, .09, 'steel', .004)                                # упор у землі
+
+
+def padlock(m, x, y, z):
+    pipe(m, [(x - .014, y, z - .045), (x - .014, y, z + .01), (x + .014, y, z + .01), (x + .014, y, z - .045)], .004, 'steel', 8, .013); box(m, x - .027, x + .027, y - .011, y + .011, z - .095, z - .042, 'dark', .005)
 
 
 # ---------------------------------------------------------------- шлагбаум
-def barrier(up):
-    m = Mesh(); rbox(m, -.18, .18, -.15, .15, 0, 1.05, 'post', 'nsewt')                                # тумба з приводом
-    rbox(m, -.25, .25, -.2, .2, -.05, .05, 'conc', 'nsewt', (1, 1))
-    arm = Mesh(); s = lambda f, p: uv('stripe', min(max((p[0]) / 4.5, 0), 1), .5) if f in 'nstb' else uv('stripe', 0, .5)
-    arm.box(-.45, 4.5, -.24, -.16, -.05, .05, s)                                # стріла на осі збоку тумби (південний бік)
-    cw = Mesh(); cw.box(-.65, -.25, -.26, -.14, -.09, .09, lambda f, p: uv('black', .5, .5))
-    cw.box(-.06, .06, -.16, -.15, -.06, .06, lambda f, p: uv('black', .5, .5))     # вісь
-    arm.extend(cw)
-    if up:                                                                                             # поворот на 85 градусів навколо осі y у точці (0, 0, 1.0)
-        a = math.radians(85); ca, sa = math.cos(a), math.sin(a)
-        R = np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])
-        arm.tris = [tuple((R @ p + np.array([0, 0, 1.0]), R @ nn, u) for p, nn, u in t) for t in arm.tris]
-    else:
-        arm = arm.transformed(0, (0, 0, 1.0))
-        rbox(m, 4.32, 4.4, -.24, -.16, 0, .88, 'post', 'nsewt'); rbox(m, 4.25, 4.47, -.27, -.13, .88, .95, 'post', 'nsewt')  # опора з виделкою
-    m.extend(arm); return m
+def bolt(m, x, y, z, r=.011): turn(m, [(r * 1.7, 0), (r * 1.7, .003), (r, .0031), (r, .012), (r * .55, .0121), (r * .55, .025), (0, .026)], 'steel', (x, y, z), n=6 if not Z.LOW else 4, hard=20)
+
+
+def arm(m):
+    """рухома частина, вісь у нулі: противага 140 x 140 мм, перехід, труба-муфта й стріла"""
+    box(m, -.90, -.02, -.07, .07, -.07, .07, 'red', .012); n = 24 if not Z.LOW else 8; S = []                                         # квадрат -> коло
+    for x, r, sq in ((-.02, .07, 1), (.10, .049, 0)):
+        S.append([np.array((x, *((r * math.cos(t), r * math.sin(t)) if not sq else (lambda c, s: (r * c / max(abs(c), abs(s)), r * s / max(abs(c), abs(s))))(math.cos(t), math.sin(t))))) for t in np.linspace(0, 2 * math.pi, n + 1)])
+    for i in range(n): e = S[0][i][1:] + S[0][i + 1][1:]; q(m, [S[0][i], S[1][i], S[1][i + 1], S[0][i + 1]], (.3, *(e / np.linalg.norm(e))), 'red', ((.3, .4), (.33, .4), (.33, .5), (.3, .5)))
+    turn(m, [(.049, .10), (.049, .55), (.038, .552)], 'red', axis=(1, 0, 0), n=28); turn(m, [(.038, .55), (.038, 4.49), (.0385, 4.491)], 'stripe', axis=(1, 0, 0), n=28); turn(m, [(.040, 4.45), (.040, 4.50), (.034, 4.507), (0, 4.508)], 'dark', axis=(1, 0, 0), n=28)
+    if Z.LOW: return
+    for x in (.30, .48): turn(m, [(.016, 0), (.016, .012), (.009, .0121), (.009, .022), (0, .023)], 'steel', (x, 0, .047), n=6, hard=20)               # стяжні болти муфти
+    turn(m, [(0, -.135), (.016, -.134), (.016, -.105), (.012, -.104), (.012, .104), (.016, .105), (.016, .134), (0, .135)], 'steel', axis=(0, 1, 0), n=16)                    # вісь із гайками
+    box(m, -.78, -.70, -.02, .02, -.112, -.07, 'red', .004)                                           # вухо для замка
+
+
+def barrier(m, up):
+    box(m, -.28, .28, -.28, .28, -.25, .02, 'conc', .015); box(m, -.19, .19, -.19, .19, .02, .032, 'red', .003)
+    for s in (-1, 1):
+        y = s * .10; box(m, -.04, .04, y - .015, y + .015, .032, 1.07, 'red', .004)
+        if Z.LOW: continue
+        for d in (-1, 1): face(m, [(d * .04, y - .003, .032), (d * .15, y - .003, .032), (d * .04, y - .003, .22)], (0, -1, 0), [Z.uv('red', *u) for u in ((.2, .1), (.23, .1), (.2, .9))]); face(m, [(d * .04, y + .003, .032), (d * .15, y + .003, .032), (d * .04, y + .003, .22)], (0, 1, 0), [Z.uv('red', *u) for u in ((.2, .1), (.23, .1), (.2, .9))]); q(m, [(d * .15, y - .003, .032), (d * .15, y + .003, .032), (d * .04, y + .003, .22), (d * .04, y - .003, .22)], (d * .86, 0, .5), 'red')
+    if not Z.LOW: [bolt(m, a * .155, b * .155, .032) for a in (-1, 1) for b in (-1, 1)]; box(m, -.035, .035, -.085, .085, .55, .59, 'red', .004)
+    m.tris += moved(made(arm), 0, 0, 1.0, roll=math.radians(-85 if up else 0)).tris
+    x = 4.36; box(m, x - .2, x + .2, -.2, .2, -.25, .015, 'conc', .015); pipe(m, [(x, 0, 0), (x, 0, .945)], .038, 'red', 20); box(m, x - .045, x + .045, -.062, .062, .943, .957, 'red', .003)
+    for s in (-1, 1): box(m, x - .03, x + .03, s * .050, s * .058, .957, 1.10, 'red', .002)
+    if not Z.LOW:
+        if not up: pipe(m, [(x, -.075, 1.07), (x, .075, 1.07)], .006, 'steel', 10); padlock(m, x, -.075, 1.075)
+        else: box(m, x - .03, x + .03, -.058, -.05, 1.10, 1.103, 'red', .001)
 
 
 def main():
-    textures()
-    tex, nml = '../../textures/checkpoint.png', '../../textures/checkpoint_NML.png'
-    nm, ng = kpp()                                                         # ~100 трикутників: один LOD, інакше здалеку вікна наскрізні
-    write_obj8(object_path('buildings/checkpoint_kpp.obj'), [(0, 4000, [(nm, ['ATTR_no_blend\t0.5']), (ng, ['ATTR_blend'])])], tex, nml)
-    print('checkpoint_kpp', len(nm.tris) + len(ng.tris))
-    for name, mesh, lod in (('gate_steel_6m_closed', gates(False), 2000), ('gate_steel_6m_open', gates(True), 2000),
-                            ('barrier_arm_down', barrier(False), 800), ('barrier_arm_up', barrier(True), 800)):
-        write_obj8(object_path('fences/%s.obj' % name), [(mesh, 0, lod)], tex, nml, attrs=['ATTR_no_blend\t0.5'])
-        print(name, len(mesh.tris))
+    K = Kit('checkpoint', REG, 2048, 2048, LONG, 20); K.bind(); textures(K); K.save(); nb = ('ATTR_no_blend\t0.5',)
+    K.export('buildings/checkpoint_kpp', kpp, ((False, 0, 160), (True, 160, 4000)), glass=kpp_glass)
+    for n, o in (('closed', False), ('open', True)): K.export('fences/gate_steel_6m_' + n, gates, ((False, 0, 200), (True, 200, 2000)), open_=o)
+    for n, o in (('down', False), ('up', True)): K.export('fences/barrier_arm_' + n, barrier, ((False, 0, 120), (True, 120, 900)), up=o)
 
 
 if __name__ == '__main__':

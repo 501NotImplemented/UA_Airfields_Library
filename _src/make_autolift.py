@@ -176,7 +176,7 @@ def main():
     for st in STATE:
         near, far = build(24, st), build(6, st)
         for v in PAL:
-            lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+            lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
             write_obj8(object_path('vehicles/autolift_%s_%s.obj' % (v, st)), lods, '../../textures/autolift_%s.png' % v, '../../textures/skp11_NML.png')
         print('autolift_*_%s' % st, [sum(len(g.tris) for g in q) for q in (near, far)])
 

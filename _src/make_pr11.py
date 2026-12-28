@@ -3,7 +3,8 @@
 Основа: «ZIL157 trailer TZM-PR11», Labus (JLabus), CC BY 4.0, https://sketchfab.com/3d-models/zil157-trailer-tzm-pr11-11-86157bc2a31d4689976516fbd8064ab0
 Зміни: масштаб за базою тягача 4,23 м, сітку спрощено, текстури перепечено в один атлас, нові кольори, темне скло, варіант без ракети. Осі: x праворуч, y перед, z вгору; колеса на z = 0.
 Запуск: 1) python make_pr11.py prep робоча_тека модель.glb   2) blender ... prep_glb.py -- робоча_тека/prep.json
-        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_pr11.py paint робоча_тека [тека виводу]"""
+        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_pr11.py paint робоча_тека [тека виводу]
+Після генератора: baked_glass.py (справжнє скло й салон), потім headlamps.py."""
 import os
 import sys
 

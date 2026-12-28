@@ -1,4 +1,4 @@
-# UA_Airfields_Library: volleyball net with posts, corner flag, draped court lines
+# UA_Airfields_Library: draped volleyball court lines and their texture
 import numpy as np, os
 from PIL import Image, ImageDraw
 from library_paths import object_path, texture_path
@@ -34,14 +34,7 @@ def write(name,V,extra=(),lod=800,hdr=()):
     L+=["VT\t"+"\t".join("%.4f"%a for a in v) for v in V]+[""]
     L+=["IDX\t%d"%i for i in range(n)]+[""]+list(extra)+["TRIS\t0 %d"%n,""]
     open(object_path(name),'w').write("\n".join(L)); print(name,n//3)
-# net: posts at x=+-4.75, height 2.55; net 9.5 x 1.0, top at 2.43
-V=[]; X=4.75
-for x in (-X,X): tube(V,(x,0,0),(x,2.55,0),0.04,'white',10)
-top,bot=2.43,1.43; L=2*X-0.1
-q=[(-L/2,bot,0),(L/2,bot,0),(L/2,top,0),(-L/2,top,0)]; reps=L/2.5
-quad(V,q,(0,0,1),[(0,0.5),(reps,0.5),(reps,0.995),(0,0.995)],double=True)
-for y in (bot,top): tube(V,(-X,y,0),(X,y,0),0.004,'white',4)   # cables
-write('recreation/volleyball_net.obj',V,extra=["ATTR_LOD\t0\t800","ATTR_no_blend\t0.5"],hdr=["TEXTURE\t../../textures/volleyball.png"])
+# net with posts: make_leisure.py (this script must not write recreation/volleyball_net.obj)
 # corner flag: make_small_outdoor.py
 # draped court lines 9 x 18 m (outline + centre line), 5 cm wide
 V=[]; w=0.05; hx,hz=4.5,9.0

@@ -101,7 +101,7 @@ def main():
     for v in PAL: A.textures(v, 'apa80', PAL, U.mk(YR, ZZ, marks), YR, ZZ, C.CAB0)
     near, far = U.build(body, YR, ZZ, 24), U.build(body, YR, ZZ, 6)
     for v in PAL:
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/apa80_%s.obj' % v), lods, '../../textures/apa80_%s.png' % v, '../../textures/apa80_NML.png'); print('apa80_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

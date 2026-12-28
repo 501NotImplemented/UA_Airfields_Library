@@ -431,10 +431,15 @@ EXPORT ua_airfields/masts/apron_mast_30m.obj objects/masts/apron_mast_30m.obj
 EXPORT ua_airfields/masts/wire_antenna_dipole_40m.obj objects/masts/wire_antenna_dipole_40m.obj
 EXPORT ua_airfields/masts/wire_antenna_inverted_v.obj objects/masts/wire_antenna_inverted_v.obj
 EXPORT ua_airfields/masts/approach_light_single.obj objects/masts/approach_light_single.obj
+EXPORT ua_airfields/masts/approach_light_single_lit.obj objects/masts/approach_light_single_lit.obj
 EXPORT ua_airfields/masts/approach_light_horizon_30m.obj objects/masts/approach_light_horizon_30m.obj
+EXPORT ua_airfields/masts/approach_light_horizon_30m_lit.obj objects/masts/approach_light_horizon_30m_lit.obj
 EXPORT ua_airfields/masts/approach_mast_3m.obj objects/masts/approach_mast_3m.obj
+EXPORT ua_airfields/masts/approach_mast_3m_lit.obj objects/masts/approach_mast_3m_lit.obj
 EXPORT ua_airfields/masts/approach_mast_6m.obj objects/masts/approach_mast_6m.obj
+EXPORT ua_airfields/masts/approach_mast_6m_lit.obj objects/masts/approach_mast_6m_lit.obj
 EXPORT ua_airfields/masts/approach_mast_12m.obj objects/masts/approach_mast_12m.obj
+EXPORT ua_airfields/masts/approach_mast_12m_lit.obj objects/masts/approach_mast_12m_lit.obj
 EXPORT ua_airfields/masts/runway_light_white.obj objects/masts/runway_light_white.obj
 EXPORT ua_airfields/masts/runway_light_yellow.obj objects/masts/runway_light_yellow.obj
 EXPORT ua_airfields/masts/runway_light_stepped_white.obj objects/masts/runway_light_stepped_white.obj
@@ -442,15 +447,22 @@ EXPORT ua_airfields/masts/threshold_light_green.obj objects/masts/threshold_ligh
 EXPORT ua_airfields/masts/runway_end_light_red.obj objects/masts/runway_end_light_red.obj
 EXPORT ua_airfields/masts/taxi_light_blue.obj objects/masts/taxi_light_blue.obj
 EXPORT ua_airfields/masts/projector_light_green.obj objects/masts/projector_light_green.obj
+EXPORT ua_airfields/masts/projector_light_green_lit.obj objects/masts/projector_light_green_lit.obj
 EXPORT ua_airfields/masts/projector_light_red.obj objects/masts/projector_light_red.obj
+EXPORT ua_airfields/masts/projector_light_red_lit.obj objects/masts/projector_light_red_lit.obj
 EXPORT ua_airfields/masts/projector_light_white.obj objects/masts/projector_light_white.obj
+EXPORT ua_airfields/masts/projector_light_white_lit.obj objects/masts/projector_light_white_lit.obj
 EXPORT ua_airfields/masts/flush_light_white.obj objects/masts/flush_light_white.obj
 EXPORT ua_airfields/masts/flush_light_green.obj objects/masts/flush_light_green.obj
 EXPORT ua_airfields/masts/flush_light_red.obj objects/masts/flush_light_red.obj
 EXPORT ua_airfields/masts/portable_light_white.obj objects/masts/portable_light_white.obj
+EXPORT ua_airfields/masts/portable_light_white_lit.obj objects/masts/portable_light_white_lit.obj
 EXPORT ua_airfields/masts/portable_light_green.obj objects/masts/portable_light_green.obj
+EXPORT ua_airfields/masts/portable_light_green_lit.obj objects/masts/portable_light_green_lit.obj
 EXPORT ua_airfields/masts/portable_light_red.obj objects/masts/portable_light_red.obj
+EXPORT ua_airfields/masts/portable_light_red_lit.obj objects/masts/portable_light_red_lit.obj
 EXPORT ua_airfields/masts/portable_floodlight.obj objects/masts/portable_floodlight.obj
+EXPORT ua_airfields/masts/portable_floodlight_lit.obj objects/masts/portable_floodlight_lit.obj
 
 # Navigation aids: NDB (outer/inner locator) antennas, equipment cabin, marker beacon
 EXPORT ua_airfields/navaids/marker_beacon_mast.obj objects/navaids/marker_beacon_mast.obj
@@ -858,7 +870,9 @@ EXPORT ua_airfields/vehicles/passenger/uaz452_airstair.obj objects/vehicles/uaz4
 
 # vehicles/radars_control: Radars, radio stations, flight control
 EXPORT ua_airfields/vehicles/radars_control/apm90_khaki.obj objects/vehicles/apm90_khaki.obj
+EXPORT ua_airfields/vehicles/radars_control/apm90_khaki_lit.obj objects/vehicles/apm90_khaki_lit.obj
 EXPORT ua_airfields/vehicles/radars_control/apm90_orange.obj objects/vehicles/apm90_orange.obj
+EXPORT ua_airfields/vehicles/radars_control/apm90_orange_lit.obj objects/vehicles/apm90_orange_lit.obj
 EXPORT ua_airfields/vehicles/radars_control/p15_khaki.obj objects/vehicles/p15_khaki.obj
 EXPORT ua_airfields/vehicles/radars_control/p15_rot_khaki.obj objects/vehicles/p15_rot_khaki.obj
 EXPORT ua_airfields/vehicles/radars_control/p15_travel_khaki.obj objects/vehicles/p15_travel_khaki.obj

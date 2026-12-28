@@ -13,10 +13,10 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="a22_white"></a><img src="../previews/aircraft/a22_white.jpg" width="200" alt="Aeroprakt A-22, white"><br><b>Aeroprakt A-22, white</b><br><code>a22_white</code><br>9.56 x 6.17 x 2.41 m</td>
 <td align="center" valign="top" width="25%"><a name="a22_yellow"></a><img src="../previews/aircraft/a22_yellow.jpg" width="200" alt="Aeroprakt A-22, yellow"><br><b>Aeroprakt A-22, yellow</b><br><code>a22_yellow</code><br>9.56 x 6.17 x 2.41 m</td>
 <td align="center" valign="top" width="25%"><a name="an2_parked"></a><img src="../previews/aircraft/an2_parked.jpg" width="200" alt="Antonov An-2, parked"><br><b>Antonov An-2, parked</b><br><code>an2_parked</code><br>18.2 x 12.4 x 4.34 m</td>
-<td align="center" valign="top" width="25%"><a name="blanik_silver"></a><img src="../previews/aircraft/blanik_silver.jpg" width="200" alt="LET L-13 Blanik glider, silver"><br><b>LET L-13 Blanik glider, silver</b><br><code>blanik_silver</code><br>15.8 x 8.48 x 3.33 m</td>
+<td align="center" valign="top" width="25%"><a name="blanik_silver"></a><img src="../previews/aircraft/blanik_silver.jpg" width="200" alt="LET L-13 Blanik glider, silver"><br><b>LET L-13 Blanik glider, silver</b><br><code>blanik_silver</code><br>15.9 x 8.48 x 3.2 m</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><a name="blanik_white"></a><img src="../previews/aircraft/blanik_white.jpg" width="200" alt="LET L-13 Blanik glider, white"><br><b>LET L-13 Blanik glider, white</b><br><code>blanik_white</code><br>15.8 x 8.48 x 3.33 m</td>
+<td align="center" valign="top" width="25%"><a name="blanik_white"></a><img src="../previews/aircraft/blanik_white.jpg" width="200" alt="LET L-13 Blanik glider, white"><br><b>LET L-13 Blanik glider, white</b><br><code>blanik_white</code><br>15.9 x 8.48 x 3.2 m</td>
 <td align="center" valign="top" width="25%"><a name="glider_trailer"></a><img src="../previews/aircraft/glider_trailer.jpg" width="200" alt="Glider trailer"><br><b>Glider trailer</b><br><code>glider_trailer</code><br>2 x 10.6 x 2.55 m</td>
 <td align="center" valign="top" width="25%"><a name="pzl101_gawron"></a><img src="../previews/aircraft/pzl101_gawron.jpg" width="200" alt="PZL-101 Gawron"><br><b>PZL-101 Gawron</b><br><code>pzl101_gawron</code><br>12.7 x 9 x 3.09 m</td>
 <td align="center" valign="top" width="25%"><a name="trike_blue"></a><img src="../previews/aircraft/trike_blue.jpg" width="200" alt="Weight-shift trike, blue"><br><b>Weight-shift trike, blue</b><br><code>trike_blue</code><br>10 x 3.91 x 4.14 m</td>
@@ -28,8 +28,8 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="yak12a"></a><img src="../previews/aircraft/yak12a.jpg" width="200" alt="Yakovlev Yak-12A"><br><b>Yakovlev Yak-12A</b><br><code>yak12a</code><br>12.7 x 9.09 x 2.92 m</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><a name="yak18t_blue"></a><img src="../previews/aircraft/yak18t_blue.jpg" width="200" alt="Yakovlev Yak-18T, blue"><br><b>Yakovlev Yak-18T, blue</b><br><code>yak18t_blue</code><br>11.2 x 8.49 x 3.1 m</td>
-<td align="center" valign="top" width="25%"><a name="yak18t_red"></a><img src="../previews/aircraft/yak18t_red.jpg" width="200" alt="Yakovlev Yak-18T, red"><br><b>Yakovlev Yak-18T, red</b><br><code>yak18t_red</code><br>11.2 x 8.57 x 3.1 m</td>
+<td align="center" valign="top" width="25%"><a name="yak18t_blue"></a><img src="../previews/aircraft/yak18t_blue.jpg" width="200" alt="Yakovlev Yak-18T, blue"><br><b>Yakovlev Yak-18T, blue</b><br><code>yak18t_blue</code><br>11.2 x 8.49 x 3.25 m</td>
+<td align="center" valign="top" width="25%"><a name="yak18t_red"></a><img src="../previews/aircraft/yak18t_red.jpg" width="200" alt="Yakovlev Yak-18T, red"><br><b>Yakovlev Yak-18T, red</b><br><code>yak18t_red</code><br>11.2 x 8.57 x 3.25 m</td>
 <td align="center" valign="top" width="25%"><a name="yak52_blue"></a><img src="../previews/aircraft/yak52_blue.jpg" width="200" alt="Yakovlev Yak-52, blue"><br><b>Yakovlev Yak-52, blue</b><br><code>yak52_blue</code><br>9.28 x 7.75 x 3.02 m</td>
 <td align="center" valign="top" width="25%"><a name="yak52_red"></a><img src="../previews/aircraft/yak52_red.jpg" width="200" alt="Yakovlev Yak-52, red"><br><b>Yakovlev Yak-52, red</b><br><code>yak52_red</code><br>9.28 x 7.75 x 3.02 m</td>
 </tr>
@@ -43,26 +43,26 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <tr>
 <td align="center" valign="top" width="25%"><a name="an24_stripes"></a><img src="../previews/aircraft/an24_stripes.jpg" width="200" alt="Antonov An-24, stripes"><br><b>Antonov An-24, stripes</b><br><code>an24_stripes</code><br>29.2 x 23.6 x 8.34 m</td>
 <td align="center" valign="top" width="25%"><a name="an24_white"></a><img src="../previews/aircraft/an24_white.jpg" width="200" alt="Antonov An-24, white"><br><b>Antonov An-24, white</b><br><code>an24_white</code><br>29.2 x 23.6 x 8.34 m</td>
-<td align="center" valign="top" width="25%"><a name="an28_blue"></a><img src="../previews/aircraft/an28_blue.jpg" width="200" alt="Antonov An-28, blue"><br><b>Antonov An-28, blue</b><br><code>an28_blue</code><br>22.1 x 13 x 4.96 m</td>
-<td align="center" valign="top" width="25%"><a name="an28_ua"></a><img src="../previews/aircraft/an28_ua.jpg" width="200" alt="Antonov An-28, ua"><br><b>Antonov An-28, ua</b><br><code>an28_ua</code><br>22.1 x 13 x 4.96 m</td>
+<td align="center" valign="top" width="25%"><a name="an28_blue"></a><img src="../previews/aircraft/an28_blue.jpg" width="200" alt="Antonov An-28, blue"><br><b>Antonov An-28, blue</b><br><code>an28_blue</code><br>22.1 x 13.1 x 4.88 m</td>
+<td align="center" valign="top" width="25%"><a name="an28_ua"></a><img src="../previews/aircraft/an28_ua.jpg" width="200" alt="Antonov An-28, ua"><br><b>Antonov An-28, ua</b><br><code>an28_ua</code><br>22.1 x 13.1 x 4.88 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="an74_antonov"></a><img src="../previews/aircraft/an74_antonov.jpg" width="200" alt="Antonov An-74, antonov"><br><b>Antonov An-74, antonov</b><br><code>an74_antonov</code><br>31.5 x 28 x 8.75 m</td>
 <td align="center" valign="top" width="25%"><a name="an74_ua"></a><img src="../previews/aircraft/an74_ua.jpg" width="200" alt="Antonov An-74, ua"><br><b>Antonov An-74, ua</b><br><code>an74_ua</code><br>31.5 x 28 x 8.75 m</td>
-<td align="center" valign="top" width="25%"><a name="an140_blue"></a><img src="../previews/aircraft/an140_blue.jpg" width="200" alt="Antonov An-140, blue"><br><b>Antonov An-140, blue</b><br><code>an140_blue</code><br>24.5 x 22.6 x 8.19 m</td>
-<td align="center" valign="top" width="25%"><a name="an140_red"></a><img src="../previews/aircraft/an140_red.jpg" width="200" alt="Antonov An-140, red"><br><b>Antonov An-140, red</b><br><code>an140_red</code><br>24.5 x 22.6 x 8.19 m</td>
+<td align="center" valign="top" width="25%"><a name="an140_blue"></a><img src="../previews/aircraft/an140_blue.jpg" width="200" alt="Antonov An-140, blue"><br><b>Antonov An-140, blue</b><br><code>an140_blue</code><br>24.5 x 22.6 x 8.2 m</td>
+<td align="center" valign="top" width="25%"><a name="an140_red"></a><img src="../previews/aircraft/an140_red.jpg" width="200" alt="Antonov An-140, red"><br><b>Antonov An-140, red</b><br><code>an140_red</code><br>24.5 x 22.6 x 8.2 m</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><a name="an148_blue"></a><img src="../previews/aircraft/an148_blue.jpg" width="200" alt="Antonov An-148, blue"><br><b>Antonov An-148, blue</b><br><code>an148_blue</code><br>28.9 x 29.1 x 8.32 m</td>
-<td align="center" valign="top" width="25%"><a name="an148_ua"></a><img src="../previews/aircraft/an148_ua.jpg" width="200" alt="Antonov An-148, ua"><br><b>Antonov An-148, ua</b><br><code>an148_ua</code><br>28.9 x 29.1 x 8.32 m</td>
+<td align="center" valign="top" width="25%"><a name="an148_blue"></a><img src="../previews/aircraft/an148_blue.jpg" width="200" alt="Antonov An-148, blue"><br><b>Antonov An-148, blue</b><br><code>an148_blue</code><br>28.9 x 29.2 x 8.32 m</td>
+<td align="center" valign="top" width="25%"><a name="an148_ua"></a><img src="../previews/aircraft/an148_ua.jpg" width="200" alt="Antonov An-148, ua"><br><b>Antonov An-148, ua</b><br><code>an148_ua</code><br>28.9 x 29.2 x 8.32 m</td>
 <td align="center" valign="top" width="25%"><a name="il18_blue"></a><img src="../previews/aircraft/il18_blue.jpg" width="200" alt="Ilyushin Il-18, blue"><br><b>Ilyushin Il-18, blue</b><br><code>il18_blue</code><br>37.4 x 35.8 x 10.3 m</td>
 <td align="center" valign="top" width="25%"><a name="il18_white"></a><img src="../previews/aircraft/il18_white.jpg" width="200" alt="Ilyushin Il-18, white"><br><b>Ilyushin Il-18, white</b><br><code>il18_white</code><br>37.4 x 35.8 x 10.3 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="il62_blue"></a><img src="../previews/aircraft/il62_blue.jpg" width="200" alt="Ilyushin Il-62, blue"><br><b>Ilyushin Il-62, blue</b><br><code>il62_blue</code><br>43 x 52.9 x 12.4 m</td>
 <td align="center" valign="top" width="25%"><a name="il62_ua"></a><img src="../previews/aircraft/il62_ua.jpg" width="200" alt="Ilyushin Il-62, ua"><br><b>Ilyushin Il-62, ua</b><br><code>il62_ua</code><br>43 x 52.9 x 12.4 m</td>
-<td align="center" valign="top" width="25%"><a name="l410_blue"></a><img src="../previews/aircraft/l410_blue.jpg" width="200" alt="LET L-410, blue"><br><b>LET L-410, blue</b><br><code>l410_blue</code><br>19.1 x 14.3 x 5.89 m</td>
-<td align="center" valign="top" width="25%"><a name="l410_red"></a><img src="../previews/aircraft/l410_red.jpg" width="200" alt="LET L-410, red"><br><b>LET L-410, red</b><br><code>l410_red</code><br>19.1 x 14.3 x 5.89 m</td>
+<td align="center" valign="top" width="25%"><a name="l410_blue"></a><img src="../previews/aircraft/l410_blue.jpg" width="200" alt="LET L-410, blue"><br><b>LET L-410, blue</b><br><code>l410_blue</code><br>19.5 x 14.3 x 5.91 m</td>
+<td align="center" valign="top" width="25%"><a name="l410_red"></a><img src="../previews/aircraft/l410_red.jpg" width="200" alt="LET L-410, red"><br><b>LET L-410, red</b><br><code>l410_red</code><br>19.5 x 14.3 x 5.91 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="li2_metal"></a><img src="../previews/aircraft/li2_metal.jpg" width="200" alt="Lisunov Li-2, metal"><br><b>Lisunov Li-2, metal</b><br><code>li2_metal</code><br>28.8 x 19.5 x 5.84 m</td>
@@ -72,9 +72,9 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="tu154_ua"></a><img src="../previews/aircraft/tu154_ua.jpg" width="200" alt="Tupolev Tu-154, ua"><br><b>Tupolev Tu-154, ua</b><br><code>tu154_ua</code><br>37.5 x 48.2 x 11.2 m</td>
-<td align="center" valign="top" width="25%"><a name="yak40_blue"></a><img src="../previews/aircraft/yak40_blue.jpg" width="200" alt="Yakovlev Yak-40, blue"><br><b>Yakovlev Yak-40, blue</b><br><code>yak40_blue</code><br>25 x 20.2 x 6.81 m</td>
-<td align="center" valign="top" width="25%"><a name="yak40_navy"></a><img src="../previews/aircraft/yak40_navy.jpg" width="200" alt="Yakovlev Yak-40, navy"><br><b>Yakovlev Yak-40, navy</b><br><code>yak40_navy</code><br>25 x 20.2 x 6.81 m</td>
-<td align="center" valign="top" width="25%"><a name="yak42_lviv"></a><img src="../previews/aircraft/yak42_lviv.jpg" width="200" alt="Yakovlev Yak-42, lviv"><br><b>Yakovlev Yak-42, lviv</b><br><code>yak42_lviv</code><br>34.7 x 35.7 x 10 m</td>
+<td align="center" valign="top" width="25%"><a name="yak40_blue"></a><img src="../previews/aircraft/yak40_blue.jpg" width="200" alt="Yakovlev Yak-40, blue"><br><b>Yakovlev Yak-40, blue</b><br><code>yak40_blue</code><br>25 x 20.2 x 6.57 m</td>
+<td align="center" valign="top" width="25%"><a name="yak40_navy"></a><img src="../previews/aircraft/yak40_navy.jpg" width="200" alt="Yakovlev Yak-40, navy"><br><b>Yakovlev Yak-40, navy</b><br><code>yak40_navy</code><br>25 x 20.2 x 6.57 m</td>
+<td align="center" valign="top" width="25%"><a name="yak42_lviv"></a><img src="../previews/aircraft/yak42_lviv.jpg" width="200" alt="Yakovlev Yak-42, lviv"><br><b>Yakovlev Yak-42, lviv</b><br><code>yak42_lviv</code><br>34.9 x 36.1 x 9.83 m</td>
 </tr>
 </table>
 
@@ -93,7 +93,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="tu22_metal"></a><img src="../previews/aircraft/tu22_metal.jpg" width="200" alt="Tupolev Tu-22, metal"><br><b>Tupolev Tu-22, metal</b><br><code>tu22_metal</code><br>23.1 x 42.7 x 9.81 m</td>
 <td align="center" valign="top" width="25%"><a name="tu22m3_stored"></a><img src="../previews/aircraft/tu22m3_stored.jpg" width="200" alt="Tupolev Tu-22M3, stored"><br><b>Tupolev Tu-22M3, stored</b><br><code>tu22m3_stored</code><br>34.3 x 42.9 x 11.2 m</td>
 <td align="center" valign="top" width="25%"><a name="tu22m3_ua"></a><img src="../previews/aircraft/tu22m3_ua.jpg" width="200" alt="Tupolev Tu-22M3, ua"><br><b>Tupolev Tu-22M3, ua</b><br><code>tu22m3_ua</code><br>34.3 x 42.9 x 11.2 m</td>
-<td align="center" valign="top" width="25%"><a name="tu95_grey"></a><img src="../previews/aircraft/tu95_grey.jpg" width="200" alt="Tupolev Tu-95, grey"><br><b>Tupolev Tu-95, grey</b><br><code>tu95_grey</code><br>50.3 x 46.3 x 13.4 m</td>
+<td align="center" valign="top" width="25%"><a name="tu95_grey"></a><img src="../previews/aircraft/tu95_grey.jpg" width="200" alt="Tupolev Tu-95, grey"><br><b>Tupolev Tu-95, grey</b><br><code>tu95_grey</code><br>50.1 x 48.9 x 13.1 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="tu160_stored"></a><img src="../previews/aircraft/tu160_stored.jpg" width="200" alt="Tupolev Tu-160, stored"><br><b>Tupolev Tu-160, stored</b><br><code>tu160_stored</code><br>55.7 x 54 x 13 m</td>
@@ -124,8 +124,8 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="mig17f_monument"></a><img src="../previews/aircraft/mig17f_monument.jpg" width="200" alt="MiG-17F, monument"><br><b>MiG-17F, monument</b><br><code>mig17f_monument</code><br>9.62 x 11.4 x 5.3 m</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><a name="mig21_camo"></a><img src="../previews/aircraft/mig21_camo.jpg" width="200" alt="MiG-21bis, camo"><br><b>MiG-21bis, camo</b><br><code>mig21_camo</code><br>7.16 x 15.9 x 4.3 m</td>
-<td align="center" valign="top" width="25%"><a name="mig21_metal"></a><img src="../previews/aircraft/mig21_metal.jpg" width="200" alt="MiG-21bis, metal"><br><b>MiG-21bis, metal</b><br><code>mig21_metal</code><br>7.16 x 15.9 x 4.3 m</td>
+<td align="center" valign="top" width="25%"><a name="mig21_camo"></a><img src="../previews/aircraft/mig21_camo.jpg" width="200" alt="MiG-21bis, camo"><br><b>MiG-21bis, camo</b><br><code>mig21_camo</code><br>7.16 x 15.6 x 4.3 m</td>
+<td align="center" valign="top" width="25%"><a name="mig21_metal"></a><img src="../previews/aircraft/mig21_metal.jpg" width="200" alt="MiG-21bis, metal"><br><b>MiG-21bis, metal</b><br><code>mig21_metal</code><br>7.16 x 15.6 x 4.3 m</td>
 <td align="center" valign="top" width="25%"><a name="mig23ml_camo"></a><img src="../previews/aircraft/mig23ml_camo.jpg" width="200" alt="MiG-23ML, camo"><br><b>MiG-23ML, camo</b><br><code>mig23ml_camo</code><br>14 x 17.8 x 4.55 m</td>
 <td align="center" valign="top" width="25%"><a name="mig23ml_grey"></a><img src="../previews/aircraft/mig23ml_grey.jpg" width="200" alt="MiG-23ML, grey"><br><b>MiG-23ML, grey</b><br><code>mig23ml_grey</code><br>14 x 17.8 x 4.55 m</td>
 </tr>
@@ -171,9 +171,9 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="mi2_canvas_cover"></a><img src="../previews/aircraft/mi2_canvas_cover.jpg" width="200" alt="Mil Mi-2, canvas cover"><br><b>Mil Mi-2, canvas cover</b><br><code>mi2_canvas_cover</code><br>14.8 x 16.3 x 3.75 m</td>
-<td align="center" valign="top" width="25%"><a name="mi2_crimson"></a><img src="../previews/aircraft/mi2_crimson.jpg" width="200" alt="Mil Mi-2, crimson"><br><b>Mil Mi-2, crimson</b><br><code>mi2_crimson</code><br>11.7 x 15.9 x 4.09 m</td>
-<td align="center" valign="top" width="25%"><a name="mi2_white"></a><img src="../previews/aircraft/mi2_white.jpg" width="200" alt="Mil Mi-2, white"><br><b>Mil Mi-2, white</b><br><code>mi2_white</code><br>11.7 x 15.9 x 4.09 m</td>
-<td align="center" valign="top" width="25%"><a name="mi2_yellow"></a><img src="../previews/aircraft/mi2_yellow.jpg" width="200" alt="Mil Mi-2, yellow"><br><b>Mil Mi-2, yellow</b><br><code>mi2_yellow</code><br>11.7 x 15.9 x 4.09 m</td>
+<td align="center" valign="top" width="25%"><a name="mi2_crimson"></a><img src="../previews/aircraft/mi2_crimson.jpg" width="200" alt="Mil Mi-2, crimson"><br><b>Mil Mi-2, crimson</b><br><code>mi2_crimson</code><br>11.7 x 16.3 x 4.09 m</td>
+<td align="center" valign="top" width="25%"><a name="mi2_white"></a><img src="../previews/aircraft/mi2_white.jpg" width="200" alt="Mil Mi-2, white"><br><b>Mil Mi-2, white</b><br><code>mi2_white</code><br>11.7 x 16.3 x 4.09 m</td>
+<td align="center" valign="top" width="25%"><a name="mi2_yellow"></a><img src="../previews/aircraft/mi2_yellow.jpg" width="200" alt="Mil Mi-2, yellow"><br><b>Mil Mi-2, yellow</b><br><code>mi2_yellow</code><br>11.7 x 16.3 x 4.09 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="mi6"></a><img src="../previews/aircraft/mi6.jpg" width="200" alt="Mil Mi-6"><br><b>Mil Mi-6</b><br><code>mi6</code><br>33.6 x 41.4 x 9.44 m</td>
@@ -253,8 +253,8 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="su24m_pixel"></a><img src="../previews/aircraft/su24m_pixel.jpg" width="200" alt="Sukhoi Su-24M, pixel"><br><b>Sukhoi Su-24M, pixel</b><br><code>su24m_pixel</code><br>17.7 x 24.6 x 6.18 m</td>
 </tr>
 <tr>
-<td align="center" valign="top" width="25%"><a name="su25_camo"></a><img src="../previews/aircraft/su25_camo.jpg" width="200" alt="Sukhoi Su-25, camo"><br><b>Sukhoi Su-25, camo</b><br><code>su25_camo</code><br>14.3 x 15.7 x 5.7 m</td>
-<td align="center" valign="top" width="25%"><a name="su25_pixel"></a><img src="../previews/aircraft/su25_pixel.jpg" width="200" alt="Sukhoi Su-25, pixel"><br><b>Sukhoi Su-25, pixel</b><br><code>su25_pixel</code><br>14.3 x 15.7 x 5.7 m</td>
+<td align="center" valign="top" width="25%"><a name="su25_camo"></a><img src="../previews/aircraft/su25_camo.jpg" width="200" alt="Sukhoi Su-25, camo"><br><b>Sukhoi Su-25, camo</b><br><code>su25_camo</code><br>14.3 x 15.7 x 5.1 m</td>
+<td align="center" valign="top" width="25%"><a name="su25_pixel"></a><img src="../previews/aircraft/su25_pixel.jpg" width="200" alt="Sukhoi Su-25, pixel"><br><b>Sukhoi Su-25, pixel</b><br><code>su25_pixel</code><br>14.3 x 15.7 x 5.1 m</td>
 </tr>
 </table>
 
@@ -293,10 +293,10 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="an12_blue"></a><img src="../previews/aircraft/an12_blue.jpg" width="200" alt="Antonov An-12, blue"><br><b>Antonov An-12, blue</b><br><code>an12_blue</code><br>37.8 x 33 x 10.1 m</td>
-<td align="center" valign="top" width="25%"><a name="an12_grey"></a><img src="../previews/aircraft/an12_grey.jpg" width="200" alt="Antonov An-12, grey"><br><b>Antonov An-12, grey</b><br><code>an12_grey</code><br>37.8 x 33 x 10.1 m</td>
-<td align="center" valign="top" width="25%"><a name="an12_grey_26"></a><img src="../previews/aircraft/an12_grey_26.jpg" width="200" alt="Antonov An-12, grey 26"><br><b>Antonov An-12, grey 26</b><br><code>an12_grey_26</code><br>37.8 x 33 x 10.1 m</td>
-<td align="center" valign="top" width="25%"><a name="an12_red"></a><img src="../previews/aircraft/an12_red.jpg" width="200" alt="Antonov An-12, red"><br><b>Antonov An-12, red</b><br><code>an12_red</code><br>37.8 x 33 x 10.1 m</td>
+<td align="center" valign="top" width="25%"><a name="an12_blue"></a><img src="../previews/aircraft/an12_blue.jpg" width="200" alt="Antonov An-12, blue"><br><b>Antonov An-12, blue</b><br><code>an12_blue</code><br>37.8 x 33 x 10.5 m</td>
+<td align="center" valign="top" width="25%"><a name="an12_grey"></a><img src="../previews/aircraft/an12_grey.jpg" width="200" alt="Antonov An-12, grey"><br><b>Antonov An-12, grey</b><br><code>an12_grey</code><br>37.8 x 33 x 10.5 m</td>
+<td align="center" valign="top" width="25%"><a name="an12_grey_26"></a><img src="../previews/aircraft/an12_grey_26.jpg" width="200" alt="Antonov An-12, grey 26"><br><b>Antonov An-12, grey 26</b><br><code>an12_grey_26</code><br>37.8 x 33 x 10.5 m</td>
+<td align="center" valign="top" width="25%"><a name="an12_red"></a><img src="../previews/aircraft/an12_red.jpg" width="200" alt="Antonov An-12, red"><br><b>Antonov An-12, red</b><br><code>an12_red</code><br>37.8 x 33 x 10.5 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="an22_stored"></a><img src="../previews/aircraft/an22_stored.jpg" width="200" alt="Antonov An-22, stored"><br><b>Antonov An-22, stored</b><br><code>an22_stored</code><br>64.5 x 57.4 x 13.3 m</td>

@@ -58,7 +58,15 @@ class Skin:
 
     def dirt(self, mask, c=(70, 64, 54)): self.area(np.clip(mask, 0, 1), c); self.gl[:] -= 60 * np.clip(mask, 0, 1)
 
-    def window(self, d, frame=.018, rim=(52, 54, 54)): self.area(soft(frame - d) * (d > -.004), rim, 60, 0); self.rel[(d > 0) & (d < frame)] += 1; self.al[:] = np.minimum(self.al, soft(d, .008) * 255)
+    def window(self, d, frame=.018, rim=(52, 54, 54)):
+        """проріз d < 0 з рамкою; край у прозорості - плавний перехід на кілька пікселів, бо симулятор ріже текстуру на половині, і вузький перехід дає сходинки"""
+        g = np.clip(sum(np.abs(q) for q in np.gradient(d.astype(float))), 1e-4, .04)                  # метрів на піксель
+        self.area(soft(frame - d) * (d > -4 * g), rim, 60, 0); self.rel[(d > 0) & (d < frame)] += 1; self.al[:] = np.minimum(self.al, soft(d, np.maximum(4 * g, .008)) * 255)
+
+
+def facet(m, P, N, U, keep):
+    """трикутник, лице якого задає обхід сітки (keep - порядок уже правильний), а не згладжені нормалі: на законцівках і різких згинах вони обманюють"""
+    q = list(zip(P, N, U)); m.tris.append(tuple((np.asarray(p, float), np.asarray(n, float) / (np.linalg.norm(n) + 1e-12), u) for p, n, u in (q if keep else q[::-1])))
 
 
 class Body:
@@ -96,14 +104,15 @@ class Body:
     def mesh(self, m, ys, ts, key=None, inset=0., flip=False, uvf=None, sides=(1, -1)):
         """сітка обох бортів; inset - углиб по нормалі, flip - лицем усередину; uvf(y, t) - інша розгортка"""
         ys, ts = np.asarray(ys, float), np.asarray(ts, float); Y, T = np.meshgrid(ys, ts, indexing='ij'); N = self.nrm(Y, T); P = self.pos(Y, T) - N * inset; key = key or self.key; uv = uvf or (lambda y, t: Z.uv(key, (y - self.y0) / (self.y1 - self.y0), t)); nn = -N if flip else N
+        up = (ys[-1] > ys[0]) == (ts[-1] > ts[0])                                            # d/dy x d/dt - назовні на правому борту
         for s in sides:
-            q = np.array([s, 1, 1])
+            q = np.array([s, 1, 1]); keep = (s > 0) == (up != bool(flip))
             for i in range(len(ys) - 1):
                 for j in range(len(ts) - 1):
                     I = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
-                    for tri in ((0, 1, 2), (0, 2, 3)):
-                        p = [P[I[k]] * q for k in tri]
-                        if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) > 1e-9: Z.add_tri(m, p, [nn[I[k]] * q for k in tri], [uv(Y[I[k]], T[I[k]]) for k in tri])
+                    for tr in ((0, 1, 2), (0, 2, 3)):
+                        p = [P[I[k]] * q for k in tr]
+                        if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) > 1e-9: facet(m, p, [nn[I[k]] * q for k in tr], [uv(Y[I[k]], T[I[k]]) for k in tr], keep)
 
     def cut(self, m, y, n, key, N=14, uvf=None, scale=1.):
         """плаский шпангоут: переріз на y лицем у бік n (+1 чи -1 по y)"""
@@ -147,15 +156,15 @@ class Wing:
             q, hi, lo = naca(t, self.camber, n); p = np.array(p, float); f = lambda z: np.stack([p + np.array([0, -1, 0]) * (a * math.cos(w) + b * math.sin(w)) * c + self.up * (b * math.cos(w) - a * math.sin(w)) * c for a, b in zip(q, z)]); R.append((s, q, f(hi), f(lo)))
         span = np.array(st[-1][1], float) - st[0][1]; span /= np.linalg.norm(span)
         for k, key, sg in ((2, self.top, 1), (3, self.bot, -1)):
-            G = np.array([r[k] for r in R]); dS = np.gradient(G, axis=0); dC = np.gradient(G, axis=1); N = np.cross(dC, dS); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); N *= np.where((N @ self.up) * sg < 0, -1, 1)[..., None]; N[:, 0] = np.array([0, 1, 0]) * .97 + self.up * sg * .25; N[-1] = N[-1] * .3 + span * .95; N /= np.linalg.norm(N, axis=2, keepdims=True)
+            G = np.array([r[k] for r in R]); dS = np.gradient(G, axis=0); dC = np.gradient(G, axis=1); N = np.cross(dC, dS); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); sn = 1 if ((N @ self.up) * sg).sum() >= 0 else -1; N *= sn; N[:, 0] = np.array([0, 1, 0]) * .97 + self.up * sg * .25; N[-1] = N[-1] * .3 + span * .95; N /= np.linalg.norm(N, axis=2, keepdims=True)
             for side in sides:
                 f = np.array([side, 1, 1])
                 for i in range(len(R) - 1):
                     for j in range(n):
                         I = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]; U = [Z.uv(key, (R[a][0] - self.s0) / (self.L - self.s0), 1 - R[a][1][b]) for a, b in I]
-                        for tri in ((0, 1, 2), (0, 2, 3)):
-                            P = [G[I[x]] * f for x in tri]
-                            if np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) > 1e-9: Z.add_tri(m, P, [N[I[x]] * f for x in tri], [U[x] for x in tri])
+                        for tr in ((0, 1, 2), (0, 2, 3)):
+                            P = [G[I[x]] * f for x in tr]
+                            if np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) > 1e-9: facet(m, P, [N[I[x]] * f for x in tr], [U[x] for x in tr], (sn < 0) == (side > 0))
         for side in sides:                                                                   # тупа задня кромка
             f = np.array([side, 1, 1])
             for a, b in zip(R, R[1:]):
@@ -165,19 +174,88 @@ class Wing:
 
 
 def blade(m, R, reg, st, at, ang, n=8, hand=1):
-    """лопать гвинта, вісь обертання y: st [(r частка, хорда, товщина м, кут установки град)]"""
-    n = 3 if Z.LOW else n; at = np.array(at, float); er = np.array([math.cos(ang), 0, math.sin(ang)]); et = np.array([-math.sin(ang), 0, math.cos(ang)]) * hand; ey = np.array([0, 1., 0]); G = {1: [], -1: []}; q = (1 - np.cos(np.linspace(0, math.pi, n + 1))) / 2
-    for r, c, t, b in st:
+    """лопать гвинта, вісь обертання y: st [(r частка, хорда, товщина м, кут установки град[, зсув назустріч обертанню м])]"""
+    n = 3 if Z.LOW else n; at = np.array(at, float); er = np.array([math.cos(ang), 0, math.sin(ang)]); et = np.array([-math.sin(ang), 0, math.cos(ang)]) * hand; ey = np.array([0, 1., 0]); G = {1: [], -1: []}; D = []; q = (1 - np.cos(np.linspace(0, math.pi, n + 1))) / 2
+    for r, c, t, b, *sw in st:
         b = math.radians(b); dc, dt = et * math.cos(b) + ey * math.sin(b), -et * math.sin(b) + ey * math.cos(b); prof = 5 * (.2969 * np.sqrt(q) - .126 * q - .3516 * q ** 2 + .2843 * q ** 3 - .1036 * q ** 4)
-        for s in (1, -1): G[s].append([at + er * r * R + dc * (.38 - a) * c + dt * h * t * (1 if s > 0 else -.35) for a, h in zip(q, prof)])
+        D.append(dt)
+        for s in (1, -1): G[s].append([at + er * r * R + dc * ((.38 - a) * c + (sw[0] if sw else 0)) + dt * h * t * (1 if s > 0 else -.35) for a, h in zip(q, prof)])
     for s in (1, -1):
-        g = np.array(G[s]); N = np.cross(np.gradient(g, axis=1), np.gradient(g, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); N *= np.where(N[..., 1] * s < 0, -1, 1)[..., None]
+        g = np.array(G[s]); N = np.cross(np.gradient(g, axis=1), np.gradient(g, axis=0)); N /= np.maximum(np.linalg.norm(N, axis=2, keepdims=True), 1e-9); N *= np.where((N * np.array(D)[:, None]).sum(2) * s < 0, -1, 1)[..., None]                                      # лице за товщиною лопаті: правильно й у флюгері
         for i in range(len(st) - 1):
             for j in range(n):
                 I = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]
                 for tri in ((0, 1, 2), (0, 2, 3)):
                     P = [g[I[x]] for x in tri]
                     if np.linalg.norm(np.cross(P[1] - P[0], P[2] - P[0])) > 1e-10: Z.add_tri(m, P, [N[I[x]] for x in tri], [Z.uv(reg, st[I[x][0]][0], q[I[x][1]]) for x in tri])
+
+
+def duct(m, y, z, w, h, n, wi, hi, back, deep):
+    """забірник: зовнішня труба від y назад до back із заокругленою губою, темний канал глибиною deep; w, h - зовнішні півосі, wi, hi - отвір"""
+    N = 14 if Z.LOW else 36; A = np.linspace(0, 2 * math.pi, N, endpoint=False); L = [(back, w, h, 0), (y - .06, w, h, 0), (y - .015, w - .012, h - .012, 1), (y, (w + wi) / 2, (h + hi) / 2, 2), (y - .015, wi + .006, hi + .006, 3), (y - .05, wi, hi, 4), (y - deep, wi, hi, 4)]
+    def ring(q): c, s = np.cos(A), np.sin(A); return np.stack([q[1] * np.sign(c) * np.abs(c) ** (2 / n), np.full(N, q[0]), z + q[2] * np.sign(s) * np.abs(s) ** (2 / n)], 1)
+    R = [ring(q) for q in L]; nr = [(1, .0), (1, .1), (.75, .65), (0, 1), (-.75, .65), (-1, 0), (-1, 0)]
+    for i in range(len(L) - 1):
+        k = 'cowl' if i < 4 else 'black'
+        for a in range(N):
+            b = (a + 1) % N; I = [(i, a), (i, b), (i + 1, b), (i + 1, a)]; P = [R[u][v] for u, v in I]
+            def nn(u, v): e = np.array([math.cos(A[v]) * nr[u][0], nr[u][1], math.sin(A[v]) * nr[u][0]]); return e / np.linalg.norm(e)
+            for t in ((0, 1, 2), (0, 2, 3)): Z.add_tri(m, [P[q] for q in t], [nn(*I[q]) for q in t], [Z.uv(k, .1 + .8 * a / N, .5)] * 3)
+    c = np.array([0, L[-1][0], z])
+    for a in range(N): Z.add_tri(m, (c, R[-1][a], R[-1][(a + 1) % N]), [(0, 1, 0)] * 3, [Z.uv('black', .5, .5)] * 3)
+
+
+def glazed(m, body, ys, ts, yi, inset, gl, inner, frame=.010, step=.03):
+    """обшивка ys і внутрішня обшивка yi з шибками кабіни, вирізаними в сітці, а не прозорістю текстури: край і темна рама рівні за будь-якої роздільності.
+    gl(y, x, z) - відстань до краю шибки (усередині від'ємна), inner(y, t) - розгортка внутрішньої обшивки, step - крок сітки біля шибок"""
+    step = step * 5 if Z.LOW else step; ys, ts = np.asarray(ys, float), np.asarray(ts, float); yf = np.arange(ys[0], ys[-1], step); Y, T = np.meshgrid(yf, np.linspace(0, 1, 160), indexing='ij'); P = body.pos(Y, T); D = gl(Y, P[..., 0], P[..., 2]); r = np.where(D.min(1) < .06)[0]
+    a, b = yf[max(r[0] - 1, 0)], yf[min(r[-1] + 1, len(yf) - 1)]; per = np.linalg.norm(np.diff(P[(r[0] + r[-1]) // 2], axis=0), axis=1).sum(); tf = np.linspace(0, 1, int(per / step)); Y, T = np.meshgrid(yf[r], tf, indexing='ij'); P = body.pos(Y, T); k = np.where(gl(Y, P[..., 0], P[..., 2]).min(0) < .06)[0]; lo, hi = tf[max(k[0] - 1, 0)], tf[min(k[-1] + 1, len(tf) - 1)]
+    tp = np.array(sorted(set(np.round(ts[(ts < lo - .004) | (ts > hi + .004)], 6)) | set(np.round(tf[(tf >= lo) & (tf <= hi)], 6)))); yp = np.linspace(a, b, int(round((b - a) / step)) + 1)
+    skin = lambda y, t: Z.uv(body.key, (y - body.y0) / (body.y1 - body.y0), t)
+    for q, ins, uvf, sg in ((ys, 0., skin, 1), (np.asarray(yi, float), inset, inner, -1)):
+        for part, y0, y1 in ((q[q < a - .004], -1, a), (q[q > b + .004], 0, b)):
+            if len(part) > 1: body.mesh(m, part, ts, inset=ins, flip=sg < 0, uvf=uvf)
+            if len(part):                                                                                          # смуга між рідкою й густою сіткою на спільних вершинах, щоб стик не світився
+                R = []
+                for y, tt in ((float(part[y0]), ts), (y1, tp)): n = body.nrm(np.full(len(tt), y), tt); R.append((y, tt, body.pos(np.full(len(tt), y), tt) - n * ins, n * sg))
+                i = j = 0; F = []
+                while i < len(ts) - 1 or j < len(tp) - 1:
+                    if j == len(tp) - 1 or (i < len(ts) - 1 and ts[i + 1] <= tp[j + 1]): F.append(((0, i), (0, i + 1), (1, j))); i += 1
+                    else: F.append(((0, i), (1, j + 1), (1, j))); j += 1
+                for f in F:
+                    p = [R[r][2][k] for r, k in f]
+                    if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) < 1e-9: continue
+                    for sd in (1, -1): Z.add_tri(m, [v * (sd, 1, 1) for v in p], [R[r][3][k] * (sd, 1, 1) for r, k in f], [uvf(R[r][0], R[r][1][k]) for r, k in f])
+        Y, T = np.meshgrid(yp, tp, indexing='ij'); S = body.pos(Y, T); N = body.nrm(Y, T); D = gl(Y, S[..., 0], S[..., 2]); P = S - N * ins; edge = frame if sg > 0 else 0.
+        def cut(poly, at, keep):
+            out = []
+            for u, v in zip(poly, poly[1:] + poly[:1]):
+                du, dv = (u[-1] - at) * keep, (v[-1] - at) * keep
+                if du >= 0: out.append(u)
+                if (du > 0 > dv) or (du < 0 < dv): out.append(u + (v - u) * (du / (du - dv)))
+            return out
+        def put(poly, side, f):
+            for i in range(1, len(poly) - 1):
+                t = (poly[0], poly[i], poly[i + 1]); p = [v[:3] * side for v in t]
+                if np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])) > 1e-9: Z.add_tri(m, p, [v[3:6] * side * sg for v in t], [f(v[6], v[7]) for v in t])
+        V = np.concatenate([P, N, Y[..., None], T[..., None], D[..., None]], -1)
+        for i in range(len(yp) - 1):
+            for j in range(len(tp) - 1):
+                for I in (((i, j), (i + 1, j), (i + 1, j + 1)), ((i, j), (i + 1, j + 1), (i, j + 1))):
+                    t = [V[k] for k in I]; d = [v[-1] for v in t]
+                    if max(d) <= 0: continue
+                    if sg > 0 and min(d) < 0:                                                                       # відкіс: край шибки від зовнішньої до внутрішньої обшивки
+                        X = [u + (v - u) * (u[-1] / (u[-1] - v[-1])) for u, v in zip(t, t[1:] + t[:1]) if u[-1] * v[-1] < 0]; n = np.mean([v[:3] for v in t if v[-1] <= 0], 0) - np.mean([v[:3] for v in t if v[-1] > 0], 0)
+                        if len(X) == 2 and np.linalg.norm(X[0][:3] - X[1][:3]) > 1e-5:
+                            o = [v[:3] for v in X]; k = [v[:3] - v[3:6] / np.linalg.norm(v[3:6]) * inset for v in X]; w = np.cross(o[1] - o[0], k[0] - o[0]); w = w / np.linalg.norm(w); w = w if w @ n > 0 else -w
+                            for s in (1, -1):
+                                q3 = np.array([s, 1, 1])
+                                for p in ((o[0], o[1], k[1]), (o[0], k[1], k[0])): Z.add_tri(m, [v * q3 for v in p], [w * q3] * 3, [Z.uv('black', .5, .5)] * 3)
+                    body_part = t if min(d) >= edge else cut(t, edge, 1); rim = [] if sg < 0 or min(d) >= edge else cut(cut(t, 0., 1) or t[:0], edge, -1)
+                    for s in (1, -1):
+                        q3 = np.array([s, 1, 1])
+                        if len(body_part) > 2: put(body_part, q3, uvf)
+                        if len(rim) > 2: put(rim, q3, lambda y, t: Z.uv('black', .5, .5))
 
 
 def stand(parts, split, roll_to=None):

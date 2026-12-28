@@ -13,11 +13,29 @@ import glob
 import json
 import os
 import sys
+import shutil
+import subprocess
+import tempfile
 import zipfile
 
 SRC = os.path.dirname(os.path.realpath(__file__)); ROOT = os.path.dirname(SRC); REL = os.path.join(SRC, 'releases')
 PACK = ('library.txt', 'CREDITS.md', 'LICENSE.txt', 'VERSION', 'README.md')
 TOL = .25                                                                    # м: на стільки можуть зсунутися межі ассета
+# свідомі виправлення хибної геометрії 1.0.0: нові межі (той самий допуск), точка прив'язки й колеса на місці
+CORRECTED = {**{'objects/aircraft/su25_%s.obj' % v: {4: 5.10} for v in ('camo', 'pixel')},      # Су-25: кіль за кресленням, верх 5,10 замість 5,70 м
+             **{'objects/aircraft/mi2_%s.obj' % v: {5: 9.56} for v in ('white', 'yellow', 'crimson')},      # Мі-2: плече хвостового гвинта 8,82 замість 8,44 м
+             **{'objects/aircraft/an12_%s.obj' % v: {4: 10.53} for v in ('blue', 'grey', 'grey_26', 'red')},      # Ан-12: паспортна висота 10,53 замість 10,12 м
+             'objects/aircraft/tu95_grey.obj': {2: -24.91, 4: 13.12, 5: 24.01},      # Ту-95МС за кресленням: довший ніс зі штангою, корма, нижчий кіль; колеса на місці
+             **{'objects/vehicles/%s.obj' % v: {2: -7.33} for v in ('ac40_ural_khaki ac40_ural_red apa5d_green apa5d_khaki atmz5_khaki atmz5_orange p18_antenna_green p18_antenna_khaki p18_antenna_rot_green p18_antenna_rot_khaki p18_van_green p18_van_khaki tms65_khaki tz5_khaki tz5_yellow ural_command_post_deployed_green ural_command_post_deployed_khaki ural_command_post_green ural_command_post_khaki ural_kung_green ural_kung_khaki').split()},      # Урали за кресленням: передній звис 1,28 замість 1,71 м; колеса на місці
+             **{'objects/flying_start/%s%s.obj' % (n, o): b for o in ('', '_old') for n, b in {
+                 'sign_day_landmark': {1: -.30, 2: -1.83}, 'sign_hazard_prism': {0: -1.5, 3: 1.5}, 'sign_runway_centre': {0: -.70, 2: -1.17, 3: .70, 4: .99, 5: .04}, 'sign_strip_edge_board': {2: -.64},
+                 'sign_strip_edge_prism': {0: -.75, 3: .75}, 'sign_threshold_prism': {0: -2.45, 3: 2.45, 4: 1.0}, 'sign_touchdown_prism': {4: .78}}.items()},      # знаки за розмірами ГОСТ 25269-82; центр на місці
+             'objects/ground_equipment/an2_service_stairs.obj': {4: 2.38, 5: 1.14},      # стрем'янка за кресленням СТУ-2350; край площадки біля двигуна на місці
+             'objects/ordnance/trolley_kmgu.obj': {2: -2.70, 5: 1.47},      # КМГУ за фото; колеса візка на місці
+             **{'objects/field_camp/tent_large_%s.obj' % v: {2: -6.75, 5: 6.75} for v in ('green', 'beige')},      # УСБ-56: 9,76 x 6,26 м замість 15,3 x 6,5 м
+             **{'objects/field_camp/tent_small_%s.obj' % v: {0: -4.30, 2: -4.31, 3: 4.30, 5: 4.31} for v in ('green', 'beige')},      # УСТ-56: 4,87 x 4,87 м замість 6,5 x 6,5 м
+             'objects/vehicles/gaz63_kung_khaki.obj': {5: 2.55},      # КУНГ-2М за кресленням: задній звис 1,20 м; колеса на місці
+             'objects/fences/barrier_arm_up.obj': {3: 4.56}}      # додано стійку-ловильник, як у barrier_arm_down
 LICENCE = {'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/', 'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/', 'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/'}
 
 
@@ -54,6 +72,7 @@ def compare(old, new):
     for path, real in old['paths'].items():
         if path not in new['paths']: out.append('сумісність: шлях %s був у версії %s і зник' % (path, old['version'])); continue
         a, b = old['bounds'].get(real), new['bounds'].get(new['paths'][path])
+        if a and b and new['paths'][path] in CORRECTED: a = [CORRECTED[new['paths'][path]].get(i, q) for i, q in enumerate(a)]
         if a and b and max(abs(p - q) for p, q in zip(a, b)) > TOL: out.append('сумісність: %s змінив межі від версії %s: %s -> %s' % (path, old['version'], a, b))
     if set(new['paths']) - set(old['paths']) and key(new['version']) <= key(old['version']): out.append('сумісність: є нові шляхи, а VERSION досі %s' % new['version'])
     return out
@@ -95,16 +114,44 @@ def freeze():
     json.dump(s, open(f, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=0, sort_keys=True); print('знімок', os.path.relpath(f, ROOT), 'шляхів', len(s['paths']))
 
 
+def tight(files, jobs=8):
+    """{шлях: дані raw deflate} від libdeflate з Bun: OBJ на 17 % менші, ніж від zlib; без Bun - порожньо, тоді стискає zlib"""
+    if not shutil.which('bun'): print('Bun не знайдено: OBJ стискає zlib, архів буде більший на ~45 МБ'); return {}
+    files = sorted(files, key=os.path.getsize, reverse=True)
+    with tempfile.TemporaryDirectory() as t:
+        P = [subprocess.Popen(['bun', os.path.join(SRC, 'deflate.js')], stdin=subprocess.PIPE) for _ in range(jobs)]
+        for k, p in enumerate(P): p.stdin.write('\n'.join([t] + ['%d:%s' % (i, files[i]) for i in range(k, len(files), jobs)]).encode()); p.stdin.close()
+        if any([p.wait() for p in P]): raise SystemExit('deflate.js не спрацював')
+        return {f: open(os.path.join(t, '%d.z' % i), 'rb').read() for i, f in enumerate(files)}
+
+
+class Ready:
+    """готовий потік deflate замість компресора zipfile"""
+    def __init__(self, data): self.data = data
+    def compress(self, _): return b''
+    def flush(self): return self.data
+
+
+def add(z, src, name, data=None):
+    if data is None: return z.write(src, name, zipfile.ZIP_STORED if name.endswith('.png') else zipfile.ZIP_DEFLATED, None if name.endswith('.png') else 9)
+    f = zipfile._get_compressor; zipfile._get_compressor = lambda *a: Ready(data)
+    try: z.write(src, name, zipfile.ZIP_DEFLATED)
+    finally: zipfile._get_compressor = f
+
+
 def pack():
     old = latest()
     if not old or old['version'] != version(): raise SystemExit('немає знімка для %s: спершу freeze' % version())
     bad = compatibility()
     if bad: raise SystemExit('\n'.join(bad))
     out = os.path.join(SRC, '_tmp', 'UA_Airfields_Library_%s.zip' % version()); os.makedirs(os.path.dirname(out), exist_ok=True); n = 0
+    D = tight(sorted(glob.glob(os.path.join(ROOT, 'objects', '**', '*.obj'), recursive=True)))
     with zipfile.ZipFile(out, 'w') as z:
         for p in list(PACK) + [os.path.relpath(f, ROOT) for d in ('objects', 'textures') for f in sorted(glob.glob(os.path.join(ROOT, d, '**', '*'), recursive=True)) if os.path.isfile(f)]:
             src = os.path.join(SRC, 'releases', 'README_package.md') if p == 'README.md' else os.path.join(ROOT, p)
-            z.write(src, 'UA_Airfields_Library/' + p.replace('\\', '/'), zipfile.ZIP_STORED if p.endswith('.png') else zipfile.ZIP_DEFLATED, None if p.endswith('.png') else 9); n += 1
+            add(z, src, 'UA_Airfields_Library/' + p.replace('\\', '/'), D.get(src)); n += 1
+    with zipfile.ZipFile(out) as z:
+        if z.testzip(): raise SystemExit('пошкоджений файл в архіві: %s' % z.testzip())
     if os.path.getsize(out) >= 2 ** 31: raise SystemExit('архів завеликий для GitHub Releases: має бути < 2 ГіБ')
     print(out, 'файлів', n, 'ГБ %.2f' % (os.path.getsize(out) / 1e9))
 

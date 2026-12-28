@@ -54,12 +54,12 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 ## Assets
 
 <!-- assets -->
-848 assets in 26 categories. Click a category for pictures, names and sizes of everything in it.
+862 assets in 26 categories. Click a category for pictures, names and sizes of everything in it.
 
 <table>
 <tr>
 <td align="center" width="20%"><a href="docs/catalog/aircraft.md"><img src="docs/previews/aircraft/su27_blue.jpg" width="160" alt="Aircraft and helicopters"><br><b>Aircraft and helicopters</b></a><br>163</td>
-<td align="center" width="20%"><a href="docs/catalog/vehicles.md"><img src="docs/previews/vehicles/aa60_red.jpg" width="160" alt="Vehicles"><br><b>Vehicles</b></a><br>205</td>
+<td align="center" width="20%"><a href="docs/catalog/vehicles.md"><img src="docs/previews/vehicles/aa60_red.jpg" width="160" alt="Vehicles"><br><b>Vehicles</b></a><br>207</td>
 <td align="center" width="20%"><a href="docs/catalog/apron.md"><img src="docs/previews/apron/runup_pad_fighter.jpg" width="160" alt="Apron equipment and markings"><br><b>Apron equipment and markings</b></a><br>32</td>
 <td align="center" width="20%"><a href="docs/catalog/buildings.md"><img src="docs/previews/buildings/hangar_polygonal_roof_20x30m.jpg" width="160" alt="Buildings"><br><b>Buildings</b></a><br>33</td>
 <td align="center" width="20%"><a href="docs/catalog/earthworks.md"><img src="docs/previews/earthworks/sam_revetment_ring.jpg" width="160" alt="Earthworks and shelters"><br><b>Earthworks and shelters</b></a><br>12</td>
@@ -72,7 +72,7 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 <td align="center" width="20%"><a href="docs/catalog/ground_equipment.md"><img src="docs/previews/ground_equipment/towbar_fighter_red.jpg" width="160" alt="Ground equipment"><br><b>Ground equipment</b></a><br>56</td>
 </tr>
 <tr>
-<td align="center" width="20%"><a href="docs/catalog/masts.md"><img src="docs/previews/masts/apron_mast_22m.jpg" width="160" alt="Masts and poles"><br><b>Masts and poles</b></a><br>31</td>
+<td align="center" width="20%"><a href="docs/catalog/masts.md"><img src="docs/previews/masts/apron_mast_22m.jpg" width="160" alt="Masts and poles"><br><b>Masts and poles</b></a><br>43</td>
 <td align="center" width="20%"><a href="docs/catalog/navaids.md"><img src="docs/previews/navaids/rsbn4n_khaki.jpg" width="160" alt="Navigation aids"><br><b>Navigation aids</b></a><br>21</td>
 <td align="center" width="20%"><a href="docs/catalog/obstacles.md"><img src="docs/previews/obstacles/fbs_12_6_6.jpg" width="160" alt="Obstacles"><br><b>Obstacles</b></a><br>13</td>
 <td align="center" width="20%"><a href="docs/catalog/ordnance.md"><img src="docs/previews/ordnance/drop_tank_cradle.jpg" width="160" alt="Ordnance"><br><b>Ordnance</b></a><br>9</td>
@@ -225,7 +225,7 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 
 </details>
 
-<details><summary><b>Vehicles</b> (205)</summary>
+<details><summary><b>Vehicles</b> (207)</summary>
 
 **Air defence launchers, armoured vehicles**
 
@@ -302,7 +302,7 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 
 **Radars, radio stations, flight control**
 
-- APM-90 landing searchlight (ZIL-130): [`apm90_khaki`](docs/catalog/vehicles.md#apm90_khaki), [`apm90_orange`](docs/catalog/vehicles.md#apm90_orange)
+- APM-90 landing searchlight (ZIL-130): [`apm90_khaki`](docs/catalog/vehicles.md#apm90_khaki), [`apm90_khaki_lit`](docs/catalog/vehicles.md#apm90_khaki_lit), [`apm90_orange`](docs/catalog/vehicles.md#apm90_orange), [`apm90_orange_lit`](docs/catalog/vehicles.md#apm90_orange_lit)
 - P-15 radar (ZIL-157): [`p15_khaki`](docs/catalog/vehicles.md#p15_khaki), [`p15_rot_khaki`](docs/catalog/vehicles.md#p15_rot_khaki), [`p15_travel_khaki`](docs/catalog/vehicles.md#p15_travel_khaki)
 - P-18 radar: [`p18_antenna_green`](docs/catalog/vehicles.md#p18_antenna_green), [`p18_antenna_khaki`](docs/catalog/vehicles.md#p18_antenna_khaki), [`p18_antenna_rot_green`](docs/catalog/vehicles.md#p18_antenna_rot_green), [`p18_antenna_rot_khaki`](docs/catalog/vehicles.md#p18_antenna_rot_khaki), [`p18_van_green`](docs/catalog/vehicles.md#p18_van_green), [`p18_van_khaki`](docs/catalog/vehicles.md#p18_van_khaki)
 - P-19 radar (ZIL-131): [`p19_green`](docs/catalog/vehicles.md#p19_green), [`p19_khaki`](docs/catalog/vehicles.md#p19_khaki), [`p19_rot_green`](docs/catalog/vehicles.md#p19_rot_green), [`p19_rot_khaki`](docs/catalog/vehicles.md#p19_rot_khaki)
@@ -431,9 +431,9 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 
 </details>
 
-<details><summary><b>Masts and poles</b> (31)</summary>
+<details><summary><b>Masts and poles</b> (43)</summary>
 
-[`antenna_mast_34m`](docs/catalog/masts.md#antenna_mast_34m), [`flagpole_bare_11m`](docs/catalog/masts.md#flagpole_bare_11m), [`flagpole_tsou_7m`](docs/catalog/masts.md#flagpole_tsou_7m), [`floodlight_mast_10m`](docs/catalog/masts.md#floodlight_mast_10m), [`floodlight_tower_lattice_19m`](docs/catalog/masts.md#floodlight_tower_lattice_19m), [`wooden_pole_8m`](docs/catalog/masts.md#wooden_pole_8m), [`apron_mast_22m`](docs/catalog/masts.md#apron_mast_22m), [`apron_mast_30m`](docs/catalog/masts.md#apron_mast_30m), [`wire_antenna_dipole_40m`](docs/catalog/masts.md#wire_antenna_dipole_40m), [`wire_antenna_inverted_v`](docs/catalog/masts.md#wire_antenna_inverted_v), [`approach_light_single`](docs/catalog/masts.md#approach_light_single), [`approach_light_horizon_30m`](docs/catalog/masts.md#approach_light_horizon_30m), [`approach_mast_3m`](docs/catalog/masts.md#approach_mast_3m), [`approach_mast_6m`](docs/catalog/masts.md#approach_mast_6m), [`approach_mast_12m`](docs/catalog/masts.md#approach_mast_12m), [`runway_light_white`](docs/catalog/masts.md#runway_light_white), [`runway_light_yellow`](docs/catalog/masts.md#runway_light_yellow), [`runway_light_stepped_white`](docs/catalog/masts.md#runway_light_stepped_white), [`threshold_light_green`](docs/catalog/masts.md#threshold_light_green), [`runway_end_light_red`](docs/catalog/masts.md#runway_end_light_red), [`taxi_light_blue`](docs/catalog/masts.md#taxi_light_blue), [`projector_light_green`](docs/catalog/masts.md#projector_light_green), [`projector_light_red`](docs/catalog/masts.md#projector_light_red), [`projector_light_white`](docs/catalog/masts.md#projector_light_white), [`flush_light_white`](docs/catalog/masts.md#flush_light_white), [`flush_light_green`](docs/catalog/masts.md#flush_light_green), [`flush_light_red`](docs/catalog/masts.md#flush_light_red), [`portable_light_white`](docs/catalog/masts.md#portable_light_white), [`portable_light_green`](docs/catalog/masts.md#portable_light_green), [`portable_light_red`](docs/catalog/masts.md#portable_light_red), [`portable_floodlight`](docs/catalog/masts.md#portable_floodlight)
+[`antenna_mast_34m`](docs/catalog/masts.md#antenna_mast_34m), [`flagpole_bare_11m`](docs/catalog/masts.md#flagpole_bare_11m), [`flagpole_tsou_7m`](docs/catalog/masts.md#flagpole_tsou_7m), [`floodlight_mast_10m`](docs/catalog/masts.md#floodlight_mast_10m), [`floodlight_tower_lattice_19m`](docs/catalog/masts.md#floodlight_tower_lattice_19m), [`wooden_pole_8m`](docs/catalog/masts.md#wooden_pole_8m), [`apron_mast_22m`](docs/catalog/masts.md#apron_mast_22m), [`apron_mast_30m`](docs/catalog/masts.md#apron_mast_30m), [`wire_antenna_dipole_40m`](docs/catalog/masts.md#wire_antenna_dipole_40m), [`wire_antenna_inverted_v`](docs/catalog/masts.md#wire_antenna_inverted_v), [`approach_light_single`](docs/catalog/masts.md#approach_light_single), [`approach_light_single_lit`](docs/catalog/masts.md#approach_light_single_lit), [`approach_light_horizon_30m`](docs/catalog/masts.md#approach_light_horizon_30m), [`approach_light_horizon_30m_lit`](docs/catalog/masts.md#approach_light_horizon_30m_lit), [`approach_mast_3m`](docs/catalog/masts.md#approach_mast_3m), [`approach_mast_3m_lit`](docs/catalog/masts.md#approach_mast_3m_lit), [`approach_mast_6m`](docs/catalog/masts.md#approach_mast_6m), [`approach_mast_6m_lit`](docs/catalog/masts.md#approach_mast_6m_lit), [`approach_mast_12m`](docs/catalog/masts.md#approach_mast_12m), [`approach_mast_12m_lit`](docs/catalog/masts.md#approach_mast_12m_lit), [`runway_light_white`](docs/catalog/masts.md#runway_light_white), [`runway_light_yellow`](docs/catalog/masts.md#runway_light_yellow), [`runway_light_stepped_white`](docs/catalog/masts.md#runway_light_stepped_white), [`threshold_light_green`](docs/catalog/masts.md#threshold_light_green), [`runway_end_light_red`](docs/catalog/masts.md#runway_end_light_red), [`taxi_light_blue`](docs/catalog/masts.md#taxi_light_blue), [`projector_light_green`](docs/catalog/masts.md#projector_light_green), [`projector_light_green_lit`](docs/catalog/masts.md#projector_light_green_lit), [`projector_light_red`](docs/catalog/masts.md#projector_light_red), [`projector_light_red_lit`](docs/catalog/masts.md#projector_light_red_lit), [`projector_light_white`](docs/catalog/masts.md#projector_light_white), [`projector_light_white_lit`](docs/catalog/masts.md#projector_light_white_lit), [`flush_light_white`](docs/catalog/masts.md#flush_light_white), [`flush_light_green`](docs/catalog/masts.md#flush_light_green), [`flush_light_red`](docs/catalog/masts.md#flush_light_red), [`portable_light_white`](docs/catalog/masts.md#portable_light_white), [`portable_light_white_lit`](docs/catalog/masts.md#portable_light_white_lit), [`portable_light_green`](docs/catalog/masts.md#portable_light_green), [`portable_light_green_lit`](docs/catalog/masts.md#portable_light_green_lit), [`portable_light_red`](docs/catalog/masts.md#portable_light_red), [`portable_light_red_lit`](docs/catalog/masts.md#portable_light_red_lit), [`portable_floodlight`](docs/catalog/masts.md#portable_floodlight), [`portable_floodlight_lit`](docs/catalog/masts.md#portable_floodlight_lit)
 
 </details>
 
@@ -532,6 +532,15 @@ From version 1.0.0 on, published paths stay, and an asset keeps its origin, size
 
 Some models are changed versions of work by other authors, under CC BY 4.0, CC BY 3.0 or CC0. They are listed in [CREDITS.md](CREDITS.md); keep that file with every copy.
 Everything else is covered by the GNU GPL v3. Details: [LICENSE.txt](LICENSE.txt).
+
+## Repaints
+
+You may repaint any asset and publish the result, free or paid. You do not need to ask first.
+
+- Credit UA_Airfields_Library by 501NotImplemented and say what you changed.
+- Assets listed in [CREDITS.md](CREDITS.md) are based on other authors' models: include that file and follow the licence given there (CC BY or CC0).
+- Everything else is under the GNU GPL v3: publish your version under the same licence, with the licence text and the editable files (for example layered textures).
+- Give your asset its own name and path, so that it does not replace the original in other sceneries.
 
 ## For contributors
 

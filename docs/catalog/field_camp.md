@@ -6,10 +6,10 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/f
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="tent_small_green"></a><img src="../previews/field_camp/tent_small_green.jpg" width="200" alt="Tent small green"><br><b>Tent small green</b><br><code>tent_small_green</code><br>10.2 x 10.2 x 4.35 m</td>
-<td align="center" valign="top" width="25%"><a name="tent_small_beige"></a><img src="../previews/field_camp/tent_small_beige.jpg" width="200" alt="Tent small beige"><br><b>Tent small beige</b><br><code>tent_small_beige</code><br>10.2 x 10.2 x 4.35 m</td>
-<td align="center" valign="top" width="25%"><a name="tent_large_green"></a><img src="../previews/field_camp/tent_large_green.jpg" width="200" alt="Tent large green"><br><b>Tent large green</b><br><code>tent_large_green</code><br>10.3 x 19 x 4.35 m</td>
-<td align="center" valign="top" width="25%"><a name="tent_large_beige"></a><img src="../previews/field_camp/tent_large_beige.jpg" width="200" alt="Tent large beige"><br><b>Tent large beige</b><br><code>tent_large_beige</code><br>10.3 x 19 x 4.35 m</td>
+<td align="center" valign="top" width="25%"><a name="tent_small_green"></a><img src="../previews/field_camp/tent_small_green.jpg" width="200" alt="Tent small green"><br><b>Tent small green</b><br><code>tent_small_green</code><br>8.6 x 8.62 x 4.35 m</td>
+<td align="center" valign="top" width="25%"><a name="tent_small_beige"></a><img src="../previews/field_camp/tent_small_beige.jpg" width="200" alt="Tent small beige"><br><b>Tent small beige</b><br><code>tent_small_beige</code><br>8.6 x 8.62 x 4.35 m</td>
+<td align="center" valign="top" width="25%"><a name="tent_large_green"></a><img src="../previews/field_camp/tent_large_green.jpg" width="200" alt="Tent large green"><br><b>Tent large green</b><br><code>tent_large_green</code><br>10.1 x 13.5 x 4.35 m</td>
+<td align="center" valign="top" width="25%"><a name="tent_large_beige"></a><img src="../previews/field_camp/tent_large_beige.jpg" width="200" alt="Tent large beige"><br><b>Tent large beige</b><br><code>tent_large_beige</code><br>10.1 x 13.5 x 4.35 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="dining_awning"></a><img src="../previews/field_camp/dining_awning.jpg" width="200" alt="Dining awning"><br><b>Dining awning</b><br><code>dining_awning</code><br>7.44 x 12 x 3.25 m</td>

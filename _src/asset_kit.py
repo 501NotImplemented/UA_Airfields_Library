@@ -17,6 +17,18 @@ from xpobj import Mesh, write_obj8
 DUST, RUST, SOOT, MOSS = (np.array(c, float) for c in ((128, 115, 95), (112, 62, 36), (48, 45, 41), (84, 92, 62)))
 
 
+def pot(n):
+    """найближчий згори степінь двійки: інші розміри текстур X-Plane не приймає (W/TEX: size that is not a power of 2)"""
+    return 1 << (int(n) - 1).bit_length()
+
+
+def stretch(im):
+    """розтягує зображення до сторін - степенів двійки; UV в OBJ - частки, тож моделі не міняються.
+    Канали окремо: PIL множить RGB на альфу, а в _NML альфа - це блиск"""
+    size = pot(im.width), pot(im.height)
+    return im if size == im.size else Image.merge(im.mode, [c.resize(size, Image.BICUBIC) for c in im.split()])
+
+
 class Kit:
     def __init__(self, name, reg, W=2048, H=2048, long=(), seed=7):
         self.name, self.reg, self.W, self.H, self.long = name, reg, W, H, tuple(long); self.nml = name; self.rng = np.random.default_rng(seed)
@@ -95,10 +107,10 @@ class Kit:
 
     def save(self, size_nml=2, alpha=None, nml=True):
         alpha = (self.alpha < 255).any() if alpha is None else alpha; im = np.concatenate([self.rgb, self.alpha[..., None]], 2) if alpha else self.rgb
-        Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(texture_path(self.name + '.png'), optimize=True)
+        stretch(Image.fromarray(im.clip(0, 255).astype(np.uint8))).save(texture_path(self.name + '.png'), optimize=True)
         if not nml: return
         nm = np.asarray(normal_map(self.rel, self.gloss, 0)).copy(); nm[..., 2] = self.metal.clip(0, 255); nm = Image.fromarray(nm, 'RGBA')
-        nm.resize((self.W // size_nml, self.H // size_nml), Image.BOX).save(texture_path(self.nml + '_NML.png'), optimize=True)
+        stretch(nm.resize((self.W // size_nml, self.H // size_nml), Image.BOX)).save(texture_path(self.nml + '_NML.png'), optimize=True)
 
     # ------------------------------------------------------------ вивід
     def export(self, path, fn, lods=((False, 0, 150), (True, 150, 1200)), header=(), glass=None, **kw):

@@ -25,7 +25,7 @@ def an24(lo, hi, rad, c): return (lo[:, 1] > 5.33) & (np.abs(c[:, 0]) > 2.2) | (
 
 # marks - де зафарбувати знаки: (|x| від, y0, y1, z0, z1)
 AIR = {'mi8_blue': dict(drop=mi8, axis=(0, 2.77), blocks=[4.9, .7], bx=.50, sink=.10, pitch=.5, roll=1.5, marks=[(.8, 5.42, 5.98, 2.17, 2.56)], bare=.10, lod=(400, 4000), seed=31),
-       'an24_white': dict(drop=an24, axis=(0, 0), blocks=[], bx=0, sink=0, pitch=0, roll=0, marks=[(.35, 5.55, 6.60, 2.80, 3.42)], bare=.07, lod=(600, 6000), seed=37)}
+       'an24_white': dict(drop=an24, axis=(0, 0), blocks=[], bx=0, sink=0, pitch=0, roll=0, marks=[(.35, 5.55, 6.60, 2.80, 3.42)], bare=.07, lod=(600, 6000), seed=37, core=((3.97, 5.2146, 3.148), .36))}
 
 
 def strip(t, C, whole):
@@ -33,11 +33,21 @@ def strip(t, C, whole):
     np.minimum.at(lo, k, p.min(1)); np.maximum.at(hi, k, p.max(1)); np.maximum.at(rad, k, np.hypot(p[..., 0] - C['axis'][0], p[..., 1] - C['axis'][1]).max(1)); dead = C['drop'](lo, hi, rad, (lo + hi) / 2); return t[~dead[k]]
 
 
+def bulkhead(t, C):
+    """кок знято: кок має спільні вершини з внутрішньою стінкою каналу, тож знімається за місцем; перегородка врівень зі стінкою закриває гондолу всередині; колір - з темного каналу поруч"""
+    (x, y, z), r = C['core']; cone = (t[..., 1].min(1) > y - .002) & (np.hypot(np.abs(t[..., 0]) - x, t[..., 2] - z).max(1) < r + .006); print('кок, граней', cone.sum()); t = t[~cone]; V = t.reshape(-1, t.shape[-1]); add = []; a = np.linspace(0, 2 * np.pi, 49)
+    for s in (-1, 1):
+        near = V[np.argmin(np.linalg.norm(V[:, :3] - (s * x, y - .33, z + r + .02), axis=1))]; print('перегородка: зразок', near[:3].round(3)); P = np.stack([s * x + r * np.cos(a), np.full(49, y), z + r * np.sin(a)], 1)
+        for i in range(48):
+            q = np.tile(near, (3, 1)); q[:, :3] = (s * x, y, z), P[i + 1], P[i]; q[:, 3:6] = 0, 1, 0; add.append(q)
+    return np.concatenate([t, np.array(add, t.dtype)])
+
+
 def main(name, C):
     src = W.read(os.path.join(LIBRARY, 'objects', 'aircraft', name + '.obj')); base = name.split('_')[0]; rng = np.random.default_rng(C['seed']); assert not any(b for l, b, t in src)
     rgba = np.asarray(Image.open(os.path.join(LIBRARY, 'textures', name + '.png')).convert('RGBA')).astype(np.float32); h, w = rgba.shape[:2]; N = max(h, w); rgb = rgba[..., :3].copy()
     nmp = next(l.split()[1] for l in open(os.path.join(LIBRARY, 'objects', 'aircraft', name + '.obj')) if l.startswith('TEXTURE_NORMAL') or l.startswith('TEXTURE_MAP')); nm = np.asarray(Image.open(os.path.join(LIBRARY, 'objects', 'aircraft', nmp)).convert('RGBA').resize((w, h))).astype(np.float32)
-    near, far = (np.concatenate([t for l, b, t in src if l == k]) for k in (0, 1)); near, far = strip(near, C, True), strip(far, C, False)
+    near, far = (np.concatenate([t for l, b, t in src if l == k]) for k in (0, 1)); near, far = strip(near, C, True), strip(far, C, False); near = bulkhead(near, C) if 'core' in C else near
     P, Q, K = W.raster(near, N); P, Q, K = P[::N // h, ::N // w], Q[::N // h, ::N // w], K[::N // h, ::N // w]; z, up, wall = P[..., 2], np.clip(Q[..., 2], 0, 1), 1 - np.abs(Q[..., 2])
     for x, y0, y1, z0, z1 in C['marks']:      # знаки: рівний прямокутник кольору довколишньої обшивки
         q = K & (np.abs(P[..., 0]) > x) & (P[..., 1] > y0) & (P[..., 1] < y1) & (P[..., 2] > z0) & (P[..., 2] < z1); r, g, b = (rgb[..., i] for i in range(3)); odd = q & ((r > 120) & (b < 130) | (b - r > 70) & (g > 85)); odd = cv2.dilate(odd.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0

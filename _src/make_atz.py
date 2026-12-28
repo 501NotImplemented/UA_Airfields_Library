@@ -191,7 +191,7 @@ def main():
     for v in PAL: A.textures(v, 'atz', PAL, marks, YR, ZR, C.CAB0)
     near, far = build(24), build(6)
     for v in PAL:
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/atz_%s.obj' % v), lods, '../../textures/atz_%s.png' % v, '../../textures/atz_NML.png')
         print('atz_%s' % v, sum(len(q.tris) for q in near), sum(len(q.tris) for q in far))
 

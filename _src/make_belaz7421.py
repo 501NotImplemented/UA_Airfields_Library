@@ -2,11 +2,13 @@
 
 Зразок - фото спереду, збоку й ззаду (foto-avto.narod.ru, abw.by, avtointeres.ru, hdpic.club), масштабна модель збоку (karopka.ru) і схема з blogspot; усе лише для перегляду.
 Довжина 8,4 м, ширина 3,3 м і шини 18.00-25 - з сайту заводу; база 2,63 м, звиси й висоти зняті зі схеми та фото. Припущення: колія 2,5 м, будова низу узагальнена; написів, номерів і емблем немає.
-Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині довжини. Запуск: python make_belaz7421.py [тека виводу]"""
+Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині довжини. Запуск: python make_belaz7421.py [тека виводу]
+Скло кабіни справжнє, прозоре, із салоном (cab_glass.py); форма й місце шибок - за фото, крісла й панель приладів приблизні. Після генератора: headlamps.py."""
 import math
 
 import numpy as np
 
+import cab_glass as C
 import make_aa60 as A
 import make_skp11 as Z
 from asset_kit import Kit, put, turn
@@ -23,6 +25,9 @@ W, FA, RA, R, TR = 1.65, 1.17, -1.46, .81, 1.25                                 
 ZD, YC = 1.80, 2.28                                                                          # палуба, задня стінка передніх кабін
 LOWC = [(YC, .37), (3.88, .37), (3.94, .46), (3.94, 1.08), (3.54, 1.86), (YC, 1.88)]
 HIGHC = [(2.16, .37), (3.88, .37), (3.94, .46), (3.94, 1.48), (3.50, 2.36), (2.24, 2.39), (2.16, 2.30)]
+
+
+GL, BOX = ('wscreen', 'dwin', 'cwin'), ((.50, 1.72, 2.2, 4.0, .36, 1.95), (-1.72, -.36, 2.1, 4.0, .36, 2.45), (.55, 1.72, -4.15, -2.2, .36, 1.95))      # шибки й межі трьох кабін
 
 
 def fs(p, n, c):
@@ -51,7 +56,7 @@ def textures():
         g = K.cut(K.rgb, k); g[m] = (V(c0, float) * on + V(c1, float) * (1 - on))[m] * (g[m].mean(1, keepdims=True) / g.mean() if k == 'rear' else 1)
     K.paint('front', (214, 214, 208), 9, .03, 110); stripes('front', (190, 28, 24), (220, 220, 214), .34, None, 3.9)
     stripes('rear', (30, 30, 28), tuple(ye), .42, lambda x, z: (z < 1.50) & ((x < .56) | (z < .97)))
-    A.glass(K, 'wscreen', (.36,)); A.glass(K, 'dwin', (.42,)); A.glass(K, 'cwin', (.30,)); A.tyre_tex(K, (206, 146, 26)); K.blend('tyre', .62, (46, 45, 43))
+    C.clear(K, GL); A.tyre_tex(K, (206, 146, 26)); K.blend('tyre', .62, (46, 45, 43))
     K.fill('lamp', (208, 214, 214), 240); yy, xx = np.mgrid[0:128, 0:128]; r = np.hypot(xx - 64, yy - 64) / 64; K.cut(K.rgb, 'lamp')[:] *= np.where(r > .94, .45, np.where(r < .30, 1.12, 1 - .12 * ((xx % 10) < 2)))[..., None]
     for k, c, g in (('dark', (14, 14, 13), 12), ('amber', (230, 120, 22), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 60, 190), 235), ('steelk', (126, 128, 128), 130), ('rubber', (28, 28, 27), 30), ('glass', (40, 48, 52), 235), ('yel', tuple(ye), 110), ('redk', (172, 30, 26), 80)): K.fill(k, c, g)
     K.save()
@@ -69,7 +74,7 @@ def panel(m, o, ax, P, reg='yel', f=None, t=.010, r=.02):
 
 # ---------------------------------------------------------------- ходова
 def wheels(m):
-    hi = not Z.LOW; A.R, A.TR, A.HW = .75, 0, .235
+    hi = not Z.LOW; A.DISC, A.NL = None, 18; A.R, A.TR, A.HW = .75, 0, .235
     for y in (FA, RA):
         for s in (-1, 1):
             put(m, A.wheel, s, 0, at=(s * TR, y, 0), s=R / .75)
@@ -191,10 +196,17 @@ def cabin_rear(m):
     t = Mesh(); cabin(t, -1, 1, [(a - (.07 if a < 3 else 0), b) for a, b in LOWC], .62, W); m.tris += [tuple((V((p[0], p[1] - .14, p[2])), n, u) for p, n, u in tri) for tri in t.tris]
 
 
+def salon(m):
+    """по водійському місцю в кожній кабіні, у верхній - ще сидіння супровідника"""
+    def post(x, z, q=1, L=.55):
+        t = Mesh(); C.seat(t, x, 2.98, z, .46, .44, .58, head=True); C.wheel(t, x, 3.40, z + .42, .55, .21, L=L); Z.boxr(t, x - .42, x + .42, 3.52, 3.74, z - .02, z + .30, 'black', .03); C.dials(t, x, 3.518, z + .20, 5, .085); m.tris += [tuple((V((p[0], q * p[1] - .14 * (q < 0), p[2])), V((n[0], q * n[1], n[2])), u) for p, n, u in (tri if q > 0 else tri[::-1])) for tri in t.tris]
+    post(1.10, .74); post(1.13, .74, -1); post(-1.02, 1.18); C.seat(m, -1.02, 2.48, 1.18, .46, .36, .50)
+
+
 def tug(m): wheels(m); hull(m); front(m); rear(m)
 
 
-def main(): textures(); K.export('vehicles/belaz7421_yellow', tug, ((False, 0, 350), (True, 350, 4000)))
+def main(): textures(); C.export(K, 'vehicles/belaz7421_yellow', tug, ((False, 0, 350), (True, 350, 4000)), GL, BOX, ('side', 'plain', 'deck', 'rear'), 'plain', salon, extra=('yel', 'front'))
 
 
 if __name__ == '__main__': main()

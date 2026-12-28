@@ -3,6 +3,7 @@
 Розміри: гвинт 14,5 м, кермовий гвинт 2,7 м, колія 3,05 м, стабілізатор 1,85 м - https://en.wikipedia.org/wiki/Mil_Mi-2.
 Обводи зняті з проєкцій Мі-2 WSK PZL-Świdnik і Мі-2Х (the-blueprints.com, лише обміри за масштабною лінійкою), ширини - з виду спереду й плану; деталі - з фото Wikimedia Commons
 («Mi-2 in Kyiv», «Mi-2 Kyiv Museum 2018 G1», «Mil Mi-2 SN-02XP MLP 08», «WSK Mi-2FM MLP 03», «Mi-2 cockpit», «Mi-2 cockpit Kosice», «Mi-2(SP-SXA)», «Mi2 MSB in Poland») та оглядів ipms.nl і net-maquettes.com.
+Плече кермового гвинта 8,82 м: довжина з гвинтами 17,42 м мінус радіуси 7,25 і 1,35 м; те саме відношення ніс/плече 0,345 дають силует Commons «Mil Mi-2 side-view silhouette» і «Mil Mi-2 schema» (обміри кресленика давали 8,44 м, і диски гвинтів перетиналися б).
 Припущення: перерізи між виміряними шпангоутами, висота підлоги, місце лав у салоні, провис лопатей 0,58 м на кінці. Реєстрацій, написів, емблем і знаків СРСР немає, на балці прапорець України.
 Осі: x праворуч, y ніс, z вгору; вісь несного гвинта в нулі. Запуск: python make_mi2.py [тека виводу] [white yellow crimson]"""
 import math
@@ -18,7 +19,10 @@ from asset_kit import Kit, Mesh, face, made, moved, sheet, turn
 from make_aeroclub import beads, common, flag, tyre
 from make_stand_equipment import box, pipe
 
-NOSE = 3.08; DN = lambda d: NOSE - d                                                     # d - відстань від носа
+NOSE = 3.08; ARM = .38                                                                   # балку подовжено на ARM проти обмірів кресленика (плече кермового гвинта 8,82 м, див. докстрінг)
+DN = lambda d: NOSE - (d + ARM * np.clip((np.asarray(d, float) - 5.36) / 3.64, 0, 1))[()]  # розтяг лише між шпангоутами d = 5,36 і 9,0, далі зсув
+_D = np.linspace(-1, 13, 2801); UN = lambda y: np.interp(NOSE - np.asarray(y), NOSE - DN(_D), _D)   # обернене: d за y
+#                                                    # d - відстань від носа
 REG = {'fusR': (0, 0, 4096, 960), 'fusL': (0, 960, 4096, 960), 'cowl': (0, 1920, 1600, 800), 'inner': (1600, 1920, 1300, 640), 'cowlf': (2900, 1920, 480, 360), 'panel': (3380, 1920, 512, 372),
        'pyl': (0, 2720, 900, 260), 'spine': (900, 2720, 2048, 150), 'stt': (0, 2980, 460, 340), 'stb': (460, 2980, 460, 340), 'blade': (900, 2870, 2048, 80), 'tblade': (920, 2960, 700, 80), 'tank': (920, 3040, 900, 460),
        'collar': (1820, 2960, 460, 200), 'floor': (1820, 3160, 512, 340), 'seat': (2332, 2960, 256, 256), 'wall': (2332, 3216, 512, 284), 'wheel': (2588, 2960, 256, 256), 'nac': (2950, 2560, 256, 256),
@@ -103,7 +107,7 @@ def tex(v):
     for k in ('cowl', 'pyl', 'spine', 'stt', 'stb', 'tank', 'collar', 'cowlf', 'nac', 'fusR', 'fusL'): K.fill(k, base, 160, 0, .008, .022)
     K.fill('hub', (134, 146, 150), 120, 60, .03, .05); K.fill('wheel', (146, 150, 150), 90, 60, .02, .03)
     # корпус: правий і лівий борти
-    Y, T, P, L = BODY.grid(K); dn = NOSE - Y; ax, z = P[..., 0], P[..., 2]; G, Wn = glazing(dn, ax, z); gl = np.minimum.reduce(G + Wn); out = gl > .035; hull = dn < 5.3; cap = lambda q: np.where(ax > .3, q, 1)
+    Y, T, P, L = BODY.grid(K); dn = UN(Y); ax, z = P[..., 0], P[..., 2]; G, Wn = glazing(dn, ax, z); gl = np.minimum.reduce(G + Wn); out = gl > .035; hull = dn < 5.3; cap = lambda q: np.where(ax > .3, q, 1)
     for k in ('fusR', 'fusL'):
         S = Skin(K, k); left = k == 'fusL'; paint(S, v, dn, ax, z, 'fus')
         for q in (.66, 1.63, 2.63, 3.36, 4.66, 5.33, 6.05, 6.75, 7.45, 8.15, 8.85, 9.55): ok = out & ((z < 1.3) | (dn > .9)); S.line(dn - q, .004, .32, 1.2, ok); S.rivets(dn - q + .018, L, .032, .0042, .17, ok); S.rivets(dn - q - .018, L, .032, .0042, .17, ok)
@@ -125,7 +129,7 @@ def tex(v):
     S = Skin(K, 'inner'); uu = np.arange(w)[None] / w * 4.62 * np.ones((h, 1)); vv = np.arange(h)[:, None] / h * 2.4 * np.ones((1, w))
     for q in np.arange(.4, 4.6, .42): S.line(uu - q, .012, .22, 1.5); S.rivets(uu - q + .03, vv, .06, .006, .2)
     # капот
-    S = Skin(K, 'cowl'); Y, T, P, L = COWL.grid(K, 'cowl'); dn = NOSE - Y; ax, z = P[..., 0], P[..., 2]; paint(S, v, dn, ax, z, 'cowl'); gr = np.where(dn < 1.6, sdf([(-.135, 2.44), (.135, 2.44), (.135, 2.685), (-.135, 2.685)], ax, z, .09), 1); ok = gr > .02
+    S = Skin(K, 'cowl'); Y, T, P, L = COWL.grid(K, 'cowl'); dn = UN(Y); ax, z = P[..., 0], P[..., 2]; paint(S, v, dn, ax, z, 'cowl'); gr = np.where(dn < 1.6, sdf([(-.135, 2.44), (.135, 2.44), (.135, 2.685), (-.135, 2.685)], ax, z, .09), 1); ok = gr > .02
     for q in (1.84, 2.47, 3.77, 4.18): S.line(dn - q, .005, .5, 2, ok); S.rivets(dn - q + .02, L, .034, .0042, .18, ok); S.rivets(dn - q - .02, L, .034, .0042, .18, ok)
     e = (dn < 1.84) & ok; S.line(z - 2.43, .005, .5, 2, e & (ax > .2)); S.rivets(z - 2.455, dn, .034, .0042, .17, e & (ax > .2)); S.line(ax - .20, .004, .45, 1.6, e & (z > 2.43)); S.rivets(ax - .22, L, .034, .0042, .17, e & (z > 2.43))
     e = np.hypot(dn - 3.28, z - 2.66); S.line(np.where(ax > .1, e - .10, 1), .005, .5, 1.8); S.line(np.where(dn > 4, np.hypot(dn - 4.28, z - 2.24) - .085, 1), .004, .45, 1.6)
@@ -138,7 +142,7 @@ def tex(v):
     S.line(z - 2.36, .004, .4, 1.5, np.abs(x) < .17)
     # комір щогли, гребінь, кільова балка, стабілізатор
     S = Skin(K, 'collar'); Y, T, P, L = COLLAR.grid(K, 'collar'); paint(S, v, np.full(Y.shape, 3.6), P[..., 0], np.full(Y.shape, 2.9), 'cowl'); [S.line(Y - DN(q), .004, .4, 1.5) for q in (2.93, 3.55)]
-    S = Skin(K, 'spine'); Y, T, P, L = SPINE.grid(K, 'spine'); dn = NOSE - Y; paint(S, v, dn, P[..., 0], P[..., 2], 'spine')
+    S = Skin(K, 'spine'); Y, T, P, L = SPINE.grid(K, 'spine'); dn = UN(Y); paint(S, v, dn, P[..., 0], P[..., 2], 'spine')
     for q in (5.2, 6.0, 6.8, 7.6, 8.4, 9.2): S.line(dn - q, .005, .5, 1.8); S.rivets(dn - q + .02, L, .03, .004, .16)
     for q in np.arange(4.8, 9.6, .4): S.area(np.where(np.abs(P[..., 2] - np.interp(dn, [4.5, 9.7], [2.19, 2.04])) < .014, soft(.02 - np.abs(dn - q)), 0), (70, 72, 72))
     S = Skin(K, 'pyl'); Y, T, P, L = PYL.grid(K, 'pyl'); s = -Y; paint(S, v, 9.8 + s, P[..., 0], P[..., 2], 'pyl'); S.line(s - .10, .008, .6, 2.5); S.line(s - .16, .004, .4, 1.5)

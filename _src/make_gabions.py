@@ -9,6 +9,7 @@ import math
 import numpy as np
 from PIL import Image
 
+from asset_kit import stretch
 from library_paths import object_path, texture_path
 from make_earthworks import face
 from tileable import noise, normal_map
@@ -75,8 +76,8 @@ def textures():
     sh = np.roll(np.roll(g2, 2, 0), 2, 1) * .45                             # тінь дроту на камені
     cw = cw * (1 - sh[..., None]); cw = cw * (1 - g2[..., None]) + zinc(512, 1024) * g2[..., None]
     put('stone_w', cw, rw * (1 - g2) + g2, 30); put('metal', zinc(64, 64), 0, 120); put('dark', (40, 38, 34))
-    Image.fromarray(atlas.clip(0, 255).astype(np.uint8), 'RGBA').save(texture_path('gabions.png'), optimize=True)
-    Image.fromarray(normal_map(relief, gloss), 'RGBA').resize((W // 2, H // 2), Image.BOX).save(texture_path('gabions_NML.png'), optimize=True)
+    stretch(Image.fromarray(atlas.clip(0, 255).astype(np.uint8), 'RGBA')).save(texture_path('gabions.png'), optimize=True)
+    stretch(Image.fromarray(normal_map(relief, gloss), 'RGBA').resize((W // 2, H // 2), Image.BOX)).save(texture_path('gabions_NML.png'), optimize=True)
 
 
 def uv(k, u, v):

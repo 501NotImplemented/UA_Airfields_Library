@@ -51,8 +51,8 @@ def two_sided(m, f, t=.002):
 
 def cloth_grid(m, G, uvf, up):
     """тканина, видима з обох боків; up(p) - приблизний напрям лицевого боку"""
-    f = Mesh(); Z.grid(f, G, lambda p, *_: uvf(p))
-    if sum(np.dot(v[1], up(v[0])) for t in f.tris for v in t) < 0: f = Mesh(); Z.grid(f, G, lambda p, *_: uvf(p), flip=True)      # бік один на все полотно: у складках його не вгадати
+    f = Mesh(); Z.grid(f, G, lambda p, *_: uvf(p), wind=True)
+    if sum(np.dot(v[1], up(v[0])) for t in f.tris for v in t) < 0: f = Mesh(); Z.grid(f, G, lambda p, *_: uvf(p), flip=True, wind=True)      # бік один на все полотно: у складках його не вгадати
     two_sided(m, f)
 
 

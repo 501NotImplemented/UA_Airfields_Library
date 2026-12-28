@@ -15,7 +15,7 @@ from xpobj import Mesh, write_obj8
 
 # осі (y, радіус, де ставити бруси); xin - що ближче до середини, те не колесо; sink - наскільки осів кузов; нахили в градусах; lost - частка вибитих шибок
 CARS = {'laz695_red': dict(axles=[(2.51, .56), (-1.67, .56)], blocks=[2.51, -1.67], xin=.44, sink=.22, pitch=.5, roll=1.1, lost=.55, bx=.55, lod=(220, 2500), seed=4),
-        'zil157_khaki': dict(axles=[(2.43, .56), (-1.18, .56), (-2.31, .56)], blocks=[2.43, -1.75], xin=.6, sink=.16, pitch=-.7, roll=-.9, lost=0, bx=.45, lod=(150, 2000), seed=11),
+        'zil157_khaki': dict(axles=[(2.43, .56), (-1.18, .56), (-2.31, .56)], blocks=[2.43, -1.75], xin=.6, sink=.16, pitch=-.7, roll=-.9, lost=1, bx=.45, lod=(150, 2000), seed=11),
         'zaz968_blue': dict(axles=[(1.275, .34), (-.945, .34)], blocks=[1.27, -.95], xin=.48, sink=.12, pitch=.6, roll=1.4, lost=.6, bx=.42, lod=(110, 1200), seed=23)}
 
 

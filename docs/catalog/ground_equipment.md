@@ -73,7 +73,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/g
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="an2_service_stairs"></a><img src="../previews/ground_equipment/an2_service_stairs.jpg" width="200" alt="An2 service stairs"><br><b>An2 service stairs</b><br><code>an2_service_stairs</code><br>1.34 x 3.64 x 3.42 m</td>
+<td align="center" valign="top" width="25%"><a name="an2_service_stairs"></a><img src="../previews/ground_equipment/an2_service_stairs.jpg" width="200" alt="An2 service stairs"><br><b>An2 service stairs</b><br><code>an2_service_stairs</code><br>1.54 x 2.3 x 2.38 m</td>
 <td align="center" valign="top" width="25%"><a name="cockpit_ladder_mig29"></a><img src="../previews/ground_equipment/cockpit_ladder_mig29.jpg" width="200" alt="Cockpit ladder mig29"><br><b>Cockpit ladder mig29</b><br><code>cockpit_ladder_mig29</code><br>0.48 x 2.66 x 0.49 m</td>
 <td align="center" valign="top" width="25%"><a name="cockpit_ladder_su24"></a><img src="../previews/ground_equipment/cockpit_ladder_su24.jpg" width="200" alt="Cockpit ladder su24"><br><b>Cockpit ladder su24</b><br><code>cockpit_ladder_su24</code><br>0.46 x 3.22 x 0.62 m</td>
 <td align="center" valign="top" width="25%"><a name="rolling_ladder_red"></a><img src="../previews/ground_equipment/rolling_ladder_red.jpg" width="200" alt="Rolling ladder red"><br><b>Rolling ladder red</b><br><code>rolling_ladder_red</code><br>0.7 x 1.32 x 2.96 m</td>
@@ -98,7 +98,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/g
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="engine_heater_cart"></a><img src="../previews/ground_equipment/engine_heater_cart.jpg" width="200" alt="Engine heater cart"><br><b>Engine heater cart</b><br><code>engine_heater_cart</code><br>1.36 x 2.14 x 1.64 m</td>
+<td align="center" valign="top" width="25%"><a name="engine_heater_cart"></a><img src="../previews/ground_equipment/engine_heater_cart.jpg" width="200" alt="Engine heater cart"><br><b>Engine heater cart</b><br><code>engine_heater_cart</code><br>1.15 x 2.13 x 1.65 m</td>
 <td align="center" valign="top" width="25%"><a name="gas_charging_cart"></a><img src="../previews/ground_equipment/gas_charging_cart.jpg" width="200" alt="Gas charging cart"><br><b>Gas charging cart</b><br><code>gas_charging_cart</code><br>0.98 x 0.78 x 1.76 m</td>
 <td align="center" valign="top" width="25%"><a name="gas_cylinder_cradle"></a><img src="../previews/ground_equipment/gas_cylinder_cradle.jpg" width="200" alt="Gas cylinder cradle"><br><b>Gas cylinder cradle</b><br><code>gas_cylinder_cradle</code><br>0.96 x 0.52 x 0.49 m</td>
 <td align="center" valign="top" width="25%"><a name="gas_cylinder_rack"></a><img src="../previews/ground_equipment/gas_cylinder_rack.jpg" width="200" alt="Gas cylinder rack"><br><b>Gas cylinder rack</b><br><code>gas_cylinder_rack</code><br>1.92 x 0.8 x 1.91 m</td>
@@ -117,7 +117,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/g
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="an2_towbar"></a><img src="../previews/ground_equipment/an2_towbar.jpg" width="200" alt="An2 towbar"><br><b>An2 towbar</b><br><code>an2_towbar</code><br>0.7 x 3.66 x 0.24 m</td>
+<td align="center" valign="top" width="25%"><a name="an2_towbar"></a><img src="../previews/ground_equipment/an2_towbar.jpg" width="200" alt="An2 towbar"><br><b>An2 towbar</b><br><code>an2_towbar</code><br>0.76 x 3.61 x 0.24 m</td>
 <td align="center" valign="top" width="25%"><a name="towbar_an24_hitched_red"></a><img src="../previews/ground_equipment/towbar_an24_hitched_red.jpg" width="200" alt="Towbar an24 hitched red"><br><b>Towbar an24 hitched red</b><br><code>towbar_an24_hitched_red</code><br>0.76 x 4.29 x 1.04 m</td>
 <td align="center" valign="top" width="25%"><a name="towbar_an24_hitched_yellow"></a><img src="../previews/ground_equipment/towbar_an24_hitched_yellow.jpg" width="200" alt="Towbar an24 hitched yellow"><br><b>Towbar an24 hitched yellow</b><br><code>towbar_an24_hitched_yellow</code><br>0.76 x 4.29 x 1.04 m</td>
 <td align="center" valign="top" width="25%"><a name="towbar_an24_red"></a><img src="../previews/ground_equipment/towbar_an24_red.jpg" width="200" alt="Towbar an24 red"><br><b>Towbar an24 red</b><br><code>towbar_an24_red</code><br>0.76 x 4.25 x 0.68 m</td>

@@ -6,7 +6,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/b
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="checkpoint_kpp"></a><img src="../previews/buildings/checkpoint_kpp.jpg" width="200" alt="Checkpoint kpp"><br><b>Checkpoint kpp</b><br><code>checkpoint_kpp</code><br>6.6 x 5.8 x 3.45 m</td>
+<td align="center" valign="top" width="25%"><a name="checkpoint_kpp"></a><img src="../previews/buildings/checkpoint_kpp.jpg" width="200" alt="Checkpoint kpp"><br><b>Checkpoint kpp</b><br><code>checkpoint_kpp</code><br>6.64 x 5.8 x 3.46 m</td>
 <td align="center" valign="top" width="25%"><a name="cabin_siding"></a><img src="../previews/buildings/cabin_siding.jpg" width="200" alt="Cabin siding"><br><b>Cabin siding</b><br><code>cabin_siding</code><br>3.69 x 4.52 x 3.68 m</td>
 <td align="center" valign="top" width="25%"><a name="container_20ft_checker"></a><img src="../previews/buildings/container_20ft_checker.jpg" width="200" alt="Container 20ft checker"><br><b>Container 20ft checker</b><br><code>container_20ft_checker</code><br>6.14 x 2.44 x 2.59 m</td>
 <td align="center" valign="top" width="25%"><a name="container_20ft_flag_stripe"></a><img src="../previews/buildings/container_20ft_flag_stripe.jpg" width="200" alt="Container 20ft flag stripe"><br><b>Container 20ft flag stripe</b><br><code>container_20ft_flag_stripe</code><br>6.14 x 2.44 x 2.59 m</td>
@@ -20,7 +20,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/b
 <tr>
 <td align="center" valign="top" width="25%"><a name="tech_hangar_open"></a><img src="../previews/buildings/tech_hangar_open.jpg" width="200" alt="Tech hangar open"><br><b>Tech hangar open</b><br><code>tech_hangar_open</code><br>43.8 x 37.2 x 18 m</td>
 <td align="center" valign="top" width="25%"><a name="tech_hangar_abandoned"></a><img src="../previews/buildings/tech_hangar_abandoned.jpg" width="200" alt="Tech hangar abandoned"><br><b>Tech hangar abandoned</b><br><code>tech_hangar_abandoned</code><br>43.8 x 37.2 x 18 m</td>
-<td align="center" valign="top" width="25%"><a name="hut_plank"></a><img src="../previews/buildings/hut_plank.jpg" width="200" alt="Hut plank"><br><b>Hut plank</b><br><code>hut_plank</code><br>6.6 x 5.6 x 3.27 m</td>
+<td align="center" valign="top" width="25%"><a name="hut_plank"></a><img src="../previews/buildings/hut_plank.jpg" width="200" alt="Hut plank"><br><b>Hut plank</b><br><code>hut_plank</code><br>6.64 x 5.66 x 3.52 m</td>
 <td align="center" valign="top" width="25%"><a name="stand_shed_01"></a><img src="../previews/buildings/stand_shed_01.jpg" width="200" alt="Stand shed 01"><br><b>Stand shed 01</b><br><code>stand_shed_01</code><br>6.26 x 3.29 x 2.35 m</td>
 </tr>
 <tr>

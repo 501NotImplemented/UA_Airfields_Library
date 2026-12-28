@@ -2,7 +2,8 @@
 
 Вигляд - за кількома фото машин і масштабних моделей, лише перегляд; платформа за паспортом ЗІЛ-130 (3,75 x 2,33 x 0,685 м, довжина машини 6,68 м), діаметр світила - з назви.
 Кабіна, шасі й примітиви - make_skp11 (карту нормалей беремо його ж, skp11_NML). Припущення: розміри барабана, вилки, шафи й агрегату, розкладка в кузові. Без написів.
-Осі: x праворуч, y уперед, z вгору. Запуск: python make_apm90.py [тека виводу]"""
+Осі: x праворуч, y уперед, z вгору. Запуск: python make_apm90.py [тека виводу]
+Після генератора: headlamps.py, потім make_lit_variants.py (варіант, що світиться вночі)."""
 import math
 
 import numpy as np
@@ -124,7 +125,7 @@ def truck(m, seg):
     for s in (-1, 1):
         boxr(m, *sorted((s * .78, s * 1.02)), .955, 1.0, .86, .95, 'black', .01); boxr(m, *sorted((s * .86, s * .92)), .96, 1.0, .94, 1.17, 'chassis', .004); boxr(m, *sorted((s * .86, s * .92)), .96, 1.13, 1.14, 1.175, 'chassis', .004)
         for x, col in ((s * .84, 'red'), (s * .96, 'amber')): revolve(m, [(.036, 0), (.036, .010), (.026, .020), (0, .024)], (x, .956, .905), (0, -1, 0), flat(col), 16 if hi else 6, caps=False, face='out')
-    revolve(m, [(.26, -.13), (.42, -.12), (Z.WR, -.06), (Z.WR, .06), (.42, .12), (.26, .13)], (0, 1.52, .62), (0, 0, 1), flat('rubber'), 24 if hi else 8, caps=False); revolve(m, [(0, -.06), (.27, -.06)], (0, 1.52, .62), (0, 0, 1), lambda p, n, c: uv('rimtex', p[0] / .56 + .5, (p[1] - 1.52) / .56 + .5), 20 if hi else 6, caps=False, face=-1)
+    import zil130_cab; zil130_cab.spare(m, (0, 1.52, .62), seg)
     for s in (-1, 1): tube(m, (s * .43, 1.52, .80), (s * .30, 1.52, .74), .02, 'chassis', 6)
     Z.cab(m, seg, 'cab')
 
@@ -141,7 +142,7 @@ def main():
     near, far = build(24), build(6)
     for v in PAL:
         Z.PAL[v] = PAL[v]; Z.textures(v)
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/apm90_%s.obj' % v), lods, '../../textures/apm90_%s.png' % v, '../../textures/skp11_NML.png'); print('apm90_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

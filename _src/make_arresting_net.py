@@ -66,7 +66,10 @@ def ribbon(m, P, A, w, reg='strap'):
         L = np.linalg.norm(P[i + 1] - P[i]); a, b = V(A[i], float) * w / 2, V(A[i + 1], float) * w / 2; n = np.cross(P[i + 1] - P[i], A[i]); l = np.linalg.norm(n)
         if l < 1e-9: continue
         n /= l; u0, u1 = s % 3, s % 3 + min(L, 1.); Q = [P[i] - a, P[i + 1] - b, P[i + 1] + b, P[i] + a]; U = [Z.uv(reg, u / 4, v) for u, v in ((u0, 0), (u1, 0), (u1, 1), (u0, 1))]; s += L
-        nn = np.cross(Q[1] - Q[0], Q[3] - Q[0]); nn /= np.linalg.norm(nn); face(m, Q, nn, U); face(m, Q[::-1], -nn, U[::-1])
+        nn = np.cross(Q[1] - Q[0], Q[3] - Q[0]); nn /= np.linalg.norm(nn); 
+        for t in ((0, 1, 2), (0, 2, 3)):                                                      # обидва боки з тих самих трикутників: на перекруті чотирикутник перехрещується
+            q = [Q[k] for k in t]; f = np.cross(q[1] - q[0], q[2] - q[0]); f = nn if f @ nn > 0 else -nn
+            for g in (f, -f): Z.add_tri(m, q, [g] * 3, [U[k] for k in t])
 
 
 def net_up(m):

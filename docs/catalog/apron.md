@@ -6,10 +6,10 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 
 <table>
 <tr>
-<td align="center" valign="top" width="25%"><a name="an2_stand_barrier"></a><img src="../previews/apron/an2_stand_barrier.jpg" width="200" alt="An2 stand barrier"><br><b>An2 stand barrier</b><br><code>an2_stand_barrier</code><br>19.1 x 24.1 x 1.41 m</td>
-<td align="center" valign="top" width="25%"><a name="barrier_post"></a><img src="../previews/apron/barrier_post.jpg" width="200" alt="Barrier post"><br><b>Barrier post</b><br><code>barrier_post</code><br>0.7 x 0.7 x 1.41 m</td>
+<td align="center" valign="top" width="25%"><a name="an2_stand_barrier"></a><img src="../previews/apron/an2_stand_barrier.jpg" width="200" alt="An2 stand barrier"><br><b>An2 stand barrier</b><br><code>an2_stand_barrier</code><br>19.1 x 24.1 x 1.4 m</td>
+<td align="center" valign="top" width="25%"><a name="barrier_post"></a><img src="../previews/apron/barrier_post.jpg" width="200" alt="Barrier post"><br><b>Barrier post</b><br><code>barrier_post</code><br>0.7 x 0.7 x 1.4 m</td>
 <td align="center" valign="top" width="25%"><a name="barrier_post_leaning"></a><img src="../previews/apron/barrier_post_leaning.jpg" width="200" alt="Barrier post leaning"><br><b>Barrier post leaning</b><br><code>barrier_post_leaning</code><br>0.7 x 0.7 x 1.4 m</td>
-<td align="center" valign="top" width="25%"><a name="barrier_posts_stacked"></a><img src="../previews/apron/barrier_posts_stacked.jpg" width="200" alt="Barrier posts stacked"><br><b>Barrier posts stacked</b><br><code>barrier_posts_stacked</code><br>3.71 x 3.48 x 1.41 m</td>
+<td align="center" valign="top" width="25%"><a name="barrier_posts_stacked"></a><img src="../previews/apron/barrier_posts_stacked.jpg" width="200" alt="Barrier posts stacked"><br><b>Barrier posts stacked</b><br><code>barrier_posts_stacked</code><br>3.71 x 3.47 x 1.4 m</td>
 </tr>
 <tr>
 <td align="center" valign="top" width="25%"><a name="blast_deflector_concrete_12m"></a><img src="../previews/apron/blast_deflector_concrete_12m.jpg" width="200" alt="Blast deflector concrete 12m"><br><b>Blast deflector concrete 12m</b><br><code>blast_deflector_concrete_12m</code><br>12 x 4.2 x 3 m</td>

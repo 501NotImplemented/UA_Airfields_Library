@@ -10,17 +10,18 @@ from PIL import Image, ImageDraw
 
 import make_aa60 as A
 import make_skp11 as Z
+import kamaz_cab as C_
 from asset_kit import Kit, face, put, turn
 from make_stand_equipment import box, pipe
 
 V = np.array
 REG = {'side': (0, 0, 1500, 560), 'rear': (1500, 0, 548, 420), 'cabs': (0, 560, 900, 600), 'cabf': (900, 560, 780, 600), 'deck': (0, 1160, 900, 400), 'plain': (900, 1160, 500, 300), 'shut': (1680, 420, 368, 340), 'wscreen': (1680, 760, 368, 200), 'dwin': (1680, 960, 368, 220), 'cwin': (1400, 1180, 220, 200),
        'red': (0, 1560, 1024, 48), 'white': (0, 1608, 1024, 48), 'steel': (0, 1656, 1024, 48), 'black': (0, 1704, 1024, 48), 'under': (0, 1752, 1024, 48), 'stripe': (0, 1800, 1024, 96), 'tyre': (1100, 1560, 300, 136), 'rim': (1400, 1560, 200, 136), 'lamp': (1620, 1180, 128, 128), 'rungs': (1760, 1180, 280, 120),
-       **{k: (1100 + 50 * (i % 5), 1720 + 50 * (i // 5), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'blue', 'steelk', 'rubber', 'glass', 'redk'))}}
+       **{k: (1100 + 50 * (i % 5), 1720 + 50 * (i // 5), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'blue', 'steelk', 'rubber', 'glass', 'redk', 'interior', 'seat', 'dash', 'chrome'))}}
 K = Kit('aa8', REG, 2048, 2048, ('red', 'white', 'steel', 'black', 'under'), 860)
 FA = 2.93; AX = (FA, FA - 3.69, FA - 5.01); RW = .59                                         # мости
 W, YF, Y1, Y2, YB, ZT = 1.24, 1.36, .62, -2.57, -4.27, 2.80                                  # надбудова: півширина, перед, межі шаф, корма, дах
-CR, ARC, AZ = FA - 1.27, .88, .59                                                            # задня стінка кабіни, арка
+CR, ARC, AZ, DZ = FA - 1.27, .88, .59, .42                                                            # задня стінка кабіни, арка
 ip = lambda a, b: (lambda z: float(np.interp(z, a, b)))
 w = ip([1.23, 1.60, 2.06, 2.80, 2.87, 2.92, 2.95], [1.13, 1.155, 1.155, 1.06, 1.03, .96, .86])
 yf_ = ip([1.23, 1.60, 2.02, 2.08, 2.80, 2.87, 2.92, 2.95], [1.29, 1.32, 1.32, 1.28, 1.05, 1.00, .92, .80])
@@ -65,15 +66,11 @@ def textures():
         for y0, y1, z0, z1 in ((.10, .70, .84, 1.50), (-3.66, -3.06, 1.11, 1.50), (-4.22, -3.70, 1.11, 1.50)): d.rectangle([*S(y0, z1), *S(y1, z0)], outline=(92, 14, 13), width=2)
     K.draw('side', sd)
     C = px('cabs', CR - .02, 2.70, 1.20, 1.80); Y = lambda q: FA + q
-    arc = lambda r, t0, t1: [(Y(r * math.cos(t)), AZ + r * math.sin(t)) for t in np.linspace(t0, t1, 14)]
-    def cd(d, a, b):
-        d.polygon([C(*q) for q in [(Y(1.0), 1.20), (Y(1.04), 1.62), (Y(1.03), 2.04), (Y(.97), 2.12), (Y(.74), 2.80), (Y(.68), 2.86), (Y(.07), 2.86), (Y(.07), 1.20)]], fill=wh)
-        L1 = [(Y(.60), 1.25), (Y(.97), 1.25), (Y(1.0), 1.62), (Y(.99), 2.04), (Y(.70), 2.83), (Y(.10), 2.83), (Y(.10), 1.48)]; L2 = [(Y(-.12), 1.49), (Y(-.12), 2.80), (Y(-1.02), 2.80), (Y(-1.10), 2.72), (Y(-1.10), 1.28), (Y(-.66), 1.28), (Y(-.50), 1.40), (Y(-.12), 1.49)]
-        d.line([C(*q) for q in L1], fill=(120, 116, 112), width=3, joint='curve'); d.line([C(*q) for q in L2], fill=(84, 12, 12), width=3, joint='curve'); d.line([C(Y(.07), 2.86), C(Y(.07), 1.2)], fill=(70, 10, 10), width=3); d.line([C(Y(-1.25), 1.72), C(Y(.05), 1.72)], fill=(150, 20, 19), width=2)
+    def cd(d, a, b):                                                                         # білі передні двері за швами kamaz_cab
+        d.polygon([C(*q) for q in [(Y(-.060), 1.25), (Y(.965), 1.25), (Y(.965), 1.80 + DZ), (Y(.759), 2.398 + DZ), (Y(-.060), 2.398 + DZ)]], fill=wh)
     smooth('cabs', cd); F = px('cabf', -1.17, 2.34, 1.20, 1.80)
     def fr(d, a, b):
-        for x in (-.155, .035): d.rectangle([*F(x, 2.01), *F(x + .12, 1.615)], fill=wh)
-        for z in (1.60, 2.035): d.line([F(-1.17, z), F(1.17, z)], fill=(24, 12, 12), width=4)
+        for x in (-.155, .035): d.rectangle([*F(x, 2.085), *F(x + .12, 1.755)], fill=wh)
     K.draw('cabf', fr); R_ = px('rear', -W, 2 * W, 1.0, 1.85)
     def rd(d, a, b):
         for x in (-.17, .05): d.rectangle([*R_(x, 2.42), *R_(x + .12, 1.36)], fill=wh)
@@ -83,8 +80,8 @@ def textures():
     A.glass(K, 'wscreen', (.12, .62)); A.glass(K, 'dwin', (.36,)); A.glass(K, 'cwin', (.30,)); A.tyre_tex(K, (34, 34, 33)); K.paint('rungs', (170, 172, 172), 9, .04, 120, 140)
     K.paint('stripe', red, 9, 0, 130); g = K.cut(K.rgb, 'stripe'); a = g.shape[1]; g[:, :a // 2] = V(wh)
     K.fill('lamp', (208, 214, 214), 240); yy, xx = np.mgrid[0:128, 0:128]; r = np.hypot(xx - 64, yy - 64) / 64; K.cut(K.rgb, 'lamp')[:] *= np.where(r > .94, .45, np.where(r < .30, 1.12, 1 - .12 * ((xx % 10) < 2)))[..., None]
-    for k, c, g in (('dark', (14, 14, 13), 12), ('amber', (228, 124, 24), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 60, 190), 235), ('steelk', (126, 128, 128), 130), ('rubber', (28, 28, 27), 30), ('glass', (40, 48, 52), 235), ('redk', tuple(red), 120)): K.fill(k, c, g)
-    K.save()
+    for k, c, g in (('dark', (14, 14, 13), 12), ('amber', (228, 124, 24), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 60, 190), 235), ('steelk', (126, 128, 128), 130), ('rubber', (28, 28, 27), 30), ('glass', (150, 168, 176), 240), ('interior', (74, 74, 68), 40), ('seat', (58, 46, 38), 30), ('dash', (40, 40, 38), 60), ('chrome', (186, 190, 194), 220), ('redk', tuple(red), 120)): K.fill(k, c, g)
+    K.cut(K.alpha, 'glass')[:] = 72; K.save()
 
 
 # ---------------------------------------------------------------- засоби
@@ -109,7 +106,7 @@ def beacon(m, p, reg, s=1.): turn(m, [(.062 * s, -.005), (.062 * s, .020), (.050
 
 # ---------------------------------------------------------------- шасі
 def chassis(m):
-    hi = not Z.LOW; A.R, A.TR, A.HW = .75, 0, .255
+    hi = not Z.LOW; A.DISC, A.NL = None, 18; A.R, A.TR, A.HW = .75, 0, .255
     for y in AX:
         for s in (-1, 1): put(m, A.wheel, s, 0, at=(s * 1.025, y, 0), s=RW / .75)
         pipe(m, [(-.82, y, RW), (.82, y, RW)], .075, 'under', 14); turn(m, [(0, -.20), (.15, -.17), (.20, 0), (.15, .17), (0, .20)], 'under', (-.08, y, RW), (0, 1, 0), 18)
@@ -135,59 +132,13 @@ def chassis(m):
 
 
 # ---------------------------------------------------------------- кабіна
-def cab(m, fire=True):
-    """кабіна КамАЗ: fire - пожежна з другими дверима, маяками й підніжками; інакше коротка (її бере make_kamaz5320.py зі своїми FA, CR, ARC, AZ)"""
-    hi = not Z.LOW; nc = 5 if hi else 1; rc = .15
-    plan = lambda z: Z.rounded([(-w(z), CR + yr_(z)), (-w(z), yf(z) - rc), (-w(z) + rc, yf(z)), (w(z) - rc, yf(z)), (w(z), yf(z) - rc), (w(z), CR + yr_(z))], .075, nc)
-    lv = (1.55, 1.60, 1.80, 2.02, 2.05, 2.08, 2.30, 2.55, 2.78, 2.81, 2.84, 2.87, 2.90, 2.92, 2.935, 2.95) if hi else (1.55, 2.02, 2.08, 2.80, 2.87, 2.95); A.loft_z(m, [(z, plan(z)) for z in lv], f_cab, bottom=False)
-    T = [math.pi * k / (24 if hi else 8) for k in range(25 if hi else 9)]; T = [t for t in T if AZ + ARC * math.sin(t) >= 1.23]; zb = lambda y: max(1.23, AZ + math.sqrt(max(0, ARC ** 2 - (y - FA) ** 2)))
-    dy = math.sqrt(ARC ** 2 - (1.23 - AZ) ** 2); ys = [CR, CR + .2 if fire else (CR + FA - dy) / 2, FA - dy] + [FA - ARC * math.cos(t) for t in T] + [FA + dy, yf(1.55) - rc]; col = [(-1, y) for y in ys] + [('L', a) for a in np.linspace(0, math.pi / 2, 6 if hi else 3)[1:]] + [('R', a) for a in np.linspace(math.pi / 2, 0, 6 if hi else 3)[:-1]] + [(1, y) for y in ys[::-1]]
-    def pt(c, t):
-        k, v = c
-        if k in (-1, 1): z = zb(v); z += (1.55 - z) * t; return V((k * w(z), min(v, yf(z) - rc), z))
-        z = 1.23 + .32 * t; s = -1 if k == 'L' else 1; return V((s * (w(z) - rc + rc * math.cos(v)), yf(z) - rc + rc * math.sin(v), z))
-    Z.grid(m, [[pt(c, t) for t in (0, .35, .7, 1.)] for c in col], f_cab, nfix=lambda p, n: n if np.dot(n, p - V((0, FA - .1, p[2]))) >= 0 else -n)
-    flatface(m, [(-w(1.23), CR, 1.23), (w(1.23), CR, 1.23), (w(1.55), CR, 1.56), (-w(1.55), CR, 1.56)], (0, -1, 0), 'plain')
-    for s in (-1, 1): flatface(m, [(s * w(1.55), CR, 1.549), (s * (w(1.55) - .1), CR, 1.549), (s * (w(1.55) - .1), CR + .1, 1.549), (s * w(1.55), CR + .1, 1.549)], (0, 0, 1), 'redk')
-    for y0, y1 in ((CR, FA - ARC * .9), (FA + dy, yf(1.23) - .02)): flatface(m, [(-1.10, y0, 1.232), (1.10, y0, 1.232), (1.10, y1, 1.232), (-1.10, y1, 1.232)], (0, 0, -1), 'under')
-    for s in (-1, 1):
-        # підкрилок, чорне крило-розширювач із відгином, бризковик за колесом
-        TT = np.linspace(math.radians(14), math.radians(166), 26 if hi else 9); C = V((0, FA, AZ))
-        for q0, x0, x1, sg in ((ARC - .022, .55, 1.245, -1), (ARC + .035, 1.08, 1.245, 1)): Z.grid(m, [[V((s * x, FA - q0 * math.cos(t), AZ + q0 * math.sin(t))) for x in (x0, x1)] for t in TT], Z.flat('rubber'), nfix=lambda p, n, sg=sg: n if np.dot(n, p - V((p[0], FA, AZ))) * sg >= 0 else -n)
-        pipe(m, [(s * 1.245, FA - (ARC + .006) * math.cos(t), AZ + (ARC + .006) * math.sin(t)) for t in TT], .032, 'rubber', 10, bend=0); box(m, s * .84, s * 1.24, FA - ARC - .01, FA - ARC + .010, AZ - .21, AZ + .25, 'rubber', .005)
-        # внутрішня стінка ніші колеса
-        q = [(FA - (ARC - .022) * math.cos(t), AZ + (ARC - .022) * math.sin(t)) for t in np.linspace(.70, math.pi - .70, 15 if hi else 7)]; Z.grid(m, [[V((s * .552, y, 1.10)), V((s * .552, y, z))] for y, z in q], Z.flat('rubber'), nfix=lambda p, n: V((s, 0, 0)))
-        # шибки
-        X = lambda y, z, e=0: V((s * (w(z) + e), FA + y, z)); n = V((s * .992, 0, .126))
-        P = Z.rounded([(.12, 2.22), (.12, 2.73), (.60, 2.73), (.84, 2.22)], .05, 4 if hi else 1); pane(m, [X(*q) for q in P], n, 'dwin', [((y - .12) / .74, (z - 2.22) / .51) for y, z in P]); pipe(m, [X(.555, 2.22, .006), X(.555, 2.73, .006)], .013, 'rubber', 8)
-        if fire: P = Z.rounded([(-.30, 2.22), (-.30, 2.72), (-.83, 2.72), (-.83, 2.22)], .05, 4 if hi else 1); pane(m, [X(*q) for q in P], n, 'cwin', [((-.30 - y) / .53, (z - 2.22) / .50) for y, z in P]); pipe(m, [X(-.48, 2.22, .006), X(-.48, 2.72, .006)], .011, 'rubber', 8)
-        for y, z in ((.20, 1.88), (-.94, 1.90))[:1 + fire]: box(m, s * (w(z) - .01), s * (w(z) + .010), FA + y - .085, FA + y + .085, z - .03, z + .03, 'black', .006); pipe(m, [X(y - .06, z, .008), X(y - .06, z, .035), X(y + .07, z, .035), X(y + .07, z, .008)], .010, 'steelk' if y > 0 else 'black', 8, bend=.015)
-        if hi:
-            for y, z in ((1.0, 1.50), (1.0, 1.92), (-.10, 1.75), (-.10, 2.45))[:2 + 2 * fire]: q = X(y, z, .006); pipe(m, [q - (0, 0, .05), q + (0, 0, .05)], .012, 'redk' if y < 0 or not fire else 'white', 8)
-            pipe(m, [X(y, 2.825, .010) for y in (.92 if fire else .80, CR - FA + .17)], .011, 'red', 8)
-        box(m, s * 1.10, s * 1.165, FA + .96, FA + 1.0, 1.70, 1.76, 'amber', .006)
-        # дзеркало, шукач, підніжка під дверима
-        pipe(m, [X(.92, 2.04, 0), X(1.0, 2.06, .24), X(1.0, 2.66, .24), X(.78, 2.74, 0)], .013, 'black', 8, bend=.07); Z.rext(m, Z.rounded([(s * (w(2.3) + .15), 2.18), (s * (w(2.3) + .36), 2.18), (s * (w(2.3) + .36), 2.60), (s * (w(2.3) + .15), 2.60)], .05, 4 if hi else 1), FA + .95, FA + 1.03, .02 if hi else 0, Z.flat('black'), 'y', 2 if hi else 0)
-        flatface(m, [(s * (w(2.3) + a), FA + .948, z) for a, z in ((.17, 2.20), (.34, 2.20), (.34, 2.58), (.17, 2.58))], (0, -1, 0), 'steelk')
-        if fire: pipe(m, [X(1.02, 1.95, -.01), X(1.12, 1.97, .09), X(1.12, 2.10, .09)], .012, 'steelk', 8, bend=.03); A.lamp(m, tuple(X(1.15, 2.17, .09)), (0, 1, 0), .085, 'lamp', 'steelk', .10)
-        for z, x in ((.82, 1.20), (.50, 1.18)) if fire else (): box(m, s * (x - .22), s * (x + .01), FA + .86, FA + 1.16, z - .012, z + .012, 'steel', .005)
-        for y in (.89, 1.13) if fire else (): pipe(m, [(s * 1.08, FA + y, 1.24), (s * 1.10, FA + y, .80), (s * 1.07, FA + y, .49)], .013, 'black', 8, bend=.03)
-        # фара в кільці, оребрений кут
-        y = yf(1.42); A.lamp(m, (s * .72, y + .012, 1.42), (0, 1, 0), .088, 'lamp', 'steelk', .03)
-        for k in range(5 if hi else 0): z = 1.29 + k * .060; pipe(m, [(s * (w(z) - rc + (rc + .006) * math.cos(a)), yf(z) - rc + (rc + .006) * math.sin(a), z) for a in np.linspace(.05, 1.52, 8)], .014, 'red', 8, bend=0)
-    # лобове скло з двох половин, двірники
-    for s in (-1, 1):
-        P = Z.rounded([(s * .035, 2.115), (s * 1.015, 2.115), (s * .945, 2.765), (s * .035, 2.765)], .06, 4 if hi else 1); n = V((0, .952, .305)); pane(m, [(x, yf(z), z) for x, z in P], n, 'wscreen', [(.5 - x / 2.06, (z - 2.10) / .67) for x, z in P], .015)
-        if hi: x = s * .40 - .10; pipe(m, [(x, yf(2.07) + .02, 2.075), (x + .12, yf(2.24) + .03, 2.24), (x + .30, yf(2.40) + .02, 2.40)], .008, 'black', 6, bend=.02); pipe(m, [(x + .16, yf(2.22) + .016, 2.22), (x + .42, yf(2.56) + .016, 2.56)], .007, 'rubber', 6)
-    if not fire: return
-    # решітка: темна ніша, рейки й стійки
-    y = yf(1.42); flatface(m, [(x, yf(z) + .006, z) for x, z in ((-.60, 1.27), (.60, 1.27), (.60, 1.565), (-.60, 1.565))], (0, .997, -.08), 'dark')
-    for z in (1.275, 1.37, 1.465, 1.56): y = yf(z); box(m, -.61, .61, y - .01, y + .035, z - .016, z + .016, 'red', .008)
-    for x in np.linspace(-.60, .60, 7): pipe(m, [(x, yf(z) + .014, z) for z in (1.27, 1.565)], .014, 'red', 8)
-    # дах: балка з маяками, світлова панель
-    Z.rext(m, Z.rounded([(FA + .12, 2.93), (FA + .66, 2.93), (FA + .42, 3.06), (FA + .12, 3.08)], .03, 3 if hi else 1), -.95, .95, .02 if hi else 0, Z.flat('redk'), 'x', 2 if hi else 0)
-    for s in (-1, 1): beacon(m, (s * .84, FA + .22, 3.065), 'amber'); Z.rext(m, Z.rounded([(FA + .40, 3.06), (FA + .62, 3.04), (FA + .62, 3.13), (FA + .40, 3.15)], .03, 3 if hi else 1), *sorted((s * .10, s * .72)), .02 if hi else 0, Z.flat('blue'), 'x', 2 if hi else 0); turn(m, [(.045, 0), (.045, .03), (.02, .05), (0, .052)], 'amber', (s * .86, FA + .80, 2.94), n=14)
-    box(m, -.10, .10, FA + .41, FA + .61, 3.05, 3.14, 'steelk', .01); box(m, -.30, .30, FA - .65, FA - .10, 2.94, 2.975, 'redk', .015); pipe(m, [(.62, FA - .55, 2.94), (.62, FA - .75, 3.60)], .005, 'black', 6)
+def cab(m, g=None):
+    """дворядна кабіна: kamaz_cab з подовженням; на даху балка з маяками"""
+    hi = not Z.LOW; C_.build(m, g, hi, FA, f_cab, dz=DZ, crew=True, back=-1.27, vents=False, front=False)
+    for s in (-1, 1): beacon(m, (s * .84, FA + .22, 2.955), 'amber'); Z.rext(m, Z.rounded([(FA + .40, 3.03), (FA + .62, 3.03), (FA + .62, 3.13), (FA + .40, 3.13)], .03, 3 if hi else 1), *sorted((s * .10, s * .72)), .02 if hi else 0, Z.flat('blue'), 'x', 2 if hi else 0); box(m, s * .60, s * .66, FA + .47, FA + .55, 2.95, 3.04, 'steelk', .004)
+    box(m, -.10, .10, FA + .41, FA + .61, 3.02, 3.12, 'steelk', .01); box(m, -.76, .76, FA + .44, FA + .58, 3.005, 3.03, 'steelk', .006); box(m, -.30, .30, FA - .75, FA - .25, 2.965, 2.995, 'redk', .015); pipe(m, [(.62, FA - .55, 2.94), (.62, FA - .75, 3.60)], .005, 'black', 6)
+    for s in (-1, 1):                                                                        # шукач на кронштейні біля стояка
+        pipe(m, [(s * 1.17, FA + .93, 2.07), (s * 1.27, FA + 1.00, 2.10), (s * 1.27, FA + 1.02, 2.19)], .012, 'steelk', 8, bend=.03); A.lamp(m, (s * 1.27, FA + 1.07, 2.26), (0, 1, 0), .085, 'lamp', 'steelk', .10)
 
 
 def bumper(m):
@@ -265,9 +216,10 @@ def roof(m):
 
 
 def truck(m): chassis(m); cab(m); bumper(m); body(m); roof(m)
+def panes(m): cab(Z.Mesh(), m)
 
 
-def main(): textures(); K.export('vehicles/aa8_red', truck, ((False, 0, 350), (True, 350, 4000)))
+def main(): textures(); K.export('vehicles/aa8_red', truck, ((False, 0, 350), (True, 350, 4000)), glass=panes)
 
 
 if __name__ == '__main__': main()

@@ -64,7 +64,7 @@ def pipe(m, pts, r, paint, seg=10, bend=.08, caps=True, flat_=None):
     for (s0, a, na, _), (s1, b, nb, _) in zip(rows, rows[1:]):
         for j in range(n):
             q = (j + 1) % n
-            Z.add_tri(m, (a[j], b[j], b[q]), (na[j], nb[j], nb[q]), (U(s0, j), U(s1, j), U(s1, j + 1))); Z.add_tri(m, (a[j], b[q], a[q]), (na[j], nb[q], na[q]), (U(s0, j), U(s1, j + 1), U(s0, j + 1)))
+            Z.add_facet(m, (b[q], b[j], a[j]), (nb[q], nb[j], na[j]), (U(s1, j + 1), U(s1, j), U(s0, j))); Z.add_facet(m, (a[q], b[q], a[j]), (na[q], nb[q], na[j]), (U(s0, j + 1), U(s1, j + 1), U(s0, j)))   # лице за обходом кільця
     if caps:
         for (s, p, _, t), g in ((rows[0], -1), (rows[-1], 1)): cap(m, p, t * g, lambda q, n_, c: U(s, .5))
 

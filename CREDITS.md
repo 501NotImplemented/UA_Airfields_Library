@@ -10,7 +10,6 @@ The authors do not endorse this library. `*` stands for all variants of the asse
 | `aircraft/an74_*`, `aircraft/an72_*` | [Antonov An-74](https://sketchfab.com/3d-models/antonov-an-74-ccaa7f9e40964911bb2f4dca6795167b) | Sofyan Kurniawan (sofyankurniawan) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/il76_*`, `aircraft/il78_*` | [Ilyushin Il-76](https://sketchfab.com/3d-models/ilyushin-il-76-ab71a5f790f940798cc755246a7a8a7f) | helijah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/l39_*`, `monuments/l39_pylon` | [L-39 Albatros](https://sketchfab.com/3d-models/l-39-albatros-8e9bd5454ca848b699356a7a06559216) | UraTera | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `aircraft/l410_*` | [Let L410 Turbolet](https://sketchfab.com/3d-models/let-l410-turbolet-38c3aaea4de54eb1a20634586c2a215f) | helijah, texture also by Jiri Javurek | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/mi24_*` | [mi24](https://sketchfab.com/3d-models/mi24-e9942025312343b0b9f821ff5b5a26cf) | helijah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/mi2_canvas_cover` | [Mi-2 (Blend Swap 7158)](http://www.blendswap.com/blends/view/7158) | Konstantin Dmitriev | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | `aircraft/mi8_*`, `aircraft/wreck_mi8_*` | [Mi-8MT — Ukrainian Army Aviation](https://sketchfab.com/3d-models/mi-8mt-ukrainian-army-aviation-f2029b099c014d42b8d6c9f4b808567c) | renat3846 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -23,16 +22,13 @@ The authors do not endorse this library. `*` stands for all variants of the asse
 | `aircraft/su27*` | [Sukhoi Su-27 "Flanker"](https://sketchfab.com/3d-models/sukhoi-su-27-flanker-2541c1dbc6c1499cb7b38b5bf1314750) | andertan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/tu134*` | [Tupolev Tu 134](https://sketchfab.com/3d-models/tupolev-tu-134-725ba7f81f494f4ebf7117056bfb69fc) | helijah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/tu22_metal` | [Tupolev-Tu22-Blinder](https://sketchfab.com/3d-models/tupolev-tu22-blinder-eb6fe03160f943c4adc5c731a435124e) | helijah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `aircraft/tu95_*` | [Tupolev Tu-95 "Bear"](https://sketchfab.com/3d-models/tupolev-tu-95-bear-c0f87ce4c461451a96e9d0a0990831b3) | helijah, texture also by N-SCOT | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `aircraft/yak40_*` | [YAK-40](https://sketchfab.com/3d-models/yak-40-7a79765251054c65807c6560fa9f6006) | Vsevolod (SeVka) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `aircraft/yak42_*` | [Yak42](https://sketchfab.com/3d-models/yak42-4c6e519522a74c069c0e7084d063a479) | manilov.ap | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `aircraft/yak52_*` | [Yakolev Yak 52](https://sketchfab.com/3d-models/yakolev-yak-52-4f16a9e742f94f99b06a81ac9cc9a0b2) | helijah | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `apron/fuel_pump_*` | [3 fuel dispensers](https://sketchfab.com/3d-models/3-fuel-dispensers-0f33ac7f1d0b4e8ab6127cb50f7f5963) | Bansheeva | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `field_camp/kitchen_kp125` | [Field Kitchen KP-125](https://sketchfab.com/3d-models/field-kitchen-kp-125-04324df07cd542af9b57109d0d26b9e7) | pierogue | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/brdm2_*` | [BRDM 2 armored reconnaissance vehicle](https://sketchfab.com/3d-models/brdm-2-armored-reconnaissance-vehicle-065dc054914f40fdbfb25ad62d6696b7) | zhek (Protdj) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/btr70_*` | [BTR-70](https://sketchfab.com/3d-models/btr-70-1e63355f527748309cafcc85db85c3bf) | Sean Boland (smuboland) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/dt75_*` | [DT 75](https://sketchfab.com/3d-models/dt-75-e75ef392a2244b169cfc1a9bf6d44bce) | Stanz (arxwizard) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| `vehicles/gaz66_*` | [GAZ-66](https://sketchfab.com/3d-models/gaz-66-b51082b6e0864ae4a6da033a3c697905) | DJutyk (DJutyk145) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `vehicles/gaz66_*`, `vehicles/mz66_*` | [GAZ-66](https://sketchfab.com/3d-models/gaz-66-b51082b6e0864ae4a6da033a3c697905) | DJutyk (DJutyk145) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/laz695_*`, `vehicles/wreck_laz695_*` | [Laz 695](https://sketchfab.com/3d-models/laz-695-ddfd0b9846c24a058874521e9d170bcb) | Alt (whisper.alt) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/liaz677_*` | [LiAZ - 677](https://sketchfab.com/3d-models/liaz-677-e6364a8af77048dd89203355b8dbd9ac) | romunql | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `vehicles/moskvich_*` | [AZLH-2140 SL Moskvich](https://sketchfab.com/3d-models/azlh-2140-sl-moskvich-72d8d3694c34453ebc1b99ced63f0ab3) | zhe_kan | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
@@ -51,5 +47,9 @@ The authors do not endorse this library. `*` stands for all variants of the asse
 
 Emblems: the Ukrainian trident (`Lesser_Coat_of_Arms_of_Ukraine.svg`) and the emblem of the State Emergency Service
 (`DSNS_emblem_2016.svg`) come from Wikimedia Commons, public domain.
+
+The Ural-4320 and Ural-375 cabs (`apa5d_*`, `ac40_ural_*`, `atmz5_*`, `de226_*`, `p18_*`, `tms65_*`, `tz5_*`, `ural_*`) were
+measured from the drawings "Ural-4320, Truck, Cargo, 4500 kg" and "Ural-375, Truck, Cargo, 4000 kg" by Mick Bell
+(Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 
 All other assets were made for this library by 501NotImplemented; see `LICENSE.txt`.

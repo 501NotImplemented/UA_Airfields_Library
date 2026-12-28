@@ -84,7 +84,7 @@ def read_fac(path):
         elif on and w[0] == 'MESH': flush()
         elif on and w[0] == 'VERTEX': V.append([float(q) for q in w[1:9]])
         elif on and w[0] == 'IDX': I += [int(q) for q in w[1:]]
-    flush(); q = np.concatenate(P); n = max(1, round(12 / max(1, -q[:, 2].min()))); d = -q[:, 2].min(); return [(np.concatenate([q + np.array([0, 0, -d * i, 0, 0, 0, 0, 0]) for i in range(n)]), tex, True)]
+    flush(); q = np.concatenate(P).reshape(-1, 3, 8)[:, ::-1].reshape(-1, 8); n = max(1, round(12 / max(1, -q[:, 2].min()))); d = -q[:, 2].min(); return [(np.concatenate([q + np.array([0, 0, -d * i, 0, 0, 0, 0, 0]) for i in range(n)]), tex, True)]
 
 
 def read_pol(path):
@@ -102,7 +102,7 @@ def render(names):
             q = q.reshape(-1, 3, 8)[:, ::-1].reshape(-1, 8) if a[-3:] == 'obj' else q; P = np.stack([q[:, 0], -q[:, 2], q[:, 1]], 1); N = np.stack([q[:, 3], -q[:, 5], q[:, 4]], 1); P[:, 2] += .012; V.append(P)
             me = bpy.data.meshes.new('m'); n = len(P); me.vertices.add(n); me.vertices.foreach_set('co', P.ravel()); me.loops.add(n); me.loops.foreach_set('vertex_index', np.arange(n)); me.polygons.add(n // 3); me.polygons.foreach_set('loop_start', np.arange(0, n, 3))
             me.uv_layers.new().data.foreach_set('uv', q[:, 6:8].ravel()); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth', np.ones(n // 3, bool)); me.normals_split_custom_set(N.tolist())
-            o = bpy.data.objects.new('o', me); sc.collection.objects.link(o); mt = bpy.data.materials.new('t'); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = .75
+            o = bpy.data.objects.new('o', me); sc.collection.objects.link(o); mt = bpy.data.materials.new('t'); mt.use_nodes = True; mt.use_backface_culling = True; nt = mt.node_tree; bs = nt.nodes['Principled BSDF']; bs.inputs['Roughness'].default_value = .75
             t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(tex); nt.links.new(t.outputs[0], bs.inputs['Base Color']); al = t.outputs[1]
             if clip: g = nt.nodes.new('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = .5; nt.links.new(al, g.inputs[0]); al = g.outputs[0]
             else: mt.surface_render_method = 'DITHERED'                 # BLENDED не сортує грані всередині сітки

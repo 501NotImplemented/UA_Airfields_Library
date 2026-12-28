@@ -33,6 +33,19 @@ def warn(px=300):
     d.polygon(T(1), fill=(186, 40, 34, 255)); d.polygon(T(.72), fill=(226, 226, 222, 255)); d.polygon(T(.5), fill=(186, 40, 34, 255)); return im
 
 
+def unfold(T, small=1e-4, ratio=20):
+    """вивернуті скалки джерела (під крилом, 0,5 см2): грань до 1 см2, що ділить ребро в тому самому напрямку зі щонайменше в 20 разів більшим сусідом і дивиться у протилежний бік, розвернути разом із нормалями.
+    Більші такі пари - справжні стики деталей, їх не чіпати"""
+    q = T[..., :3]; n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); a = np.linalg.norm(n, axis=1); n = n / np.maximum(a, 1e-12)[:, None]; a = a / 2; K = [[tuple(p) for p in t] for t in np.round(q * 2e4).astype(int).tolist()]; E = {}; bad = set()
+    for i, t in enumerate(K):
+        for j in range(3): E.setdefault((t[j], t[(j + 1) % 3]), []).append(i)
+    for (u, v), f in E.items():
+        if len(f) == 2 and (v, u) not in E:
+            i, k = sorted(f, key=lambda x: a[x])
+            if 1e-7 < a[i] < small and a[k] > ratio * a[i] and n[i] @ n[k] < -.9 and set(K[i]) != set(K[k]): bad.add(i)
+    T = T.copy(); b = sorted(bad); T[b] = T[b][:, ::-1]; T[b, :, 3:6] *= -1; print('вивернуті скалки', len(b), [q[i].mean(0).round(2).tolist() for i in b]); return T
+
+
 def paint(work):
     B = A.Baked(work); miss = B.cover & (B.base.sum(2) < 6) & ((B.y > 6.2) | ((B.y < -2.7) & (B.z > 2.9)) | (B.ax > 6.4)); B.skin |= miss; B.up |= miss; B.d[miss] = 1; B.ao[miss] = np.maximum(B.ao[miss], .8)      # тонкі трубки, яких не влучило запікання
     x, y, h, ax = B.x, B.y, B.z, B.ax; s = B.skin; nx, ny, nz = np.abs(B.nx), B.ny, B.nz
@@ -65,7 +78,7 @@ def paint(work):
         rgb[metal] = np.array((96, 92, 88), np.float32) * (1 - .3 * np.clip((-3.9 - y[metal]) / .4, 0, 1))[:, None]; rgb[intake] = (58, 62, 62)
         own = rgb; rgb = rgb * (128 / np.maximum(t.mean(2, keepdims=True), 20)); flat = rgb.copy()      # знаки беруть лише рельєф, без плям камуфляжу під ними
         n = [A.side_decal(B, rgb, M.shield(), -5.0, 4.5, .78, fin), A.side_decal(B, rgb, warn(), 3.0, 2.72, .16, fus)]
-        for up in (1, -1): k = wing & (nz * up > .6); n.append(M.decal(rgb, None, k, (ax - 5.2) / .8 + .5, .5 - (y + .75) / .8, M.roundel()))
+        for up in (1, -1): k = wing & (nz * up > .6); n.append(M.decal(rgb, None, k, (ax - 5.5) / .72 + .5, .5 - (y + 1.08) / .72, M.roundel()))
         rgb = np.where((np.abs(rgb - flat).max(2) > 6)[..., None], rgb, own)
         print(v, 'знаки, px', n); A.save(B, 'su25_' + v, rgb, 4096, .5)
     z = dict(np.load(os.path.join(work, 'bake', 'mesh.npz')))
@@ -73,6 +86,7 @@ def paint(work):
         a = z[k]; q = a[..., :3]; m = (np.abs(q[..., 0]).max(1) < .33) & (q[..., 1].min(1) > 2.55) & (q[..., 1].max(1) < 3.62) & (q[..., 2].max(1) < 1.27); a[m, :, 2] += .34; print('стійка, граней', m.sum())
     z = A.level(z, 1.8)
     for k in z: q = z[k][..., :3].round(4); n = np.cross(q[:, 1] - q[:, 0], q[:, 2] - q[:, 0]); ok = (np.linalg.norm(n, axis=1) > 2e-8) & (np.linalg.norm(z[k][..., 3:6], axis=2).min(1) > .5); z[k] = z[k][ok]
+    for k in ('near', 'far'): z[k] = unfold(z[k])
     A.mesh_out(z, B.N, [('su25_' + v,) * 2 for v in ('camo', 'pixel')], 'su25_NML', 250, 3500)
 
 

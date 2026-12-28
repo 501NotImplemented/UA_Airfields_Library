@@ -1,6 +1,8 @@
 """Польовий табір і маскування: field_camp/tent_small_*, tent_large_*, dining_awning, water_trailer, generator_trailer, washstand, firewood і camo_net_*.
 
-Намети - за фото УСТ-56 і УСБ-56 (Тернопіль, Київ, Донецьк; Wikimedia Commons): розмір у плані 6,5 x 6,5 і 15,3 x 6,5 м, стіни 1,8 м, верх 3,3 м взято наближено.
+Намети - за фото УСТ-56 і УСБ-56 (Тернопіль, Київ, Донецьк; Wikimedia Commons): розміри за двома постачальниками, що збігаються (armpal.ru, npfort.ru):
+УСТ-56 - 4,87 x 4,87 м, гребінь 3,50 м, одна щогла, 4 вікна; УСБ-56 - 9,76 x 6,26 м, гребінь 3,55 м, дві щогли, 12 вікон; стіни 1,75 м, вікна на бічних стінах, по два входи.
+Припущення: входи в протилежних торцях, довжина гребеня УСБ-56 3,5 м, кількість бічних стійок, тамбурів не видно (вони всередині).
 Цистерна, генератор, умивальник і навіс - узагальнені, розміри припущено. Сітка провисає як справжня: поверхню пораховано релаксацією між стовпами, тросами й кілками.
 Осі: x праворуч, y вперед (північ), z вгору; вхід намету, зливні крани цистерни - з південного боку; сітка відкрита на південь, дишло причепів - на північ.
 Запуск: python make_field_camp.py [тека виводу] [camp|net]"""
@@ -81,8 +83,8 @@ def drape(m, G, U, reg, back=None, flip=False, wrap=False):
                 q = [U[a] for a in t]
                 if wrap: k = math.floor(np.mean([p[0] for p in q])), math.floor(np.mean([p[1] for p in q])); V = [(x / Z.W + (p[0]) * w / Z.W, 1 - (y + h - 1.5 - min(max(p[1] - k[1], 0), 1) * (h - 3)) / Z.H) for p in q]
                 else: V = [Z.uv(reg, *p) for p in q]
-                Z.add_tri(m, [G[a] for a in t], [N[a] for a in t], V)
-                if back: Z.add_tri(m, [G[a] - N[a] * .006 for a in t], [-N[a] for a in t], V if back == reg else [Z.uv(back, p[0] * 4 % 1 if not wrap else p[0], p[1]) for p in q])
+                k = -1 if flip else 1; Z.add_facet(m, [G[a] for a in t][::k], [N[a] for a in t][::k], V[::k])                 # лице за обходом сітки: у складках завіси нормалі обманюють
+                if back: W = V if back == reg else [Z.uv(back, p[0] * 4 % 1 if not wrap else p[0], p[1]) for p in q]; Z.add_facet(m, [G[a] - N[a] * .006 for a in t][::-k], [-N[a] for a in t][::-k], W[::-k])
 
 
 def stake(m, a, b, paint='rope'):
@@ -92,8 +94,8 @@ def stake(m, a, b, paint='rope'):
     e = np.array([d[0], d[1], 0]); e /= np.linalg.norm(e); pipe(m, [b + e * .10 - (0, 0, .12), b - e * .02 + (0, 0, .16)], .022, 'wood', 6); c = a + d * .45 * np.linalg.norm(b - a); s = np.cross(d, (0, 0, 1)); s /= np.linalg.norm(s); pipe(m, [c - d * .07, c + d * .07], .017, 'wood', 6)
 
 
-def tent(m, v='g', A=3.25, B=3.25, R=0., zr=3.3, ze=1.80, door=.62, stoves=((1.1, .4),), poles=(0,)):
-    """шатро: півширина A (x), півдовжина B (y), півдовжина гребеня R; дах провисає між крокв, стіни з м'якими складками"""
+def tent(m, v='g', A=2.435, B=2.435, R=0., zr=3.50, ze=1.75, door=.62, stoves=((.95, .35),), poles=(0,), win=2):
+    """шатро: півширина A (x), півдовжина B (y), півдовжина гребеня R, win - вікон на бічній стіні, входи в обох торцях; дах провисає між крокв, стіни з м'якими складками"""
     S = 4 if Z.LOW else 1; roof, wl, tape = 'roof_' + v, 'wall_' + v, 'tape_' + v; nt = 3 if Z.LOW else 12; OV = .10
     def z(t, s): return zr + (ze - zr) * t ** .94 - .13 * math.sin(math.pi * t) * (1 - abs(2 * s - 1) ** 4) * 1.2
     def eave(q): return -.055 * abs(math.sin(math.pi * q / 1.62)) ** 1.5                     # провис між стінними стійками
@@ -120,25 +122,26 @@ def tent(m, v='g', A=3.25, B=3.25, R=0., zr=3.3, ze=1.80, door=.62, stoves=((1.1
         drape(m, G, U, wl, None if Z.LOW else 'lining', flip=np.dot(np.cross(np.subtract(G[-1][0], G[0][0]), np.subtract(G[-1][-1], G[-1][0])), (*o, 0)) < 0)
     for k, (a, b) in enumerate(per):
         L = math.dist(a, b); off = (0, .3, 5.5, .5)[k] if L < 10 else .3
-        if k == 0: wallpart(a, b, 0, L / 2 - door, off); wallpart(a, b, L / 2 + door, L, off)
+        if k in (0, 2): wallpart(a, b, 0, L / 2 - door, off); wallpart(a, b, L / 2 + door, L, off)
         else: wallpart(a, b, 0, L, off)
         a, b = np.array(a), np.array(b); d = (b - a) / L; o = np.array([d[1], -d[0]]); P = lambda q, w, h: (*(a + d * q + o * w), h)
-        cnt = max(2, round(L / 1.62)); qs = [L * i / cnt for i in range(cnt)]; qs = [q for q in qs if k or abs(q - L / 2) > door + .3] + ([L / 2 - door - .04, L / 2 + door + .04] if k == 0 else [])                # стійки, відтяжки
+        cnt = max(2, round(L / 1.62)); qs = [L * i / cnt for i in range(cnt)]; qs = [q for q in qs if k in (1, 3) or abs(q - L / 2) > door + .3] + ([L / 2 - door - .04, L / 2 + door + .04] if k in (0, 2) else [])                # стійки, відтяжки
         for q in qs:
             pipe(m, [P(q, .02, -.05), P(q, .03, ze + .20)], .026, 'wood', 8); oo = o if q > 1e-6 else (o + np.array([-d[0], -d[1]])) / math.sqrt(2); p0 = a + d * q; stake(m, (*(p0 + o * .03), ze + .16), (*(p0 + oo * (1.75 if q > 1e-6 else 2.1)), 0))
-        if not Z.LOW:                                                                         # віконця з плівкою й згорнутим клапаном
-            for i in range(cnt):
-                q = L * (i + .5) / cnt
-                if (k == 0 and abs(q - L / 2) < door + .4) or (i % 2 and L > 10): continue
+        if not Z.LOW and k in (1, 3):                                                         # віконця з плівкою й згорнутим клапаном
+            for i in range(win):
+                q = L * (i + .5) / win
                 for w, h, e, g in ((.30, .26, .105, tape), (.23, .19, .118, 'film')): face(m, [P(q - w, e, 1.10 - h), P(q + w, e, 1.10 - h), P(q + w, e - .015, 1.10 + h), P(q - w, e - .015, 1.10 + h)], (*o, .05), [Z.uv(g, *u) for u in ((0, .1), (.15, .1), (.15, .9), (0, .9))])
                 for w in (-.08, .08): face(m, [P(q + w - .012, .128, .91), P(q + w + .012, .128, .91), P(q + w + .012, .113, 1.29), P(q + w - .012, .113, 1.29)], (*o, .05), [Z.uv(tape, *u) for u in ((0, .1), (.02, .1), (.02, .9), (0, .9))])
                 pipe(m, [P(q - .31, .13, 1.40), P(q, .145, 1.385), P(q + .31, .13, 1.40)], .042, tape, 8)
                 for w in (-.2, .2): pipe(m, [P(q + w, .085, 1.43), P(q + w, .19, 1.39), P(q + w, .12, 1.33)], .008, 'rope', 5)
-    for s in (-1, 1):                                                                        # розсунуті полотнища входу
-        G, U = [], []; n = 2 if Z.LOW else 9
-        for t in (0, .33, .6, .8, 1): row = [(s * (door + .02 - (.30 * (1 - t) ** 1.5 + .04) * (1 - j / n)), -B - .03 - .07 * math.sin(j / n * 9) * (.25 + t * .8) - .06 * t, 1.80 * (1 - t) + .01) for j in range(n + 1)]; G.append(row); U.append([(.3 + j / n * .05, 1 - t) for j in range(n + 1)])
-        drape(m, G, U, wl, wl, flip=s < 0); pipe(m, [(s * (door - .10), -B - .13, 1.02), (s * (door + .05), -B - .16, 1.0)], .014, 'rope', 6)
-    if Z.LOW: face(m, [(-door, -B + .04, 0), (door, -B + .04, 0), (door, -B + .04, 1.8), (-door, -B + .04, 1.8)], (0, -1, 0), [Z.uv('dark', .5, .5)] * 4)      # темний отвір входу здалеку
+    for e in (1, -1):                                                                        # входи: південний і повернутий на 180 градусів північний
+        T = lambda x, y, z: (e * x, e * y, z)
+        for s in (-1, 1):                                                                    # розсунуті полотнища входу
+            G, U = [], []; n = 2 if Z.LOW else 9
+            for t in (0, .33, .6, .8, 1): row = [T(s * (door + .02 - (.30 * (1 - t) ** 1.5 + .04) * (1 - j / n)), -B - .03 - .07 * math.sin(j / n * 9) * (.25 + t * .8) - .06 * t, ze * (1 - t) + .01) for j in range(n + 1)]; G.append(row); U.append([(.3 + j / n * .05, 1 - t) for j in range(n + 1)])
+            drape(m, G, U, wl, wl, flip=s < 0); pipe(m, [T(s * (door - .10), -B - .13, 1.02), T(s * (door + .05), -B - .16, 1.0)], .014, 'rope', 6)
+        if Z.LOW: face(m, [T(-door, -B + .04, 0), T(door, -B + .04, 0), T(door, -B + .04, ze), T(-door, -B + .04, ze)], (0, -e, 0), [Z.uv('dark', .5, .5)] * 4)      # темний отвір входу здалеку
     wall(m, (-A, -B, .02), (1, 0, 0), 2 * A, 2 * B, 'floor', (4, 2), dv=(0, 1, 0))
     for y in poles:                                                                          # щогли з заглушкою на гребені
         pipe(m, [(0, y, 0), (0, y, zr + .16)], .045, 'wood', 10); turn(m, [(.26, -.055), (.16, .0), (.06, .035), (.045, .10)], tape, (0, y, zr), n=20)
@@ -326,7 +329,7 @@ def screen(m, L=10., h=3.2):
 if __name__ == '__main__':
     H = ('GLOBAL_no_blend\t0.5',); F = 'field_camp/'; big, small = ((False, 0, 200), (True, 200, 2000)), ((False, 0, 130), (True, 130, 800)); tall = ((False, 0, 220), (True, 220, 3000))
     if 'net' not in ONLY:
-        textures(); lg = dict(B=7.65, R=4.4, poles=(-4.4, 0, 4.4), stoves=((1.3, -3.2), (1.3, 3.2)))
+        textures(); lg = dict(A=3.13, B=4.88, R=1.75, zr=3.55, poles=(-1.75, 1.75), stoves=((1.2, -1.2), (1.2, 1.2)), win=6)
         for v, n in (('g', 'green'), ('b', 'beige')): K.export(F + 'tent_small_' + n, tent, big, H, v=v); K.export(F + 'tent_large_' + n, tent, big, H, v=v, **lg)
         K.export(F + 'dining_awning', awning, big, H); K.export(F + 'water_trailer', water, small, H); K.export(F + 'generator_trailer', generator, small, H); K.export(F + 'washstand', washstand, small, H); K.export(F + 'firewood', firewood, small, H)
     if 'camp' not in ONLY:

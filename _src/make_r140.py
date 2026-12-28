@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import kung_glass as K
 import make_stand_equipment as E
 import make_zil131_airfield as U
 from asset_kit import face, turn
@@ -29,8 +30,13 @@ def window(m, s, y, z, w=.46, h=.46, slope=False):
     """вікно в рамі із заокругленими кутами; slope - на похилій частині даху"""
     hi = not Z.LOW; n = V([s * SL[0], 0, SL[2]]) if slope else V([s, 0, 0.]); v = V([-s * SL[2], 0, SL[0]]) if slope else V([0, 0, 1.]); u = V([0, 1., 0]); o = V([s * (W + XT) / 2, y, (ZS + ZT) / 2]) if slope else V([s * W, y, z])
     q = rounded([(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)], .07, 4 if hi else 1); R = lambda k, d: [o + u * a * k + v * b * k + n * d for a, b in q]
-    pipe(m, [tuple(p) for p in R(1, .008) + R(1, .008)[:1]], .020, P, 8, bend=0, caps=False); face(m, R(1, .004), n, [Z.uv('dark', .5, .5)] * len(q)); face(m.glass, R(.98, .012), n, [Z.uv('glass', .5, .5)] * len(q))
+    K.opening(m, o, u, v, n, q, P) if hi else face(m, R(1, .004), n, [Z.uv('dark', .5, .5)] * len(q)); pipe(m, [tuple(p) for p in R(1, .008) + R(1, .008)[:1]], .020, P, 8, bend=0, caps=False); face(m.glass, R(.98, .012), n, [Z.uv('glass', .5, .5)] * len(q))
     if hi and not slope: boxr(m, *sorted((s * W, s * (W + .055))), y - w / 2 - .05, y + w / 2 + .05, z + h / 2 + .035, z + h / 2 + .05, P, .004)                              # козирок від дощу
+
+
+def inside(m, prof, ys):
+    """внутрішня обшивка кузова: видно крізь вікна"""
+    if not Z.LOW: K.lining(m, lambda b: U.loft(b, lambda y: Z.offset(prof(y), K.T), [ys[0] + K.T, *ys[1:-1], ys[-1] - K.T], .004, 1, flat('interior')), 'interior', 'seat')
 
 
 def hinge(m, s, y, z, x, L=.10): boxr(m, *sorted((s * (x - .004), s * (x + .018))), y - .012, y + .012, z - L / 2, z + L / 2, P, .004)
@@ -51,7 +57,7 @@ def wheel(m, x, y, z, seg):
 
 
 def kung(m, seg, f, vent=(-.50, .55)):
-    hi = seg > 12; ys = (Y0, Y1); U.loft(m, prof, (Y0, Y0 + .5, Y1 - .5, Y1), .04 if hi else .02, 3 if hi else 1, f)
+    hi = seg > 12; ys = (Y0, Y1); U.loft(m, prof, (Y0, Y0 + .5, Y1 - .5, Y1), .04 if hi else .02, 3 if hi else 1, f); inside(m, prof, (Y0, Y0 + .5, Y1 - .5, Y1))
     if hi: [U.band(m, prof, y - .022, y + .022, .004, f) for y in (Y0 + .95, 1.55, 2.62, Y1 - .16)]
     for s in (-1, 1):                                                                        # підрамник, нижня обв'язка, жолоб уздовж зламу
         boxr(m, s * .42 - .05, s * .42 + .05, Y0 + .05, Y1 - .04, 1.02, ZB + .01, 'chassis', .008); boxr(m, *sorted((s * (W - .07), s * (W + .012))), Y0 + .01, Y1 - .01, ZB - .07, ZB + .035, P, .008)
@@ -67,7 +73,7 @@ def kung(m, seg, f, vent=(-.50, .55)):
     # задня стінка: двері з вікном праворуч, запаска ліворуч, драбина, ліхтарі
     U.rdoor(m, .28, .98, 1.34, 2.96, Y0, f, hi, .05)
     if hi:
-        boxr(m, .47, .80, Y0 - .020, Y0 - .009, 2.38, 2.70, P, .004); boxr(m, .50, .77, Y0 - .024, Y0 - .016, 2.41, 2.67, 'dark', .003); face(m.glass, [(.50, Y0 - .026, 2.41), (.77, Y0 - .026, 2.41), (.77, Y0 - .026, 2.67), (.50, Y0 - .026, 2.67)], V([0, -1., 0]), [Z.uv('glass', .5, .5)] * 4)
+        boxr(m, .47, .80, Y0 - .020, Y0 - .009, 2.38, 2.70, P, .004); K.opening(m, (.635, Y0 - .020, 2.54), (1, 0, 0), (0, 0, 1), (0, -1, 0), [(-.135, -.13), (.135, -.13), (.135, .13), (-.135, .13)], P); face(m.glass, [(.50, Y0 - .026, 2.41), (.77, Y0 - .026, 2.41), (.77, Y0 - .026, 2.67), (.50, Y0 - .026, 2.67)], V([0, -1., 0]), [Z.uv('glass', .5, .5)] * 4)
         U.latch(m, 1, .36, 2.00, Y0 - .012, hi, True); [boxr(m, .965, .995, Y0 - .024, Y0 - .006, z - .06, z + .06, P, .004) for z in (1.62, 2.12, 2.72)]
         pipe(m, [(.20, Y0, 1.70), (.20, Y0 - .06, 1.70), (.20, Y0 - .06, 2.30), (.20, Y0, 2.30)], .012, 'steel', 8, bend=.03)
     wheel(m, -.46, Y0 - .25, 2.02, seg)

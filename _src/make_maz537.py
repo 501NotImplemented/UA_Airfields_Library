@@ -3,11 +3,13 @@
 Розміри: бази 1,70 + 2,65 + 1,70 м, колія 2,20 м, ширина 2,885 м, висота по даху 2,88 м - за заводським габаритним кресленням (trucksplanet.com, topwar.ru);
 решта знята з бічного фото КЗКТ-537Л (100 пікселів на метр, похибка кілька сантиметрів) і фото спереду та ззаду (kolesa.ru, modelkits.com.ua). Усе лише для перегляду.
 Припущення: ящик за моторним відсіком і начиння рами узагальнені, баласт - вісім литих вантажів за видом згори. Номерів, написів і емблем немає.
-Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині між другим і третім мостами. Запуск: python make_maz537.py [тека виводу]"""
+Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині між другим і третім мостами. Запуск: python make_maz537.py [тека виводу]
+Скло кабіни справжнє, прозоре, із салоном (cab_glass.py); форма й місце шибок - за фото, крісла й панель приладів приблизні. Після генератора: headlamps.py."""
 import math
 
 import numpy as np
 
+import cab_glass as C
 import make_aa60 as A
 import make_skp11 as Z
 from asset_kit import Kit, face, turn
@@ -21,6 +23,9 @@ PAL = {'khaki': (98, 98, 62), 'green': (44, 86, 66)}
 AX = (3.025, 1.325, -1.325, -3.025)
 Y0, Y1, YC = 1.465, 4.64, 3.355                                                              # задок моторного відсіку, ніс, стик кабіни з відсіком
 B0, B1, BW, BZ0, BZ1 = -4.04, -.73, 1.25, 1.60, 2.31                                         # платформа: задній і передній борт, півширина, низ і верх борту
+
+
+GL, BOX = ('wscreen', 'wpass', 'dwin'), (-1.3, 1.3, 3.30, 4.75, 1.45, 2.90)                                       # шибки й межі кабіни, що дістає внутрішню обшивку
 
 
 def w(z): return float(np.interp(z, [2.05, 2.72, 2.80, 2.85, 2.88], [1.16, 1.135, 1.10, 1.03, .92]))
@@ -44,7 +49,7 @@ def textures(K, c):
     for k in ('side', 'front', 'tail', 'body'): H = REG[k][3]; K.blend(k, np.clip(np.linspace(-1.3, 1, H), 0, 1)[:, None] * np.clip(K.n(k, 8) * .3 + .5, 0, 1) * .45, (116, 103, 84))
     # бампер: чорний, жовті скісні смуги біля країв
     K.paint('bump', (30, 30, 29), 2.2, .08, 60); _, _, W, H = REG['bump']; yy, xx = np.mgrid[0:H, 0:W]; e = np.minimum(xx, W - 1 - xx); m = (e < W * .27) & (((np.where(xx < W / 2, xx, W - 1 - xx) + yy) % 56) < 28); s = K.cut(K.rgb, 'bump'); s[:] = np.where(m[..., None], V((214, 166, 34)) * (s.mean(2, keepdims=True) / 30).clip(.7, 1.15), s)
-    K.fill('grille', (18, 18, 17), 20); A.tyre_tex(K, tuple(c * .85)); A.glass(K, 'wscreen', (.10, .62)); A.glass(K, 'wpass', (.10, .62)); A.glass(K, 'dwin', (.36,))
+    K.fill('grille', (18, 18, 17), 20); A.tyre_tex(K, tuple(c * .85)); C.clear(K, GL)
     for k, q, g in (('dark', (14, 14, 13), 12), ('amber', (228, 124, 24), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 66, 190), 235), ('glass', (40, 48, 52), 235), ('rubber', (28, 28, 27), 30), ('steelk', (120, 122, 120), 120), ('red', (168, 24, 20), 150), ('yellow', (214, 166, 34), 90)): K.fill(k, q, g)
     K.fill('lamp', (208, 214, 214), 240); _, _, W, H = REG['lamp']; yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot(xx - W / 2, yy - H / 2) / (W / 2); K.cut(K.rgb, 'lamp')[:] *= np.where(r > .94, .45, np.where(r < .28, 1.12, 1 - .10 * ((xx % 8) < 2)))[..., None]
 
@@ -135,7 +140,7 @@ def face_front(m):
         P = [tuple(p) for p in Z.rounded([(.055, 2.13), (1.05, 2.15), (1.03, 2.66), (.055, 2.69)], .07, 4 if hi else 1)]; R = [V((s * x, yx(x, z) + .004, z)) for x, z in P]; n = np.cross(R[len(R) // 3] - R[0], R[2 * len(R) // 3] - R[0]); n = n / np.linalg.norm(n) * (1 if n[1] > 0 else -1); n /= np.linalg.norm(n)
         I = range(len(R)) if np.dot(np.cross(R[len(R) // 3] - R[0], R[2 * len(R) // 3] - R[0]), n) > 0 else range(len(R))[::-1]; face(m, [R[i] for i in I], n, [Z.uv('wpass' if s > 0 else 'wscreen', U(*P[i])[0] if s > 0 else 1 - U(*P[i])[0], U(*P[i])[1]) for i in I]); q = [tuple(r + n * .004) for r in R]; pipe(m, q + q[:1], .016, 'rubber', 8, bend=0, caps=False)
         if hi: pipe(m, [(s * .50, yx(.5, 2.77) + .015, 2.765), (s * .50, yx(.5, 2.70) + .04, 2.71), (s * .72, yx(.72, 2.32) + .022, 2.32)], .007, 'black', 6, bend=.02); pipe(m, [(s * .64, yx(.64, 2.52) + .016, 2.52), (s * .78, yx(.78, 2.20) + .016, 2.20)], .006, 'rubber', 6); box(m, s * .46, s * .54, yx(.5, 2.77) - .02, yx(.5, 2.77) + .025, 2.74, 2.795, 'pnt', .008)
-        y = yx(.87, 1.66); turn(m, [(.150, -.03), (.150, .012), (.138, .022), (.120, .022), (.112, -.01)], 'pnt', (s * .87, y, 1.66), (0, 1, 0), 28); A.lamp(m, (s * .87, y - .004, 1.66), (0, 1, 0), .105, 'lamp', 'black', .03)     # фара в обідку
+        y = yx(.87, 1.66); turn(m, [(.156, -.05), (.156, .030), (.150, .038), (.138, .038), (.132, .030), (.124, -.045)], 'black', (s * .87, y, 1.66), (0, 1, 0), 32); A.lamp(m, (s * .87, y - .030, 1.66), (0, 1, 0), .116, 'lamp', 'black', .02)     # фара в обідку
         E = [(s * .43 + .245 * math.copysign(abs(math.cos(t)) ** .6, math.cos(t)), 1.76 + .085 * math.copysign(abs(math.sin(t)) ** .75, math.sin(t))) for t in np.linspace(0, 2 * math.pi, 28 if hi else 10, endpoint=False)]
         Z.rext(m, E, yx(.43, 1.76) - .02, yx(.43, 1.76) + .022, .012 if hi else 0, f_hull, 'y', 2 if hi else 0)                                                                                                                                   # овальні лючки
     if hi: box(m, -.022, .022, yf(2.4) - .03, yf(2.4) + .018, 2.14, 2.69, 'pnt', .006); grip(m, [(-.30, yx(.3, 1.50), 1.50), (-.30, yx(.3, 1.5) + .06, 1.50), (.30, yx(.3, 1.5) + .06, 1.50), (.30, yx(.3, 1.5), 1.50)])
@@ -248,9 +253,16 @@ def rear(m):
 def truck(m): chassis(m); hull(m); front(m); fenders(m); bed(m); rear(m)
 
 
+def salon(m):
+    """чотиримісна кабіна в два ряди, щиток на всю ширину, кермо ліворуч, кожух двигуна позаду"""
+    hi = not Z.LOW; box(m, -1.09, 1.09, 3.42, 4.42, 1.42, 1.47, 'under', .005); [C.seat(m, x, 3.86, 1.72, .50, .46, .56) for x in (-.66, .66)]; Z.boxr(m, -1.0, 1.0, 3.40, 3.62, 1.66, 1.80, 'rubber', .04); Z.boxr(m, -1.0, 1.0, 3.385, 3.44, 1.80, 2.32, 'rubber', .03)
+    Z.boxr(m, -1.05, 1.05, 4.24, 4.44, 1.82, 2.10, 'pnt', .03); C.wheel(m, -.62, 4.10, 2.10, .55, .25, L=.55); C.dials(m, -.62, 4.238, 1.99, 6, .10); box(m, -.26, .26, 3.72, 4.24, 1.47, 1.74, 'under', .04)
+    if hi: [pipe(m, [(x, 4.05, 1.72), (x, 3.98, 1.98)], .010, 'black', 6) for x in (-.12, .0)]
+
+
 def main():
     for i, (n, c) in enumerate(PAL.items()):
-        K = Kit('maz537_' + n, REG, 2048, 2048, ('pnt', 'steel', 'black', 'under'), 537); K.nml = 'maz537'; textures(K, c); K.save(nml=not i); K.export('vehicles/maz537_' + n, truck, ((False, 0, 350), (True, 350, 4000)))
+        K = Kit('maz537_' + n, REG, 2048, 2048, ('pnt', 'steel', 'black', 'under'), 537); K.nml = 'maz537'; textures(K, c); K.save(nml=not i); C.export(K, 'vehicles/maz537_' + n, truck, ((False, 0, 350), (True, 350, 4000)), GL, BOX, ('side', 'front', 'roof', 'tail'), salon=salon)
 
 
 if __name__ == '__main__': main()

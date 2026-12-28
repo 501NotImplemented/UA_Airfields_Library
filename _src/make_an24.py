@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import make_mig29 as M
 import make_skp11 as Z
-from airframe import Body, Skin, Wing, blade, sdf, smooth, soft
+from airframe import Body, Skin, Wing, blade, facet, sdf, smooth, soft
 from asset_kit import Kit, Mesh, face, moved, sheet, turn
 from make_aeroclub import flag, tyre
 from make_stand_equipment import box, pipe
@@ -176,12 +176,31 @@ def gear(m, own=False):
         for q in () if own else (-1, 1): sheet(m, [(q * .36, Y(420), 2.10), (q * .36, Y(374), 2.10), (q * .50, Y(376), 1.72), (q * .50, Y(418), 1.72)], (q, 0, .3), 'skin', .018, ((0, 0), (.4, 0), (.4, 1), (0, 1)))
 
 
+def mouth(m, d):
+    """нижній забірник за фото Ан-30 RA-30006 спереду (Wikimedia Commons): отвір 0.49 x 0.22 м (міряно за діаметром кока), навколо товста округла губа, далі темний канал"""
+    y0 = Y(243); t = np.linspace(0, 1, 19); P = CHIN.pos(np.full(19, y0), t); c = np.array([0, y0, (P[0, 2] + P[-1, 2]) / 2]); O = np.concatenate([P, P[-2:0:-1] * (-1, 1, 1)]) - c; T = np.concatenate([t, t[-2:0:-1]])
+    a = np.unwrap(np.arctan2(O[:, 2] / .225, O[:, 0] / .397)); q = 2 / 2.4; f = lambda v: np.sign(v) * np.abs(v) ** q; I = np.stack([.245 * f(np.cos(a)), 0 * a, .110 * f(np.sin(a))], 1); n = len(O); R = []; L = 0.
+    for k in np.linspace(0, math.pi, 11): R.append(c + O + (I - O) * (1 - math.cos(k)) / 2 + (0, .085 * math.sin(k), 0))
+    R += [c + I * (1, 1, 1) - (0, .03, 0), c + I * 1.02 - (0, .12, 0), c + I * 1.06 - (0, .42, 0)]; G = np.array(R); D = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=2).mean(1))])
+    dk = np.gradient(G, axis=0); dj = np.roll(G, -1, 1) - np.roll(G, 1, 1); N = np.cross(dk, dj); N *= 1 if N[5, :, 1].sum() > 0 else -1; sg = np.cross(dk, dj)[5, :, 1].sum() > 0
+    W = [(u / 6, v / 6, 1 - (u + v) / 6) for u in range(7) for v in range(7 - u)]             # обшивка гондоли, що йде крізь канал: зовні її закриває обтічник
+    def through(t): Q = np.array(W) @ np.array([v[0] for v in t]) - c; return bool(((Q[:, 1] > -.43) & (np.abs(Q[:, 0] / .268) ** 2.4 + np.abs(Q[:, 2] / .124) ** 2.4 < 1)).any())
+    if m.tris: m.tris[:] = [t for t in m.tris if not (max(v[0][2] for v in t) < c[2] + .4 and min(v[0][2] for v in t) < c[2] + .13 and through(t))]
+    uv = lambda i, j: Z.uv('nac', (y0 - D[i] - NAC.y0) / (NAC.y1 - NAC.y0), .02 + .25 * T[j])
+    for i in range(len(G) - 1):
+        for j in range(n):
+            j2 = (j + 1) % n
+            for F in (((i, j), (i + 1, j), (i + 1, j2)), ((i, j), (i + 1, j2), (i, j2))): facet(m, [G[x] for x in F], [N[x] for x in F], [uv(*x) if i < 11 else d(0) for x in F], sg)
+    e = c - (0, .42, 0)
+    for j in range(n): Z.add_tri(m, (e, G[-1, j], G[-1, (j + 1) % n]), [(0, 1, 0)] * 3, [d(0)] * 3)
+
+
 def engine(s, own=False):
     """мотогондола з гвинтом, вихлопом і стійкою; s - борт"""
     m = Mesh(); lo = Z.LOW; NAC = NAC24 if own else globals()['NAC']; ys = [Y(q) for q in ((241, 258, 300, 400, 465, 500, 512.5) if lo and own else (241, 258, 300, 400, 465, 514.5) if lo else (241, 243, 247, 252, 258, 265, 275, 290, 310, 340, 370, 400, 420, 440, 455, 470, 482, 492, *((500, 504, 507, 509, 511, 512.5) if own else (501, 508, 512, 514.5))))][::-1]; NAC.mesh(m, ys, np.linspace(0, 1, 7 if lo else 21))
     CHIN.mesh(m, [Y(q) for q in ((243, 300, 380) if lo else (243, 246, 250, 260, 275, 300, 330, 350, 365, 375, 380))][::-1], np.linspace(0, 1, 5 if lo else 15), uvf=lambda y, t: Z.uv('nac', (y - NAC.y0) / (NAC.y1 - NAC.y0), .02 + .25 * t))
-    d = lambda p: Z.uv('dark', .5, .5); NAC.cut(m, Y(241.3), 1, 'dark', uvf=d, scale=.97); CHIN.cut(m, Y(243.4), 1, 'dark', uvf=d, scale=.93); own and NAC.cut(m, Y(512.5), -1, 'dark', uvf=d)
-    f, c = Y(241), (0, 0, ZN); turn(m, [(.385, -.06), (.41, .0), (.455, .035), (.505, -.01)], 'steel', (0, f, ZN), (0, 1, 0), 40, 80)                          # губа повітрозабірника
+    d = lambda p: Z.uv('dark', .5, .5); lo and (NAC.cut(m, Y(241.3), 1, 'dark', uvf=d, scale=.97), CHIN.cut(m, Y(243.4), 1, 'dark', uvf=d, scale=.93)); lo or mouth(m, d); own and NAC.cut(m, Y(512.5), -1, 'dark', uvf=d)
+    f, c = Y(241), (0, 0, ZN); turn(m, [(.505, -.01), (.492, .012), (.475, .028), (.455, .035), (.435, .030), (.420, .016), (.410, .0), (.398, -.03), (.385, -.06)], 'steel', (0, f, ZN), (0, 1, 0), 48, 80); lo or [turn(m, q, 'dark', (0, f, ZN), (0, 1, 0), 48, 30) for q in ([(.385, -.06), (.385, -.38)], [(.385, -.38), (.36, -.38)], [(.36, -.38), (.36, -.05)])]                          # губа повітрозабірника
     turn(m, [(.36, -.05), (.365, .12), (.355, .30), (.315, .48), (.245, .62)], 'steel', (0, f, ZN), (0, 1, 0), 36, 60); turn(m, [(.245, .62), (.165, .72), (.075, .785), (0, .80)], 'spin', (0, f, ZN), (0, 1, 0), 36, 60) if not own else (turn(m, [(.245, .62), (.180, .70)], 'spin', (0, f, ZN), (0, 1, 0), 36, 60), turn(m, [(.180, .70), (.130, .748), (.075, .785), (0, .80)], 'stip', (0, f, ZN), (0, 1, 0), 36, 80))
     if own and s > 0:                                                                          # вихлоп допоміжного двигуна в хвості правої гондоли
         ax = np.array([.90, -.436, 0]); o = np.array([.38, Y(494), H(238.5)]) - ax * .33; turn(m, [(.27, 0), (.27, .32), (.26, .33), (.22, .33), (.205, .315)], 'burnt', o, ax, 10 if lo else 28, 30); turn(m, [(.205, .315), (.20, .29), (0, .29)], 'dark', o, ax, 10 if lo else 28, 30)

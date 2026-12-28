@@ -3,7 +3,7 @@
 ГОСТ 25269-82 «Дневная маркировка грунтовых аэродромов» (https://dnaop.com/html/65447/):
 «Т» - два полотнища 5 x 1 м, білі, червоні або чорні, ліворуч за напрямом посадки, 3-15 м від краю ГЗПС і 50-200 м від її початку;
 межові прапорці білі, червоні або чорні через 50 м; смуги конуса 0.2 м, крайні червоні; на тимчасових полях прапор 1 x 0.75 м.
-Припущення: конус 1.8 м, 0.5 -> 0.26 м і жердини 5 та 3 м; прапорець 0.5 x 0.4 м на древку 1 м; столик, лави й навіс типові, без фото.
+Конус - за черт. 10: 1,0 м, 0,5 -> 0,2 м, п'ять смуг. Припущення: жердини 5 та 3 м; прапорець 0.5 x 0.4 м на древку 1 м; столик, лави й навіс типові, без фото.
 Конус і вітровий прапор повертає вітер, тому їхній курс у WED не має значення. «Т» при курсі 0 - посадка на північ.
 Осі: x схід, y північ, z вгору. Запуск: python make_flying_start.py [тека виводу]"""
 import math
@@ -18,7 +18,7 @@ from xpobj import Mesh, write_obj8
 S = 1024
 REGION = {'white': (0, 0, 1024, 192), 'red': (0, 192, 1024, 192), 'sock': (0, 384, 512, 256), 'wood': (512, 384, 512, 256),
           'tarp': (0, 640, 384, 384), 'metal': (384, 640, 128, 128), 'dark': (512, 640, 128, 128), 'paper': (640, 640, 128, 128)}
-CONE, R0, R1, STRIPE = 1.8, .25, .13, .2
+CONE, R0, R1, STRIPE = 1.0, .25, .10, .2
 PSI = ['ANIM_begin', 'ANIM_rotate\t0 1 0\t0 1\t0 1\tsim/graphics/animation/draw_object_psi',        # як вітровказ на дахах X-Plane:
        'ANIM_rotate\t0 -1 0\t0 1\t0 1\tsim/graphics/animation/windsock_psi']                        # курс об'єкта компенсовано
 
@@ -84,25 +84,28 @@ def flag_cloth(m, colour, length, height, z1, wave, start=0.0, cells=6):
     p = lambda i: (wave * (i / cells) * math.sin(i / cells * 7.5), -(start + length * i / cells * .97), z1 - .10 * length * (i / cells) ** 2)
     for i in range(cells):
         a, b = p(i), p(i + 1); u0, u1 = i / cells * length / 5, (i + 1) / cells * length / 5
-        two_sided(m, [(a[0], a[1], a[2] - height), (b[0], b[1], b[2] - height), b, a], [uv(colour, u0, 0), uv(colour, u1, 0), uv(colour, u1, height), uv(colour, u0, height)])
+        nn = [np.array((1., (p(min(j + 1, cells))[0] - p(max(j - 1, 0))[0]) / (length * .97 / cells * (min(j + 1, cells) - max(j - 1, 0))), 0)) for j in (i, i + 1)]; nn = [v / np.linalg.norm(v) for v in nn]
+        P = [np.array(q, float) for q in ((a[0], a[1], a[2] - height), (b[0], b[1], b[2] - height), b, a)]; U = [uv(colour, u0, 0), uv(colour, u1, 0), uv(colour, u1, height), uv(colour, u0, height)]; N = [nn[0], nn[1], nn[1], nn[0]]
+        for t in ((0, 1, 2), (0, 2, 3)):                                                       # гладкі нормалі: складки без граней
+            f = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]]); o = t if f[0] > 0 else t[::-1]; m.tris.append(tuple((P[k], N[k], U[k]) for k in o)); m.tris.append(tuple((P[k], -N[k], U[k]) for k in o[::-1]))
 
 
 def boundary_flag(colour):
     near, far = Mesh(), Mesh()
-    for m, cells, n in ((near, 5, 6), (far, 1, 3)): pole(m, .012, .010, 1.0, n=n); flag_cloth(m, colour, .5, .4, .98, .05, .008, cells)
+    for m, cells, n in ((near, 16, 12), (far, 1, 3)): pole(m, .012, .010, 1.0, n=n); flag_cloth(m, colour, .5, .4, .98, .05, .008, cells)
     return [(near, 0, 150), (far, 150, 1200)], []
 
 
 def wind_flag(colour):
     """Прапор 1 x 0.75 м: за вітру розгорнутий, у штиль звисає складками."""
     lods = []
-    for a, b, cells in ((0, 300, 8), (300, 2000, 2)):
-        fly, calm, mast = Mesh(), Mesh(), Mesh(); flag_cloth(fly, colour, 1, .75, 2.98, .10, .02, cells); k = 5 if a == 0 else 2
+    for a, b, cells in ((0, 300, 20), (300, 2000, 2)):
+        fly, calm, mast = Mesh(), Mesh(), Mesh(); flag_cloth(fly, colour, 1, .75, 2.98, .10, .02, cells); k = 7 if a == 0 else 2
         x = lambda i: .05 * (-1) ** i * (1 if 0 < i < k else .2)
         for i in range(k):
             y0, y1 = -.02 - .24 * i / k, -.02 - .24 * (i + 1) / k; drop = lambda i: 2.98 - .55 * i / k
             two_sided(calm, [(x(i), y0, drop(i) - .75), (x(i + 1), y1, drop(i + 1) - .75), (x(i + 1), y1, drop(i + 1)), (x(i), y0, drop(i))], [uv(colour, i / k / 5, 0), uv(colour, (i + 1) / k / 5, 0), uv(colour, (i + 1) / k / 5, .75), uv(colour, i / k / 5, .75)])
-        pole(mast, .025, .018, 3.05, n=8 if a == 0 else 4); the = 'sim/graphics/animation/windsock_the'
+        pole(mast, .025, .018, 3.05, n=14 if a == 0 else 4); the = 'sim/graphics/animation/windsock_the'
         lods.append((a, b, [(fly, PSI + ['ANIM_begin', 'ANIM_hide\t-25 100\t' + the]), (calm, ['ANIM_end', 'ANIM_begin', 'ANIM_hide\t-200 -25\t' + the]), (mast, ['ANIM_end', 'ANIM_end'])]))
     return lods, []
 
@@ -111,8 +114,8 @@ def windsock(bend=0.0):
     """Конус: перша секція на обручах, далі шарніри, що гнуться за windsock_the (-90 сильний вітер, 0 штиль).
     bend - лише для превью: кут кожного шарніра, градуси."""
     H, top, lods = 5.0, 5.0 - R0 - .08, []
-    joints = [.4, .7, 1.0, 1.3, 1.55]; ends = joints + [CONE]; rad = lambda d: R0 + (R1 - R0) * d / CONE
-    for lo, hi, n in ((0, 400, 14), (400, 3000, 6)):
+    joints = [.2, .4, .6, .75, .88]; ends = joints + [CONE]; rad = lambda d: R0 + (R1 - R0) * d / CONE
+    for lo, hi, n in ((0, 400, 28), (400, 3000, 6)):
         parts, matrix = [], lambda p: p
         for i, (d0, d1) in enumerate(zip([0] + joints, ends)):
             m = Mesh(); a = max(d0 - (.05 if i else 0), 0); ra, rb = rad(a) - (.004 if i else 0), rad(d1)
@@ -124,10 +127,10 @@ def windsock(bend=0.0):
                     s = 1 if np.dot(np.cross(q[tri[1]] - q[tri[0]], q[tri[2]] - q[tri[0]]), ns[tri[0]]) > 0 else -1
                     m.tris.append(tuple((q[j], ns[j], w[j]) for j in tri[::s])); m.tris.append(tuple((q[j], -ns[j], w[j]) for j in tri[::-s]))
             if i == 0 and lo == 0:
-                for d in (0, .4):                                            # обручі й тяги до вертлюга
+                for d in (0, .2):                                            # обручі й тяги до вертлюга
                     c = [P(d, rad(d) + .006, 2 * math.pi * k / n) for k in range(n + 1)]
                     for u, v in zip(c, c[1:]): m.bar(u, v, .014, uv('metal', .5, .5))
-                for t in (0, math.pi): m.bar(P(0, R0, t), P(.4, rad(.4), t), .012, uv('metal', .5, .5)); m.bar((0, 0, top - R0 * math.cos(t)), P(0, R0, t), .02, uv('metal', .5, .5))
+                for t in (0, math.pi): m.bar(P(0, R0, t), P(.2, rad(.2), t), .012, uv('metal', .5, .5)); m.bar((0, 0, top - R0 * math.cos(t)), P(0, R0, t), .02, uv('metal', .5, .5))
             if i == 0: m.bar((0, 0, top - R0 - .05), (0, 0, top + R0 + .03), .04, uv('metal', .4, .4))
             if bend and i:                                                   # превью: ті самі шарніри, що їх зробить X-Plane
                 c, s = math.cos(math.radians(bend)), math.sin(math.radians(bend)); y0 = -(.1 + d0); prev = matrix
@@ -136,7 +139,7 @@ def windsock(bend=0.0):
             z = .1 + d0; attr = PSI if i == 0 else ['ANIM_begin', 'ANIM_trans\t0 %.3f %.3f\t0 %.3f %.3f\t0 0\tnone' % (top, z, top, z),
                 'ANIM_rotate\t1 0 0\t0 %g\t-90 0\tsim/graphics/animation/windsock_the' % (17 if i < 5 else 14), 'ANIM_trans\t0 %.3f %.3f\t0 %.3f %.3f\t0 0\tnone' % (-top, -z, -top, -z)]
             parts.append((m, attr))
-        mast = Mesh(); pole(mast, .055, .035, top - R0 - .04, n=8 if lo == 0 else 5)
+        mast = Mesh(); pole(mast, .055, .035, top - R0 - .04, n=16 if lo == 0 else 5)
         if lo == 0:                                                          # відтяжки на кілках
             for k in range(3):
                 t = math.radians(30 + 120 * k); g = (2.2 * math.cos(t), 2.2 * math.sin(t)); mast.bar((0, 0, 3.4), (*g, .05), .008, uv('dark', .5, .5)); mast.bar((*g, -.1), (*g, .15), .04, uv('wood', .3, .1))

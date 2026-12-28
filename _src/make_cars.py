@@ -8,7 +8,8 @@
 Зміни: сітку спрощено, текстури перепечено в один атлас, нові кольори, номер без напису, у ВАЗ звичайні сірі диски й чорні шини. Довжина ЗАЗ 3,765, ВАЗ 4,073, ГАЗ-24 4,735, Москвич-2140SL 4,25, Таврія 3,708 м.
 Осі: x праворуч, y ніс, z вгору; колеса на z = 0.
 Запуск: 1) python make_cars.py prep машина робоча_тека модель.glb   2) blender ... prep_glb.py -- робоча_тека/prep.json
-        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_cars.py paint машина робоча_тека [тека виводу]"""
+        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_cars.py paint машина робоча_тека [тека виводу]
+Після paint: headlamps.py (прозорі фари), car_weathering.py (зношена фарба), для ЗАЗ fix_zaz_lamps.py (червоне скло ліхтарів), наостанок close_holes.py і close_cabins.py."""
 import os
 import sys
 

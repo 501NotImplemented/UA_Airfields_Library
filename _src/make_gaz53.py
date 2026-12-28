@@ -2,11 +2,13 @@
 
 Зразок - заводська габаритна схема (база 3700 мм, 6395 x 2380 x 2220 мм, платформа 3740 x 2170 мм) і фото ГАЗ-53-12 спереду, спереду збоку й збоку; усе лише для перегляду.
 Припущення: низ рами узагальнений, задня стінка кабіни спрощена; написів і номерів немає.
-Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині довжини. У коді кабіни y рахується від переднього моста (додаємо FA). Запуск: python make_gaz53.py [тека виводу]"""
+Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині довжини. У коді кабіни y рахується від переднього моста (додаємо FA). Запуск: python make_gaz53.py [тека виводу]
+Скло кабіни справжнє, прозоре, із салоном (cab_glass.py); форма й місце шибок - за фото, крісла й панель приладів приблизні. Після генератора: headlamps.py."""
 import math
 
 import numpy as np
 
+import cab_glass as CG
 import make_aa60 as A
 import make_aa8 as E
 import make_skp11 as Z
@@ -20,6 +22,7 @@ REG = {'cabs': (0, 0, 1000, 720), 'plain': (1000, 0, 400, 400), 'face': (1400, 0
 COL = {'blue': ((62, 132, 176), (212, 212, 204), (58, 96, 62)), 'khaki': ((86, 94, 62), (86, 94, 62), (84, 90, 60))}                                        # кабіна, передок, платформа
 KITS = {c: Kit('gaz53_' + c, REG, 2048, 2048, ('cab', 'white', 'steel', 'black', 'under', 'body', 'wood'), 53) for c in COL}
 for k_ in KITS.values(): k_.nml = 'gaz53'
+GL = ('wscreen', 'dwin', 'cwin', 'rwin')
 FA = 2.33; RA = FA - 3.70; R = .478                                                          # мости, радіус шини 8,25-20
 YF, YB, ZF, ZB, WB = FA - 1.72, FA - 5.49, 1.17, 1.86, 1.11                                   # платформа: передній і задній борти, підлога, верх борту, півширина
 I = lambda q, a, b: float(np.interp(q, a if a[0] < a[-1] else a[::-1], b if a[0] < a[-1] else b[::-1]))
@@ -69,7 +72,7 @@ def textures(c):
         K.paint(k, col, 9, .07, 55, 0, .05); _, _, a, b = REG[k]; yy, xx = np.mgrid[0:b, 0:a]; g = yy * 5 / b % 1; gr = (g < .035) | (g > .965); K.cut(K.rgb, k)[:] *= np.where(gr, .45, 1 + .05 * np.sin(xx * .02 + np.floor(yy * 5 / b) * 2.1 + K.n(k, 30)))[..., None]; K.cut(K.rel, k)[:] -= gr * 2.4
         K.blend(k, np.clip(K.n(k, 14) * .07 + K.n(k, 3) * .06, 0, .16) + (g < .09) * .12, (124, 112, 88))
     K.paint('floor', (112, 94, 70), 9, .12, 25); _, _, a, b = REG['floor']; yy, xx = np.mgrid[0:b, 0:a]; g = yy * 14 / b % 1; gr = (g < .05) | (g > .95); t = np.sin(np.floor(yy * 14 / b) * 12.9) * .5; K.cut(K.rgb, 'floor')[:] *= (np.where(gr, .42, 1 + .12 * t + .05 * np.sin(yy * 2.1 + K.n('floor', 25) * 2)))[..., None]; K.cut(K.rel, 'floor')[:] -= gr * 2.4
-    A.glass(K, 'wscreen', (.14, .60)); A.glass(K, 'dwin', (.30,)); A.glass(K, 'cwin', ()); A.glass(K, 'rwin', (.14, .60)); A.tyre_tex(K, (40, 40, 39) if c == 'blue' else (80, 88, 58))
+    CG.clear(K, GL); A.tyre_tex(K, (40, 40, 39) if c == 'blue' else (80, 88, 58))
     g, r = K.cut(K.rgb, 'tyre'), K.cut(K.rel, 'tyre'); h, wd = r.shape; vv, uu = np.mgrid[0:h, 0:wd]; u = uu / wd; g[:] = g * .5 + V((44, 43, 41)) * .5; n = 10 * vv / h                # протектор: ґрунтозачепи в шаховому порядку
     t = np.abs(u - .5) < .19; gr = t & ((((n + (u > .5) * .5) % 1) < .30) | (np.abs(u - .5 - .03 * np.sign(np.sin(n * math.pi * 2))) < .018)); g[gr] *= .42; r[gr] -= 2.6
     K.fill('lamp', (208, 214, 214), 240); yy, xx = np.mgrid[0:128, 0:128]; q = np.hypot(xx - 64, yy - 64) / 64; K.cut(K.rgb, 'lamp')[:] *= np.where(q > .94, .45, np.where(q < .30, 1.12, 1 - .12 * ((xx % 10) < 2)))[..., None]
@@ -246,12 +249,19 @@ def platform(m):
             for z in bolts: turn(m, [(.010, 0), (.008, .006), (0, .008)], 'bodyk', (x, y + d * .020, z), (0, d, 0), 8)
 
 
+def salon(m):
+    """суцільне сидіння, щиток, кермо ліворуч, важіль коробки"""
+    Z.boxr(m, -.68, .68, FA - 1.44, FA - .98, 1.02, 1.18, 'rubber', .04); Z.rext(m, [(FA - 1.50, 1.14), (FA - 1.38, 1.14), (FA - 1.44, 1.66), (FA - 1.52, 1.66)], -.68, .68, .03 if not Z.LOW else 0, Z.flat('rubber'), 'x', 2 if not Z.LOW else 0)
+    Z.boxr(m, -.72, .72, FA - .66, FA - .46, 1.32, 1.55, 'cabk', .03); CG.wheel(m, -.36, FA - .84, 1.50, .62, .205, L=.50); CG.dials(m, -.36, FA - .662, 1.45, 4, .085); box(m, -.76, .76, FA - 1.5, FA - .38, .82, .85, 'under', .004)
+    if not Z.LOW: pipe(m, [(.02, FA - .62, .85), (.02, FA - .84, 1.28)], .010, 'black', 6); turn(m, [(0, -.02), (.02, 0), (0, .02)], 'black', (.02, FA - .845, 1.29), n=12)
+
+
 def truck(m): chassis(m); cabin(m); front(m); platform(m)
 
 
 def main():
     for c in COL: textures(c)
-    for c, K in KITS.items(): K.export('vehicles/gaz53_' + c, truck, ((False, 0, 300), (True, 300, 3000)))
+    for c, K in KITS.items(): CG.export(K, 'vehicles/gaz53_' + c, truck, ((False, 0, 300), (True, 300, 3000)), GL, (-1, 1, FA - 1.62, FA - .30, .8, 2.3), ('cabs', 'cabr', 'plain'), 'cabk', salon, extra=('face', 'cab'))
 
 
 if __name__ == '__main__': main()

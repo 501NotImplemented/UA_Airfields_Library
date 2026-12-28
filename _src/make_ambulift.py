@@ -2,11 +2,14 @@
 
 Зразок - машина аеропорту Одеса, три фото з різних боків (culturemeter.od.ua, avianews.com); кабіна за габаритним кресленням Vario 814 (vector-templates.com). Усе лише для перегляду.
 Припущення: база 4,25 м (довге шасі), салон 4,35 x 2,50 x 2,25 м виведено з фото; підлога у піднятому стані на 2,75 м (двері Boeing 737). Назв, емблем і номерів немає, лише знак візка.
-Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині між мостами. Запуск: python make_ambulift.py [тека виводу]"""
+Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині між мостами. Запуск: python make_ambulift.py [тека виводу]
+Скло кабіни справжнє, прозоре, із салоном (cab_glass.py); форма й місце шибок - за фото, крісла й панель приладів приблизні. Вікна салону й дверей теж прорізано, усередині лави й поручні.
+Після генератора: headlamps.py."""
 import math
 
 import numpy as np
 
+import cab_glass as C
 import make_aa60 as A
 import make_skp11 as Z
 from asset_kit import Kit, face, put, turn
@@ -15,11 +18,12 @@ from make_stand_equipment import box, pipe
 V = np.array
 REG = {'boxs': (0, 0, 1400, 724), 'boxr': (1400, 0, 648, 584), 'cabs': (0, 724, 900, 900), 'cabf': (900, 724, 800, 724), 'white': (0, 1624, 1024, 48), 'grey': (0, 1672, 1024, 48), 'black': (0, 1720, 1024, 48), 'alu': (0, 1768, 1024, 48), 'under': (0, 1816, 1024, 48),
        'haz': (0, 1864, 512, 48), 'redw': (512, 1864, 512, 48), 'mesh': (0, 1912, 256, 128), 'deck': (256, 1912, 256, 128), 'tyre': (1024, 1450, 300, 136), 'rim': (1324, 1450, 200, 136), 'wscreen': (1700, 584, 348, 200), 'dwin': (1700, 784, 348, 200), 'bwin': (1700, 984, 348, 300),
-       'plain': (1300, 1700, 740, 340), 'lamp': (1700, 1284, 128, 128), 'grille': (1828, 1284, 220, 128), 'sign': (1540, 1450, 200, 200), **{k: (1030 + 50 * (i % 5), 1600 + 50 * (i // 5), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'steelk', 'rubber', 'orange', 'glass', 'lampc'))}}
+       'plain': (1300, 1700, 740, 340), 'lamp': (1700, 1284, 128, 128), 'grille': (1828, 1284, 220, 128), 'sign': (1540, 1450, 200, 200), **{k: (1030 + 50 * (i % 5), 1600 + 50 * (i // 5), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'steelk', 'rubber', 'orange', 'glass', 'lampc', 'seatb'))}}
 K = Kit('ambulift', REG, 2048, 2048, ('white', 'grey', 'black', 'alu', 'under', 'haz', 'redw'), 814)
 FA, RA, R = 2.125, -2.125, .375                                                              # мости й радіус колеса
 BF, BR, BW, BH = .80, -3.55, 1.25, 2.25                                                      # салон: перед, зад, півширина, висота
 ARC = .47
+GL = ('wscreen', 'dwin', 'bwin')
 
 
 def w(z): return float(np.interp(z, [.50, 1.00, 1.25, 1.45, 2.33, 2.38, 2.42, 2.43], [1.05, 1.09, 1.07, 1.01, .905, .88, .80, .74]))
@@ -45,11 +49,7 @@ def textures():
     K.draw('cabs', dr); _, _, W, H = REG['cabf']; F = lambda x, z: ((x + 1.1) / 2.2 * W, (1 - (z - .48) / 1.95) * H)
     def fr(d, w_, h_): d.line([F(-.80, 1.46), F(-.74, 1.24), F(.74, 1.24), F(.80, 1.46)], fill=(120, 122, 122), width=4, joint='curve')
     K.draw('cabf', fr)
-    A.glass(K, 'wscreen', (.08, .62)); A.glass(K, 'dwin', (.5,)); _, _, W, H = REG['bwin']; g = np.linspace(0, 1, H)[:, None, None]; K.cut(K.rgb, 'bwin')[:] = V((98, 112, 120)) * (1 - g) + V((34, 40, 44)) * g; K.cut(K.gloss, 'bwin')[:] = 240
-    def bw(d, w_, h_):
-        for x in (.08, .34, .60): d.rounded_rectangle([x * w_, h_ * .62, (x + .20) * w_, h_ * 1.1], 14, fill=(34, 52, 84))
-        d.rectangle([0, h_ * .30, w_, h_ * .335], fill=(24, 24, 24))
-    K.draw('bwin', bw); s = K.cut(K.rgb, 'bwin'); yy, xx = np.mgrid[0:H, 0:W]; s[:] += (np.clip(1 - np.abs(xx + yy * .7 - W * .8) / 40, 0, 1) * 24)[..., None]
+    C.clear(K, GL)
     A.tyre_tex(K, (176, 178, 178)); K.fill('grille', (24, 24, 24), 40); K.paint('deck', (150, 154, 156), 9, .14, 90, 90); _, _, W, H = REG['deck']; yy, xx = np.mgrid[0:H, 0:W]; K.cut(K.rel, 'deck')[:] += ((((xx + yy) % 16 < 4) & ((xx - yy) % 32 < 14)) | (((xx - yy) % 16 < 4) & ((xx + yy) % 32 >= 16))) * 1.5
     # сітка огородження: прозорі комірки
     K.paint('mesh', (176, 180, 182), 9, .04, 110, 120); _, _, W, H = REG['mesh']; yy, xx = np.mgrid[0:H, 0:W]; K.cut(K.alpha, 'mesh')[:] = np.where((xx % 16 < 4) | (yy % 16 < 4), 255, 0)
@@ -59,7 +59,7 @@ def textures():
     def sg(d, w_, h_):
         c = (240, 242, 242); p = lambda x, y: (x * w_, y * h_); d.rounded_rectangle([6, 6, w_ - 7, h_ - 7], 18, outline=c, width=5); d.ellipse([*p(.37, .13), *p(.50, .26)], fill=c); d.line([p(.44, .30), p(.46, .55), p(.66, .55), p(.75, .78), p(.83, .75)], fill=c, width=13, joint='curve'); d.line([p(.45, .41), p(.62, .41)], fill=c, width=10); d.arc([*p(.22, .43), *p(.66, .87)], 20, 265, fill=c, width=11)
     K.draw('sign', sg)
-    for k, q, g in (('dark', (14, 14, 14), 14), ('amber', (228, 124, 24), 210), ('lred', (170, 18, 16), 210), ('steelk', (126, 128, 128), 130), ('rubber', (28, 28, 27), 30), ('orange', (232, 130, 20), 110), ('glass', (40, 48, 52), 235), ('lampc', (176, 182, 182), 235)): K.fill(k, q, g)
+    for k, q, g in (('dark', (14, 14, 14), 14), ('amber', (228, 124, 24), 210), ('lred', (170, 18, 16), 210), ('steelk', (126, 128, 128), 130), ('rubber', (28, 28, 27), 30), ('orange', (232, 130, 20), 110), ('glass', (40, 48, 52), 235), ('lampc', (176, 182, 182), 235), ('seatb', (38, 58, 92), 40)): K.fill(k, q, g)
     K.save()
 
 
@@ -235,13 +235,34 @@ def salon(m, zb, state):
         for x in (-.04, 1.08): box(m, x - .03, x + .03, y - .17, y - .11, zl, zl + .22, 'grey', .008); box(m, min(x, .01), max(x, .02) if x < 0 else x, y - .185, y - .145, zl + .04, zl + .12, 'grey', .006) if x < 0 else box(m, 1.02, x, y - .185, y - .145, zl + .04, zl + .12, 'grey', .006)
 
 
+def interior(m, state):
+    """кабіна базового шасі: два сидіння з підголівниками, щиток, кермо"""
+    [C.seat(m, s * .48, FA - .72, .98, .50, .48, .62, head=True) for s in (-1, 1)]; Z.boxr(m, -.96, .96, FA - .16, FA + .16, 1.18, 1.46, 'black', .05); C.wheel(m, -.48, FA - .30, 1.50, .50, .20, L=.45); C.dials(m, -.48, FA - .162, 1.38, 4, .09); box(m, -.96, .96, FA - 1.08, FA + .2, .90, .93, 'under', .004)
+
+
+def floor(state): return 2.75 if state == 'raised' else 1.40
+
+
+def inside(m, state):
+    """салон: лави вздовж бортів, поручні, вільна середина для візків; розстановка сидінь узагальнена"""
+    interior(m, state); zb = floor(state); quad(m, [(-BW + .06, BR + .06, zb + .040), (BW - .06, BR + .06, zb + .040), (BW - .06, BF - .06, zb + .040), (-BW + .06, BF - .06, zb + .040)], (0, 0, 1), 'under')
+    for s in (-1, 1):
+        for y in (-.30, -.80, -1.30) + ((-1.80, -2.30) if s < 0 else ()):
+            box(m, s * .74, s * 1.17, y - .22, y + .22, zb + .40, zb + .48, 'seatb', .03); box(m, s * 1.12, s * 1.19, y - .22, y + .22, zb + .50, zb + 1.02, 'seatb', .03)
+            if not Z.LOW: [pipe(m, [(s * .80, y + d, zb + .41), (s * .80, y + d, zb + .05), (s * 1.12, y + d, zb + .05), (s * 1.12, y + d, zb + .41)], .012, 'alu', 6) for d in (-.17, .17)]
+        pipe(m, [(s * .70, BR + .30, zb + 1.98), (s * .70, BF - .30, zb + 1.98)], .016, 'alu', 8); [pipe(m, [(s * .70, y, zb + 1.98), (s * .70, y, zb + BH - .04)], .010, 'alu', 6) for y in (BR + .4, (BR + BF) / 2, BF - .4)]
+
+
+def boxes(state): zb = floor(state); return [(-1.2, 1.2, FA - 1.2, FA + .8, .9, 2.5), (-BW - .01, BW + .01, BR - .01, BF + .01, zb - .01, zb + BH + .01)]
+
+
 def truck(m, state):
-    zb = 2.75 if state == 'raised' else 1.40; cab(m); frame(m, state != 'travel'); scissor(m, .95, zb - .10); salon(m, zb, state)
+    zb = floor(state); cab(m); frame(m, state != 'travel'); scissor(m, .95, zb - .10); salon(m, zb, state)
 
 
 def main():
     textures()
-    for s in ('travel', 'loading', 'raised'): K.export('vehicles/ambulift_' + s, truck, ((False, 0, 350), (True, 350, 4000)), header=('GLOBAL_no_blend\t0.5',), state=s)
+    for s in ('travel', 'loading', 'raised'): C.export(K, 'vehicles/ambulift_' + s, truck, ((False, 0, 350), (True, 350, 4000)), GL, boxes, ('cabs', 'cabf', 'plain', 'boxs', 'boxr'), 'plain', inside, extra=('grey', 'white'), state=s)
 
 
 if __name__ == '__main__': main()

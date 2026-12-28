@@ -56,8 +56,15 @@ def add_tri(m, P, N, U):
     m.tris.append(tuple((np.asarray(p, float), np.asarray(q, float) / (np.linalg.norm(q) + 1e-12), u) for p, q, u in zip(P, N, U)))
 
 
-def grid(m, G, uvf, centre=None, close_j=False, flip=False, nfix=None, skip=None):
-    """G[i][j] точки сітки; нормалі з різниць; uvf(p, n_грані) -> (u, v) для трикутника (проєкція за гранню)"""
+def add_facet(m, P, N, U):
+    """трикутник, лице якого задає порядок вершин, а не згладжені нормалі: у глибоких складках і на гострих згинах вони обманюють; нормаль, що дивиться за грань, замінено нормаллю грані"""
+    a, b, c = (np.asarray(p, float) for p in P); f = np.cross(b - a, c - a); l = np.linalg.norm(f)
+    if l < 1e-7: return
+    m.tris.append(tuple((p, q / (np.linalg.norm(q) + 1e-12) if np.dot(q, f) > 0 else f / l, u) for p, q, u in zip((a, b, c), (np.asarray(n, float) for n in N), U)))
+
+
+def grid(m, G, uvf, centre=None, close_j=False, flip=False, nfix=None, skip=None, wind=False):
+    """G[i][j] точки сітки; нормалі з різниць; uvf(p, n_грані) -> (u, v) для трикутника (проєкція за гранню); wind - лице за обходом сітки (True або 1: уздовж di x dj, -1: проти)"""
     G = np.asarray(G, float); I, J = G.shape[:2]; N = np.zeros_like(G)
     for i in range(I):
         for j in range(J):
@@ -75,7 +82,8 @@ def grid(m, G, uvf, centre=None, close_j=False, flip=False, nfix=None, skip=None
             for t in ((i, j), (i + 1, j), (i + 1, j2)), ((i, j), (i + 1, j2), (i, j2)):
                 P = [G[a, b] for a, b in t]; Nn = [N[a, b] for a, b in t]
                 fn = sum(Nn); P_c = sum(P) / 3
-                add_tri(m, P, Nn, [uvf(p, fn, P_c) for p in P])
+                if wind: k = int(wind) * (-1 if flip else 1); add_facet(m, P[::k], Nn[::k], [uvf(p, fn, P_c) for p in P][::k])
+                else: add_tri(m, P, Nn, [uvf(p, fn, P_c) for p in P])
 
 
 def cap(m, pts, nrm, uvf):
@@ -96,6 +104,21 @@ def offset(poly, d):
         bis = n1 + n2; bis /= np.linalg.norm(bis) + 1e-12
         out.append(b + bis * d / max(np.dot(bis, n1), .3))
     return out
+
+
+def inset(poly, d):
+    """offset для заокругленого профілю: де зсув більший за радіус кута, сторони складаються навиворіт - такі точки сходяться в одну"""
+    P = np.asarray(poly, float); Q = np.array(offset(P, d)); n = len(P)
+    for _ in range(n):
+        e0, e1 = np.roll(P, -1, 0) - P, np.roll(Q, -1, 0) - Q; bad = [k for k in range(n) if e0[k] @ e1[k] < -1e-12]
+        if not bad: break
+        lab = list(range(n))
+        for k in bad:
+            a, b = lab[k], lab[(k + 1) % n]; lab = [a if x == b else x for x in lab]
+        same = np.linalg.norm(e1, axis=1) < 1e-9
+        for k in np.nonzero(same)[0]: a, b = lab[k], lab[(k + 1) % n]; lab = [a if x == b else x for x in lab]
+        for x in set(lab): i = [k for k in range(n) if lab[k] == x]; Q[i] = Q[i].mean(0)
+    return list(Q)
 
 
 def rounded(poly, r, k=3):
@@ -120,9 +143,9 @@ def rext(m, prof, e0, e1, r, uvf, axis='x', nr=3, caps=True, skip=None):
         lst = [(side + s * (r - r * math.sin(ph)), r - r * math.cos(ph)) for ph in phis] if r > 0 else [(side, 0)]
         secs += lst if s == 1 else lst[::-1]
     def P3(e, a, z): return (e, a, z) if axis == 'x' else (a, e, z)
-    G = [[P3(e, *q) for q in (offset(prof, d) if d > 1e-6 else prof)] for e, d in secs]
-    allp = np.asarray([p for row in G for p in row]); ctr = (allp.max(0) + allp.min(0)) / 2
-    grid(m, G, uvf, centre=ctr, close_j=True, skip=skip)
+    G = [[P3(e, *q) for q in (inset(prof, d) if d > 1e-6 else prof)] for e, d in secs]
+    ar = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(prof, prof[1:] + prof[:1])); k = (1 if ar > 0 else -1) * (1 if e1 > e0 else -1) * (-1 if axis == 'x' else 1)      # лице назовні за обходом профілю: від центра бруска його не вгадати на скошених і увігнутих
+    grid(m, G, uvf, close_j=True, skip=skip, nfix=lambda p, n: k * n, wind=k)
     if caps:
         for row, s in ((G[0], -1), (G[-1], 1)):
             nrm = (s, 0, 0) if axis == 'x' else (0, s, 0)
@@ -149,6 +172,9 @@ def sweep(m, path, sec, uvf, closed=False, up=(0, 0, 1), caps=False):
     return k0
 
 
+DOUBT = None                                                                                 # список для налагодження: профілі, де бік обрано з малою перевагою
+
+
 def revolve(m, prof, c, axis, uvf, seg=24, caps=True, face=None):
     """профіль [(r, a)] обертається навколо осі axis (одинична) через точку c; face: 'in' - грані дивляться до осі,
     'out' - від осі (тонкі профілі зі змінним радіусом), 1 або -1 - уздовж осі чи проти (обов'язково для плаского диска, бо інакше знак нормалі вирішує похибка округлення)"""
@@ -160,12 +186,24 @@ def revolve(m, prof, c, axis, uvf, seg=24, caps=True, face=None):
     rm, am = np.mean([r for r, a in prof]), np.mean([a for r, a in prof])                 # центр профілю: нормаль назовні від нього
     if max(r for r, a in prof) - min(r for r, a in prof) < 1e-9: rm, am = 0, 0; tube_ = True    # труба: просто назовні від осі
     else: tube_ = False
+    # бік один на весь профіль: якщо вирішувати для кожної вершини окремо, на ступінчастому профілі частина трикутників вивертається
+    sgn = lambda v: int(v > 1e-9) - int(v < -1e-9); vote = total = 0.
+    for (r0, a0), (r1, a1) in zip(prof, prof[1:]):
+        r, a, nr, na = (r0 + r1) / 2, (a0 + a1) / 2, a1 - a0, r0 - r1                         # нормаль відрізка в площині (радіус, вісь), довжина = довжині відрізка
+        o = (1, .05 * sgn(a - am)) if face == 'out' else (-1, 0) if face == 'in' else (0, face) if face else (1, 0) if tube_ else (r - rm, a - am)
+        q = nr * o[0] + na * o[1]; w = math.hypot(nr, na) * max(r, 1e-6); total += w; vote += w * (int(q > 1e-12) - int(q < -1e-12))        # більшість за площею
+    da = [a1 - a0 for (_, a0), (_, a1) in zip(prof, prof[1:])]; mono = 0 if face not in (None, 'out') or tube_ else 1 if min(da) > -1e-9 and max(da) > 1e-9 else -1 if max(da) < 1e-9 and min(da) < -1e-9 else 0
+    if DOUBT is not None and (vote * mono < 0 or not mono and abs(vote) < .6 * total): DOUBT.append((round(vote / total, 2), mono, face, tuple((round(float(r), 4), round(float(a), 4)) for r, a in prof)))
+    if mono: vote = mono                                                                    # профіль іде вздовж осі в один бік: зовнішній бік той, що від осі
+    S = 1 if vote >= 0 else -1; end = {}
+    if prof[0][0] < 1e-6: end[round(prof[0][1], 9)] = S * (prof[0][0] - prof[1][0])
+    if prof[-1][0] < 1e-6: end[round(prof[-1][1], 9)] = S * (prof[-2][0] - prof[-1][0])
     def nfix(p, n):
-        d = p - c; ax = np.dot(d, axis); radial = d - axis * ax; rl = np.linalg.norm(radial)
-        if face == 'out': return n if np.dot(n, radial / (rl + 1e-9) + axis * .05 * np.sign(ax - am)) >= 0 else -n
-        o = -radial if face == 'in' else axis * face if face else radial if tube_ else (radial / rl * (rl - rm) if rl > 1e-6 else 0) + axis * (ax - am)
-        return n if np.dot(n, o) >= 0 else -n
-    grid(m, G, uvf, close_j=True, nfix=nfix)
+        d = p - c
+        if np.linalg.norm(n) < 1e-14 and end:                                               # вершина на осі: нормаль уздовж осі
+            a = float(np.dot(d, axis) / np.dot(axis, axis)); return axis * end[min(end, key=lambda q: abs(q - a))]
+        return -S * n
+    grid(m, G, uvf, close_j=True, nfix=nfix, wind=-S)
 
 
 LOW = False                                                                                 # далекий LOD: бруски без фасок, труби на 4 грані
@@ -219,31 +257,8 @@ def kung_uv(p, n, c):
 
 # ---------------------------------------------------------------- частини
 def wheel(m, x, y, dual, seg):
-    """колесо 9.00-20: шина з боковинами й протектором, диск зі ступицею; dual - здвоєне ззаду"""
-    s = 1 if x > 0 else -1
-    tyres = [x] if not dual else [x - s * .133, x + s * .133]                                   # здвоєні впритул, щілина 6 мм
-    for xc in tyres:
-        hw = WB / 2; R = WR; ri = .26
-        prof = [(ri, -hw * .82), (ri + .06, -hw * .98), (R - .06, -hw), (R - .015, -hw * .82), (R, -hw * .55), (R, hw * .55), (R - .015, hw * .82), (R - .06, hw), (ri + .06, hw * .98), (ri, hw * .82)]
-        def tuv(p, n, c, xc=xc):
-            d = p - np.array([xc, y, WR]); d[0] = p[0] - xc; ang = (math.atan2(d[2], d[1]) / (2 * math.pi)) % 1
-            rr = math.hypot(d[1], d[2]); dc = c - np.array([xc, y, WR]); ac = (math.atan2(dc[2], dc[1]) / (2 * math.pi)) % 1 * 4
-            ap = ang * 4; ap += round((ac - ap) / 4) * 4 if abs(ac - ap) > 2 else 0          # без розриву UV на шві
-            u = ap - math.floor(ac)
-            if rr > WR - .02 and abs(d[0]) < hw * .7: return uv('tread', u, (d[0] + hw) / (2 * hw))
-            return uv('tside', u, (rr - ri) / (WR - ri))
-        revolve(m, prof, (xc, y, WR), (1, 0, 0), tuv, seg + seg // 3, caps=False)
-        revolve(m, [(ri + .004, -hw * .9), (ri + .004, hw * .9)], (xc, y, WR), (1, 0, 0), flat('rim'), seg, caps=False, face='in')   # обід диска закриває посадку шини
-        revolve(m, [(.0, -s * hw * .7), (ri + .01, -s * hw * .7)], (xc, y, WR), (1, 0, 0), flat('rim'), seg, caps=False, face=-s)  # внутрішній бік колеса закритий
-    xo = tyres[-1] if s > 0 else tyres[-1]; xo = max(tyres) if s > 0 else min(tyres)      # зовнішній диск
-    rim = [(.0, s * .02), (.12, s * .02), (.16, s * .07), (.255, s * .095), (.31, s * .135), (.31, -s * .06), (.0, -s * .06)]   # замкнений профіль диска, закраїна заходить під боковину шини
-    rim = [(r, a) for r, a in rim]
-    revolve(m, rim, (xo + s * (WB / 2 - .14), y, WR), (1, 0, 0), lambda p, n, c: uv('rimtex', (p[1] - y) / .56 + .5, (p[2] - WR) / .56 + .5), seg + seg // 3, caps=False)
-    for k in range(6 if seg > 12 else 0):                                                   # гайки
-        ang = 2 * math.pi * k / 6; yy, zz = y + .085 * math.cos(ang), WR + .085 * math.sin(ang)
-        tube(m, (xo + s * (WB / 2 - .125), yy, zz), (xo + s * (WB / 2 - .10), yy, zz), .016, 'steel', 6)
-    if dual:
-        revolve(m, [(.27, 0), (.27, .3)], (min(tyres) + .0, y, WR), (1, 0, 0), flat('rim'), 10, caps=False) if False else None
+    """колесо ЗІЛ-130 за фото: zil130_cab.py"""
+    import zil130_cab; zil130_cab.wheel(m, x, y, dual, seg)
 
 
 # ---------------------------------------------------------------- ЗІЛ-130 за кресленням getoutlines.com/blueprints/22130
@@ -329,107 +344,8 @@ CAB = [(-.42, .80), (-.42, 1.62), (-.39, 1.70), (-.575, 2.12), (-.70, 2.25), (-1
 
 
 def cab(m, seg, colour):
-    """кабіна й передок ЗІЛ-130 за кресленням: капот із плечима крил, арки, передня панель з фарами в крилах, решітка, бампер"""
-    hi = seg > 12; nr = 3 if hi else 1
-    Ys = list(np.linspace(.86, -.40, 16 if hi else 7))
-    shell(m, Ys, True, cab_uv, hi); shell(m, list(np.linspace(-.40, -.70, 5 if hi else 2)), False, cab_uv, hi)
-    # передня панель (цільна з крилами) і дно моторного відсіку
-    half = [(x, z) for x, z in shell_section(.86) if z >= .84] + [(1.035, .84)]
-    face = [(-x, z) for x, z in reversed(half) if x > 0] + half                         # обрис торця капота й крил, щоб панель не виступала
-    cap(m, [np.array([x, AXF + .862, z]) for x, z in face], (0, 1, 0), cab_uv)
-    cap(m, [np.array([x, AXF + y, .84]) for x, y in ((-1.0, .86), (1.0, .86), (1.0, -.40), (-1.0, -.40))], (0, 0, -1), flat('black'))
-    yf = AXF + .865
-    for sx in (-1, 1):                                                                      # фари в крилах і габарити під ними
-        xc = sx * .845
-        sg = 24 if hi else 8; xg = sx * .87
-        revolve(m, [(.155, -.004), (.152, .025), (.14, .04)], (xc, yf, 1.23), (0, 1, 0), cab_uv, sg, caps=False)            # фарбований стакан фари в крилі
-        revolve(m, [(.14, .04), (.137, .05), (.128, .058), (.112, .057), (.106, .05)], (xc, yf, 1.23), (0, 1, 0), flat('chrome'), sg, caps=False)   # хромований обід
-        luv = lambda p, n, c_, xc=xc: uv('lamp', (p[0] - xc) / .212 + .5, (p[2] - 1.23) / .212 + .5)
-        revolve(m, [(.106, .05), (.09, .058), (.06, .064), (.0, .067)], (xc, yf, 1.23), (0, 1, 0), luv, sg, caps=False)     # скло з розсіювачем
-        revolve(m, [(.05, -.004), (.05, .02), (.045, .028)], (xg, yf, 1.0), (0, 1, 0), flat('chrome'), 12 if hi else 6, caps=False)   # габарит-поворот
-        revolve(m, [(.045, .028), (.03, .034), (.0, .037)], (xg, yf, 1.0), (0, 1, 0), lambda p, n, c_, xg=sx * .87: uv('lamp_a', (p[0] - xg) / .09 + .5, (p[2] - 1.0) / .09 + .5), 12 if hi else 6, caps=False)
-    # решітка: верхня щілина, основна смуга з ламелями, два нижні повітрозабірники
-    boxr(m, -.51, .51, yf, yf + .02, 1.30, 1.35, 'black', .02); boxr(m, -.53, .53, yf, yf + .012, 1.295, 1.302, 'chrome', .003); boxr(m, -.53, .53, yf, yf + .012, 1.348, 1.355, 'chrome', .003)
-    boxr(m, -.60, .60, yf, yf + .015, 1.17, 1.27, 'black', .03)
-    for z in ((1.175, 1.19, 1.205, 1.22, 1.235, 1.25, 1.265) if hi else (1.20, 1.24)): boxr(m, -.60, .60, yf + .015, yf + .03, z - .004, z + .004, 'chrome', .002)
-    for sx in (-1, 1):
-        x0, x1 = sorted((sx * .06, sx * .80))
-        boxr(m, x0, x1, yf, yf + .02, 1.03, 1.11, 'black', .035); boxr(m, x0 - .01, x1 + .01, yf, yf + .01, 1.025, 1.035, 'chrome', .004); boxr(m, x0 - .01, x1 + .01, yf, yf + .01, 1.105, 1.115, 'chrome', .004)
-    # жалюзі на боковинах капота
-    for sx in (-1, 1):
-        for k in range(6 if hi else 0):
-            z = 1.465 + k * .017; x0, x1 = sorted((sx * .612, sx * .628)); boxr(m, x0, x1, AXF - .14, AXF + .14, z, z + .007, 'dark', .002)
-    # кабіна: бічний профіль, витягнутий поперек, із завалом боковин угорі; отвори під лобове й бічні скла, зсередини облицювання
-    prof0 = rounded([(AXF + y, z) for y, z in CAB], .07, 2)
-    prof, ws = [], []                                                                       # вставляємо вершини на зламах cab_w, щоб оболонка й боковини збігались
-    for k in range(len(prof0)):
-        a, b = np.asarray(prof0[k], float), np.asarray(prof0[(k + 1) % len(prof0)], float)
-        if k == 8: ws.append(len(prof))                                                     # відрізок 8-9 початкового профілю - лобове скло
-        prof.append(a)
-        for zb in (sorted(ZBR) if b[1] > a[1] else sorted(ZBR, reverse=True)):
-            if min(a[1], b[1]) + 1e-6 < zb < max(a[1], b[1]) - 1e-6 and abs(b[1] - a[1]) > .05:
-                if k == 8: ws.append(len(prof))
-                prof.append(a + (b - a) * (zb - a[1]) / (b[1] - a[1]))
-    S = lambda p: np.array([p[0] * cab_w(p[2]) / 1.03, p[1], p[2]])
-    hole = lambda i, j: i == nr and j in ws
-    for uvf, inward in ((cab_uv, False), (flat('interior'), True)):
-        cm = Mesh(); G = rext(cm, prof, -1.03, 1.03, .06, uvf, 'x', nr, caps=False, skip=hole)
-        cm = flipped(cm) if inward else cm
-        CC = np.array([0, AXF - 1.0, 1.55])                                                  # облицювання салону на 1.5 см усередину, щоб не боролося з оболонкою
-        Sin = (lambda p: S(p) + (CC - S(p)) / np.linalg.norm(CC - S(p)) * .015) if inward else S
-        for t_ in cm.tris: m.tris.append(tuple((Sin(p), nn, u) for p, nn, u in t_))
-    ring = offset(prof, .06)                                                                # боковини: рядки сітки на вершинах обрису й зламах завалу
-    win = [(AXF + y, z) for y, z in ((-.64, 1.68), (-1.40, 1.68), (-1.40, 2.04), (-.80, 2.04), (-.62, 1.86))]
-    for sx in (-1, 1):
-        side_grid(m, ring, sx, 0, cab_uv, hi, hole=win); side_grid(m, ring, sx, -.015, flat('interior'), hi, hole=win, inward=True)
-    # лобове скло (дві половини, стояк посередині) трохи втоплене в отвір
-    js = ws + [ws[-1] + 1]
-    c = [S(np.asarray(G[nr][ws[0]], float)), S(np.asarray(G[nr + 1][ws[0]], float)), S(np.asarray(G[nr][js[-1]], float)), S(np.asarray(G[nr + 1][js[-1]], float))]
-    nrm = np.cross(c[1] - c[0], c[2] - c[0]); nrm /= np.linalg.norm(nrm); nrm = nrm if nrm[1] > 0 else -nrm
-    Gg = []
-    for j in js:
-        a_, b_ = S(np.asarray(G[nr][j], float)), S(np.asarray(G[nr + 1][j], float))
-        Gg.append([a_ + (b_ - a_) * s - nrm * .012 for s in np.linspace(0, 1, 9 if hi else 3)])
-    grid(m.glass, Gg, flat('glass'), nfix=lambda p, n: n if n[1] > 0 else -n)
-    tube(m, (c[0] + c[1]) / 2 - nrm * .005, (c[2] + c[3]) / 2 - nrm * .005, .016, 'black', 6)
-    for a_, b_ in ((c[0], c[1]), (c[2], c[3]), (c[0], c[2]), (c[1], c[3])): tube(m, a_ - nrm * .006, b_ - nrm * .006, .011, 'black', 4, caps=False)   # гумовий ущільнювач
-    for sx in (-1, 1):
-        side_grid(m.glass, win, sx, -.012, flat('glass'), hi)
-        for k in range(len(win)):                                                           # ущільнювач по краю отвору
-            (y0, z0), (y1, z1) = win[k], win[(k + 1) % len(win)]
-            tube(m, (sx * (cab_w(z0) - .004), y0, z0), (sx * (cab_w(z1) - .004), y1, z1), .01, 'black', 4, caps=False)
-    # салон: щиток приладів, кермо з колонкою, сидіння водія й пасажирів, важіль КПП
-    yd = AXF - .60
-    boxr(m, -.95, .95, yd - .22, yd, 1.36, 1.56, 'interior', .03)
-    rext(m, [(yd - .225, 1.38), (yd - .225, 1.54), (yd - .23, 1.54), (yd - .23, 1.38)], -.90, .10, 0, lambda p, n, c_: uv('dash', (p[0] + .90) / 1.0, (p[2] - 1.38) / .16), 'x', 0)
-    wc = np.array([-.48, AXF - .98, 1.50]); ax = np.array([0, .45, -.89]); ax /= np.linalg.norm(ax)   # кермо нахилене до водія, колонка вперед-униз
-    revolve(m, [(.19, -.012), (.21, 0), (.19, .012), (.17, 0)], wc, ax, flat('black'), 16 if hi else 6, caps=False)   # обід керма
-    for k in range(3 if hi else 0):
-        a_ = 2 * math.pi * (k / 3 + .25); e1 = np.cross(ax, (1, 0, 0)); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1)
-        tube(m, wc, wc + (e1 * math.cos(a_) + e2 * math.sin(a_)) * .18, .01, 'black', 4)
-    tube(m, wc, wc + ax * .45, .025, 'black', 6)
-    for xs, w_ in ((-.48, .26), (.38, .40)):                                                # сидіння водія й подвійне пасажирське
-        boxr(m, xs - w_, xs + w_, AXF - 1.45, AXF - 1.05, .95, 1.10, 'seat', .04)
-        boxr(m, xs - w_, xs + w_, AXF - 1.52, AXF - 1.42, 1.10, 1.70, 'seat', .04)
-    tube(m, (.02, AXF - .95, .85), (-.02, AXF - 1.05, 1.32), .012, 'black', 4); revolve(m, [(0, -.03), (.03, 0), (0, .03)], (-.02, AXF - 1.05, 1.34), (0, 0, 1), flat('black'), 8, caps=False)
-    for sx in (-1, 1):
-        for y0, z0, z1 in ((-.62, .82, 1.70), (-1.44, .82, 2.05)):                         # шви дверей
-            boxr(m, sx * (cab_w(1.2) + .004), sx * (cab_w(1.2) + .014), AXF + y0 - .006, AXF + y0 + .006, z0, min(z1, 1.66), 'dark', .002)
-        boxr(m, sx * 1.03, sx * 1.055, AXF - 1.30, AXF - 1.18, 1.56, 1.59, 'chrome', .005)   # ручка
-        if hi:                                                                              # дзеркало на кронштейні від стояка
-            tube(m, (sx * .98, AXF - .45, 1.75), (sx * 1.22, AXF - .40, 1.80), .012, 'black', 6); tube(m, (sx * 1.22, AXF - .40, 1.80), (sx * 1.22, AXF - .40, 2.02), .012, 'black', 6)
-            boxr(m, sx * 1.22 - .02, sx * 1.22 + .02, AXF - .44, AXF - .36, 1.82, 2.04, 'black', .01)
-        boxr(m, sx * .92, sx * 1.07, AXF - 1.40, AXF - .74, .56, .60, 'chassis', .006)      # підніжка
-        boxr(m, sx * .80, sx * .96, AXF - 1.32, AXF - .78, .60, .80, 'chassis', .01)        # ящик під кабіною
-    # бампер і гаки
-    path = [(-1.12, AXF + 1.00, .765), (-1.04, AXF + 1.08, .765), (1.04, AXF + 1.08, .765), (1.12, AXF + 1.00, .765)]
-    G = [[np.asarray(p, float) + np.array([0, dy, dz]) for dy, dz in ((-.05, -.065), (.02, -.06), (.03, 0), (.02, .06), (-.05, .065))] for p in path]
-    grid(m, G, flat('chassis'), nfix=lambda p, n: n if np.dot(n, p - np.array([0, AXF + .95, .765])) >= 0 else -n)
-    for i in range(3): q = [G[i][0], G[i + 1][0], G[i + 1][4], G[i][4]]; n = np.cross(q[1] - q[0], q[3] - q[0]); cap(m, q, tuple(-n / np.linalg.norm(n) * np.sign(n[1])), flat('chassis'))      # тильна грань
-    for q, s in ((G[0], -1), (G[3], 1)): cap(m, q, (s, 0, 0), flat('chassis'))
-    for sx in (-1, 1):
-        boxr(m, sx * .43 - .03, sx * .43 + .03, AXF + .86, AXF + 1.0, .74, .80, 'chassis', .004)
-        tube(m, (sx * .45, AXF + 1.135, .66), (sx * .45, AXF + 1.135, .76), .025, 'chassis', 8); boxr(m, sx * .45 - .02, sx * .45 + .02, AXF + 1.10, AXF + 1.14, .70, .72, 'chassis', .003)
+    """кабіна й передок ЗІЛ-130, обміряні за фото: zil130_cab.py"""
+    import zil130_cab; zil130_cab.cab(m, seg, colour)
 
 
 def chassis(m, seg):
@@ -448,8 +364,7 @@ def chassis(m, seg):
         x0, x1 = (sx * .62, sx * 1.15) if sx > 0 else (sx * 1.15, sx * .62)
         boxr(m, x0, x1, 2.05, 2.07, .30, 1.15, 'rubber', .004)
     wheel(m, 0, .6, False, 0) if False else None
-    revolve(m, [(.26, -.13), (.42, -.12), (WR, -.06), (WR, .06), (.42, .12), (.26, .13)], (0, 1.15, .60), (0, 0, 1), flat('rubber'), 16 if seg > 12 else 8, caps=False)  # запаска під кунгом, нижче лонжеронів
-    revolve(m, [(0, -.10), (.26, -.10), (.26, .10), (0, .10)], (0, 1.15, .60), (0, 0, 1), lambda p, n, c: uv('rimtex', p[0] / .56 + .5, (p[1] - 1.15) / .56 + .5), 12 if seg > 12 else 6, caps=False)
+    import zil130_cab; zil130_cab.spare(m, (0, 1.15, .60), seg)
     for sx in (-1, 1): tube(m, (sx * .43, 1.15, .78), (sx * .30, 1.15, .70), .02, 'chassis', 6)
     boxr(m, -1.0, 1.0, .30, .40, .60, .70, 'chassis', .01)                                     # задній бампер під кунгом
     for sx in (-1, 1):
@@ -462,6 +377,7 @@ def kung(m, seg, paint_ends, kind='skp'):
     nr = 3 if seg > 12 else 1
     prof = rounded([(-KW, KZ0), (KW, KZ0), (KW, KZ1), (-KW, KZ1)], .16, 3)
     rext(m, prof, KY0, KY1, .05, kung_uv, 'y', nr)
+    if kind != 'skp' and seg > 12: kung_lining(m, prof, KY0, KY1)
     boxr(m, -KW + .02, KW - .02, KY0 + .02, KY1 - .02, KZ0 - .12, KZ0, 'chassis', .01)     # підрамник
     for y in (KY0 + .3, 1.4, 2.4, 3.4, KY1 - .3): boxr(m, -1.1, 1.1, y - .05, y + .05, 1.0, KZ0 - .1, 'chassis', .005)
     if kind != 'skp': kung_fittings(m, seg, kind)                                           # і в далекому LOD
@@ -493,13 +409,21 @@ def kung(m, seg, paint_ends, kind='skp'):
             for zz in (1.55, 2.85): boxr(m, sx * KW - .02 if sx > 0 else -KW - .16, sx * KW + .16 if sx > 0 else -KW + .02, .20, .30, zz, zz + .05, 'steel', .005)
 
 
+def kung_lining(m, prof, y0, y1):
+    """внутрішня обшивка кунга: видно крізь вікна"""
+    import kung_glass as K
+    K.lining(m, lambda b: rext(b, offset(prof, K.T), y0 + K.T, y1 - K.T, 0, flat('interior'), 'y', 0), 'interior', 'seat'); m.lined = K.opening
+
+
 def kung_window(m, sx, y0, y1, z0, z1):
-    """вікно кунга в рамі на борті sx: темна ніша з фіранкою за склом, гумовий ущільнювач, рама в кольорі кузова"""
+    """вікно кунга в рамі на борті sx: наскрізний отвір з укосами (у далекому LOD темна пластина) з фіранкою за склом, гумовий ущільнювач, рама в кольорі кузова"""
     x = sx * KW
-    boxr(m, x - sx * .001, x + sx * .004, y0, y1, z0, z1, 'dark', .002)                        # темна ніша (видно крізь скло)
+    cut = getattr(m, 'lined', None); ym, zm = (y0 + y1) / 2, (z0 + z1) / 2
+    if cut: cut(m, (x, ym, zm), (0, 1, 0), (0, 0, 1), (sx, 0, 0), [(a, b) for a, b in ((y0 - ym, z0 - zm), (y1 - ym, z0 - zm), (y1 - ym, z1 - zm), (y0 - ym, z1 - zm))], 'kframe')
+    else: boxr(m, x - sx * .001, x + sx * .004, y0, y1, z0, z1, 'dark', .002)
     for a0, a1, b0, b1 in ((y0 - .05, y1 + .05, z0 - .05, z0), (y0 - .05, y1 + .05, z1, z1 + .05), (y0 - .05, y0, z0, z1), (y1, y1 + .05, z0, z1)):
         boxr(m, x, x + sx * .025, a0, a1, b0, b1, 'kframe', .008)                               # рама
-    boxr(m, x + sx * .004, x + sx * .008, y0 + .02, y0 + .02 + (y1 - y0) * .35, z0 + .01, z1 - .01, 'curtain', .005)   # фіранка відсунута
+    k = x - sx * .068 if cut else x + sx * .004; boxr(m, k, k + sx * .004, y0 - .03 if cut else y0 + .02, y0 + .02 + (y1 - y0) * .35, z0 - .03 if cut else z0 + .01, z1 + (.04 if cut else -.01), 'curtain', .002)   # фіранка відсунута, висить з боку кузова
     cap(m.glass, [np.array([x + sx * .015, yy, zz]) for yy, zz in ((y0, z0), (y1, z0), (y1, z1), (y0, z1))], (sx, 0, 0), flat('glass'))
     for a_, b_ in (((y0, z0), (y1, z0)), ((y1, z0), (y1, z1)), ((y1, z1), (y0, z1)), ((y0, z1), (y0, z0))):
         tube(m, (x + sx * .016, *a_), (x + sx * .016, *b_), .008, 'black', 4, caps=False)
@@ -512,7 +436,8 @@ def kung_fittings(m, seg, kind):
         for yc in ((1.2, 3.4) if sx < 0 else (1.6, 3.4)):
             kung_window(m, sx, yc - .32, yc + .32, 2.05, 2.62)
     y = KY0                                                                                 # віконце в задніх дверях
-    boxr(m, -.24, .24, y - .004, y + .001, 2.25, 2.60, 'dark', .002)
+    if getattr(m, 'lined', None): m.lined(m, (0, y, 2.425), (1, 0, 0), (0, 0, 1), (0, -1, 0), [(-.24, -.175), (.24, -.175), (.24, .175), (-.24, .175)], 'kframe')
+    else: boxr(m, -.24, .24, y - .004, y + .001, 2.25, 2.60, 'dark', .002)
     cap(m.glass, [np.array([xx, y - .012, zz]) for xx, zz in ((.24, 2.25), (-.24, 2.25), (-.24, 2.60), (.24, 2.60))], (0, -1, 0), flat('glass'))
     for a_, b_ in (((-.24, 2.25), (.24, 2.25)), ((.24, 2.25), (.24, 2.60)), ((.24, 2.60), (-.24, 2.60)), ((-.24, 2.60), (-.24, 2.25))):
         tube(m, (a_[0], y - .014, a_[1]), (b_[0], y - .014, b_[1]), .009, 'black', 4, caps=False)
@@ -655,9 +580,12 @@ def textures(variant):
     for k in range(8): yy = y + 8 + k * (h - 16) / 8; d.rectangle([x, yy, x + w, yy + 6], fill=(150, 152, 150)); rel[int(yy):int(yy) + 6, x:x + w] = 1
     # шина: протектор «ялинка» з ґрунтозацепами, боковина з поясками й рельєфним маркуванням
     x, y, w, h = REG['tread']; d.rectangle([x, y, x + w - 1, y + h - 1], fill=(36, 36, 35))
-    for k in range(0, w, 16):
-        d.line([(x + k, y), (x + k + 8, y + h / 2), (x + k, y + h)], fill=(16, 16, 16), width=5)
-        rel[y:y + h, x + k:x + k + 5] -= 1.5
+    for k in range(-32, w + 32, 32):                                                        # шашки: зигзаг між рядами, поперечні канавки, широкі канавки на плечах
+        for v0, v1, o in ((.0, .24, 0), (.24, .5, 16), (.5, .76, 0), (.76, 1., 16)):
+            a, b = (x + k + o, y + v0 * h), (x + k + o + (6 if .2 < v0 < .7 else 0), y + v1 * h); d.line([a, b], fill=(14, 14, 14), width=4 if .2 < v0 < .7 else 9)
+            if .2 < v0 < .7: d.line([(x + k + o + 16, y + (v0 + .07) * h), (x + k + o + 20, y + (v1 - .07) * h)], fill=(20, 20, 20), width=2)
+        for v in (.24, .5, .76): d.line([(x + k, y + v * h - 2), (x + k + 8, y + v * h + 3), (x + k + 16, y + v * h + 3), (x + k + 24, y + v * h - 2), (x + k + 32, y + v * h - 2)], fill=(14, 14, 14), width=4)
+    t_ = np.asarray(im)[y:y + h, x:x + w, 0]; rel[y:y + h, x:x + w] -= np.clip((30 - t_.astype(float)) / 12, 0, 1.4)
     x, y, w, h = REG['tside']; d.rectangle([x, y, x + w - 1, y + h - 1], fill=(38, 38, 37))
     for v in (.12, .2, .86, .92):
         yy = int(y + h - v * h); d.line([(x, yy), (x + w, yy)], fill=(30, 30, 29), width=1); rel[yy, x:x + w] += .7
@@ -666,15 +594,6 @@ def textures(variant):
             bx = x + k + 20 + j * 9; rel[y + int(h * .35):y + int(h * .55), bx:bx + 6] += .5
     # диск колеса: фарба, шість вікон, ступиця, болти, пил
     x, y, w, h = REG['rimtex']; rc = P.get('rim', (70, 84, 70)); d.rectangle([x, y, x + w - 1, y + h - 1], fill=rc)
-    cx, cy = x + w / 2, y + h / 2; R = w / 2
-    d.ellipse([cx - R * .46, cy - R * .46, cx + R * .46, cy + R * .46], fill=tuple(int(c * .8) for c in rc))
-    for k in range(6):
-        a = 2 * math.pi * k / 6 + math.pi / 6; ox, oy = cx + math.cos(a) * R * .66, cy + math.sin(a) * R * .66
-        d.ellipse([ox - R * .11, oy - R * .09, ox + R * .11, oy + R * .09], fill=(14, 14, 13))
-    for k in range(6):
-        a = 2 * math.pi * k / 6; ox, oy = cx + math.cos(a) * R * .30, cy + math.sin(a) * R * .30
-        d.ellipse([ox - 4, oy - 4, ox + 4, oy + 4], fill=(120, 118, 110))
-    d.ellipse([cx - R * .17, cy - R * .17, cx + R * .17, cy + R * .17], fill=(40, 40, 38))
     # фара: скло з розсіювачем (вертикальні призми, горизонтальні пояски), відбивач за ним, екран лампи
     for name, base in (('lamp', (204, 210, 212)), ('lamp_a', (236, 150, 40))):
         x, y, w, h = REG[name]; cx, cy = x + w / 2, y + h / 2
@@ -729,12 +648,11 @@ def textures(variant):
             sub(name, gloss)[:] -= np.clip(grime, 0, 1) * 50
         rusty = np.clip((n(h, w, 2) * .5 + big * .5 - 2.3) * 2, 0, 1)                         # дрібні цятки іржі
         blend(name, rusty * .8, RUST)
-        sub(name, rel)[:] += n(h, w, 1.5) * .06 + chips * -.4
+        sub(name, rel)[:] += n(h, w, 1.5) * .008 + chips * -.12      # сильніше - у симуляторі метал виглядає побитим
     for name in ('tread', 'tside'):                                                         # пил на гумі
         x, y, w, h = REG[name]; blend(name, np.clip(n(h, w, 3) * .08 + .18, 0, .3), DUST * .7); sub(name, gloss)[:] = 30
     x, y, w, h = REG['rimtex']; yy, xx = np.mgrid[0:h, 0:w]; rr = np.hypot(xx - w / 2, yy - h / 2) / (w / 2)
-    blend('rimtex', np.clip(n(h, w, 3) * .2 + .25 + rr * .2, 0, .6), DUST); blend('rimtex', np.clip((n(h, w, 1.5) - 1.6) * 2, 0, 1) * .8, RUST)
-    rel[y:y + h, x:x + w] += np.where(rr < .46, .8, 0) + np.where(rr > .9, -.6, 0)
+    blend('rimtex', np.clip(n(h, w, 3) * .2 + .25 + rr * .2, 0, .6), DUST); blend('rimtex', np.clip((n(h, w, 1.5) - 2.1) * 2, 0, 1) * .6, RUST)
     for name in ('roof',):
         sub(name, gloss)[:] = 50
     arr[..., :3] = rgb

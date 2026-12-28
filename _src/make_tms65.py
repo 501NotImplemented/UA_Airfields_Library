@@ -154,7 +154,7 @@ def main():
     for v in PAL: A.textures(v, 'tms65', PAL, U.mk(YR, ZZ, marks), YR, ZZ)
     near, far = build(24), build(6)
     for v in PAL:
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/tms65_%s.obj' % v), lods, '../../textures/tms65_%s.png' % v, '../../textures/tms65_NML.png'); print('tms65_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

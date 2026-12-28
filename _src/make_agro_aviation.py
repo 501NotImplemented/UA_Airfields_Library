@@ -65,7 +65,8 @@ def bag(m, x, y, yaw=0., s=1., seed=0):
         for j in range(n):
             j2 = (j + 1) % n; Q = [(i, j, j / n, z0), (i, j2, (j + 1) / n, z0), (i + 1, j2, (j + 1) / n, z1), (i + 1, j, j / n, z1)]
             for t in ((0, 1, 2), (0, 2, 3)): Z.add_tri(m, [G[Q[k][0]][Q[k][1]] for k in t], [N[Q[k][0]][Q[k][1]] for k in t], [Z.uv(reg, Q[k][2], f(Q[k][3])) for k in t])
-    face(m, G[-1], (0, 0, 1), [Z.uv('neck', .5, .5)] * n)
+    top = sum(G[-1]) / n                                                                     # горловина зубчаста: віяло із середини, з вершини трикутники перекривались би
+    for j in range(n): Z.add_facet(m, (top, G[-1][j], G[-1][(j + 1) % n]), [(0, 0, 1)] * 3, [Z.uv('neck', .5, .5)] * 3)
     if lo: return
     lx, ly = lean[0] * cy - lean[1] * sy, lean[0] * sy + lean[1] * cy; W = lambda u, v, z: tuple(V([x + (u * cy - v * sy + lx * z) * s, y + (u * sy + v * cy + ly * z) * s, z * s])); turn(m, [(.100 * s, 0), (.115 * s, .012), (.115 * s, .035), (.100 * s, .045)], 'loop', (x + lx * 1.215 * s, y + ly * 1.215 * s, 1.215 * s), n=20)
     for u in (-1, 1):                                                                        # стропи з кутів, зведені над горловиною

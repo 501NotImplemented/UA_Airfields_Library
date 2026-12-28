@@ -132,7 +132,7 @@ def main():
     for st, h in (('', False), ('_hoses', True)):
         near, far = U.build(body(h), YR, ZZ, 24), U.build(body(h), YR, ZZ, 6)
         for v in PAL:
-            lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+            lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
             write_obj8(object_path('vehicles/ump350%s_%s.obj' % (st, v)), lods, '../../textures/ump350_%s.png' % v, '../../textures/ump350_NML.png'); print('ump350%s_%s' % (st, v), [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

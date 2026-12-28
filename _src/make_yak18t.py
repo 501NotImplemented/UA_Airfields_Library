@@ -116,7 +116,7 @@ def nose_leg(m):
 
 
 def engine(m, red):
-    yc = D(.17); FU.mesh(m, [D(q) for q in (.62, .40, .25, .19, .17)], np.linspace(0, 1, 10 if Z.LOW else 27), inset=.006, flip=True, uvf=lambda y, t: Z.uv('black', t * .4, .5)); disc(m, (0, D(.60), -.04), .46, 'dark')
+    yc = D(.17); FU.mesh(m, [D(q) for q in (.62, .40, .25, .19, .17)], np.linspace(0, 1, 10 if Z.LOW else 27), inset=.006, flip=True, uvf=lambda y, t: Z.uv('black', t * .4, .5)); FU.cut(m, D(.61), 1, 'dark', 40, lambda p: Z.uv('dark', .5, .5), .985)
     if not Z.LOW:
         for k in range(9): a = math.pi / 2 + k * 2 * math.pi / 9; turn(m, [(.07, .16), (.085, .18), (.085, .34), (.06, .39), (0, .40)], 'cyl', (0, D(.50), 0), (math.cos(a), 0, math.sin(a)), 12)
         for k in range(26):                                                                      # стулки жалюзі віялом, напіввідкриті
@@ -141,13 +141,21 @@ def cabin(m):
     face(m, [(-.50, D(1.99), -.16), (.50, D(1.99), -.16), (.47, D(1.95), .36), (-.47, D(1.95), .36)], (0, -1, .1), [Z.uv('panel', *u) for u in ((0, 0), (1, 0), (1, 1), (0, 1))]); box(m, -.41, .41, D(1.96), D(1.84), -.10, .37, 'black', .03); box(m, -.07, .07, D(2.35), D(1.97), zf, -.10, 'steel', .02)
 
 
+LEG = .15                                                                                 # стійки довші за перший варіант: накладання на бокові фото RA-44515 і RA-44328 (Commons, «JP6306285», «AN1777928»)
+
+
+def longer(fn, m, *a):
+    """стійка з подовженим верхнім циліндром: нижче -0,95 усе лише опущено, колеса й шарніри не спотворено"""
+    q = Mesh(); fn(q, *a); w = lambda z: z - LEG * min(max((-.60 - z) / .35, 0), 1); m.tris += [tuple(((p[0], p[1], w(p[2])), n, u) for p, n, u in t) for t in q.tris]
+
+
 def build(red):
     ds = (.17, .175, .185, .21, .25, .32, .40, .55, .70, .92, 1.15, 1.4, 1.62, 1.68, 1.74, 1.82, 1.90, 1.99, 2.08, 2.16, 2.24, 2.38, 2.55, 2.78, 3.0, 3.3, 3.6, 3.9, 4.2, 4.55, 4.9, 5.35, 5.8, 6.2, 6.6, 6.9, 7.2, 7.4, 7.55, 7.6, 7.62)
     m, _ = grids(FU, sorted(D(d) for d in ds), 38, (D(4.17), D(1.70)), .028); g = Mesh(); f = lambda y, t: Z.uv('glass', .5, .5); yi = sorted(D(d) for d in ds if 1.74 <= d <= 4.2); yi = yi[::3] + yi[-1:] if Z.LOW else yi; ts = np.linspace(.45, 1, 8 if Z.LOW else 24); FU.mesh(g, yi, ts, inset=.009, flip=True, uvf=f); FU.mesh(g, yi, ts, inset=.008, uvf=f)      # скло повторює перерізи обшивки
-    CW.mesh(m, 18); FI.mesh(m, 14, (1,)); ST.mesh(m, 12); cabin(m); engine(m, red); nose_leg(m)
+    CW.mesh(m, 18); FI.mesh(m, 14, (1,)); ST.mesh(m, 12); cabin(m); engine(m, red); longer(nose_leg, m)
     box(m, -.16, .16, D(.62), D(.25), -.635, -.47, 'low', .03); box(m, -.115, .115, D(.249), D(.243), -.605, -.52, 'dark', .003); box(m, -.17, .17, D(1.62), D(.62), -.63, -.53, 'low', .04)       # маслорадіатор під капотом
     for s in (-1, 1):
-        main_leg(m, s); pipe(m, [(s * .27, D(.98), -.48), (s * .28, D(1.05), -.60), (s * .28, D(1.18), -.70)], .040, 'steel', 14, bend=.06)                    # вихлопи
+        longer(main_leg, m, s); pipe(m, [(s * .27, D(.98), -.48), (s * .28, D(1.05), -.60), (s * .28, D(1.18), -.70)], .040, 'steel', 14, bend=.06)                    # вихлопи
         pipe(m, [(s * .10, D(7.02), -.30), (s * .62, D(7.0), .03)], .015, 'main', 8); pipe(m, [(s * .06, D(7.32), -.29), (s * .62, D(7.28), .03)], .013, 'main', 8); pipe(m, [(s * .03, D(7.25), .66), (s * .62, D(7.05), .08)], .005, 'steel', 6); tp = CW.st[-1][1]; p = np.array(tp) - np.array([0, .42, 0])
         turn(m, [(0, -.09), (.026, -.06), (.03, 0), (.02, .06), (0, .08)], 'lgrn' if s > 0 else 'lred', (s * 5.50, D(2.55), float(tp[2]) - .01), (0, 1, 0), 12, 60)
         if Z.LOW: continue

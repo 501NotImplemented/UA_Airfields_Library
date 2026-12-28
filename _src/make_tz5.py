@@ -15,6 +15,8 @@ from asset_kit import moved
 from library_paths import object_path
 from xpobj import Mesh, write_obj8
 
+A.NOSE = '375'                                                                              # передок Урала-375
+
 Z = A.Z; uv, grid, cap, rext, revolve, tube, boxr, flat, rounded, sweep = Z.uv, Z.grid, Z.cap, Z.rext, Z.revolve, Z.tube, Z.boxr, Z.flat, Z.rounded, Z.sweep
 V, PT = np.array, 'cabpaint'
 Z.REG, Z.W, Z.H = A.REG, A.W, A.H                                                          # asset_kit підміняє спільний атлас своїм

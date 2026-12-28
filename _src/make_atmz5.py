@@ -15,7 +15,7 @@ from xpobj import Mesh, write_obj8
 
 A, Z = U.A, U.Z
 uv, rext, revolve, tube, boxr, flat, rounded, obox = U.uv, U.rext, U.revolve, U.tube, U.boxr, U.flat, U.rounded, U.obox
-A.R, A.HW, A.AXF, A.AXM, A.AXR, A.TR = .62, .20, 6.05, 2.53, 1.10, 1.0; Z.cab_w = lambda z: A.CW      # make_ac40 міняє їх на ЗІЛ-131: повертаємо Урал
+A.DISC, A.NL = A.UC.disc, 24; A.R, A.HW, A.AXF, A.AXM, A.AXR, A.TR = .62, .20, 6.05, 2.53, 1.10, 1.0; Z.cab_w = lambda z: A.CW      # make_ac40 міняє їх на ЗІЛ-131: повертаємо Урал
 P = U.PAINT; YR, ZZ = (-.1, 3.6), (.9, 2.75); XO, ZS = 1.24, 2.13                             # борт; верх ящиків
 U.GLYPH['Б'] = ([[(4, 0), (0, 0), (0, 7), (3, 7), (4, 6), (4, 4), (3, 3), (0, 3)]], []); U.GLYPH['З'] = ([[(0, 6), (1, 7), (3, 7), (4, 6), (4, 4.6), (3, 3.6), (1.4, 3.6)], [(3, 3.6), (4, 2.6), (4, 1), (3, 0), (1, 0), (0, 1)]], [])
 
@@ -99,7 +99,7 @@ def main():
     for v in PAL: A.textures(v, 'atmz5', PAL, U.mk(YR, ZZ, marks), YR, ZZ)
     f = U.make_uv(YR, ZZ); near, far = build(24, f), build(6, f)
     for v in PAL:
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/atmz5_%s.obj' % v), lods, '../../textures/atmz5_%s.png' % v, '../../textures/atmz5_NML.png'); print('atmz5_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

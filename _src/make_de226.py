@@ -159,7 +159,7 @@ def main():
     for v in PAL: A.textures(v, 'de226', PAL, U.mk(YR, ZZ, marks), YR, ZZ)
     near, far = build(24, uvf0), build(6, uvf0)
     for v in PAL:
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/de226_%s.obj' % v), lods, '../../textures/de226_%s.png' % v, '../../textures/de226_NML.png'); print('de226_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

@@ -1,283 +1,216 @@
-"""UA_Airfields_Library: An-2 ground equipment.
-  an2_service_stairs  - wheeled engine/upper-wing service platform (top 2.4 m), grey-green with yellow/black edges
-  an2_towbar          - tubular tow bar (водило) lying on the ground
-  fire_ext_cart       - wheeled foam extinguisher (ОВП-100 style), red
-  engine_heater_cart  - engine pre-heater cart (МП-85 style) with flexible duct
-usage: python3 make_an2_equipment.py [тека виводу]  -> objects/ground_equipment/an2_*.obj, engine_heater_cart.obj + textures/an2_equipment*.png"""
-import os, sys, math
+"""Наземне обладнання Ан-2: моторний підігрівач МП-85, стрем'янка до двигуна, буксирне водило.
+
+engine_heater_cart - МП-85 за фото й описом на nazemka.ru/MP85.html (вигляд з обох боків, ззаду, спереду; габарит 2130 x 1160 x 1360 мм без ручки): розміри зняті з бокових фото
+  у масштабі довжини - кожух 0,70 x 1,24 м на висоті осі 0,71 м, колеса 0,74 м, рояльне 0,26 м, бак із двома горловинами, відцентровий вентилятор із двигуном АО-31-2, касети рукавів,
+  два газовідводи, термометр, оглядове вікно, кран і трубка палива, електрощит, кабель на гаках.
+an2_service_stairs - стрем'янка з площадкою за кресленням СТУ-2350 (pk-se.ru): площадка 1,1 x 0,8 м на висоті 2,0 м, поруччя 0,35 м, борт 150 мм, сім сходинок через 250 мм під 60 градусів,
+  чотири поворотні колеса 250 мм, чотири гвинтові опори на виносах (ширина 1,465 м), ящик 700 x 200 x 120, алюміній АД31.
+an2_towbar - ДЖЕРЕЛА НЕМАЄ: фото чи креслення водила саме для Ан-2 не знайдено; довжина й вилка зі старого ассета, перероблено лише труби, колеса й фарбу.
+Осі: x праворуч, y вперед, z вгору. Запуск: python make_an2_equipment.py [тека виводу]"""
+import math
+
 import numpy as np
-from PIL import Image, ImageFilter
-sys.path.insert(0, os.path.dirname(__file__))
-from library_paths import object_path, texture_path
-from xpobj import Mesh, write_obj8
 
-T = 1024
-rng = np.random.default_rng(23)
-# paint regions 256 x 256, v = 0 at ground .. 1 at 3 m (weathering depends on height)
-PAINT = {'grey': (0, 0, (104, 116, 104)), 'yellow': (256, 0, (214, 172, 40)), 'red': (512, 0, (176, 36, 30)),
-         'white': (768, 0, (220, 220, 214)), 'galv': (0, 256, (150, 154, 156)), 'black': (256, 256, (30, 30, 30)),
-         'stripe': (512, 256, None), 'blue': (768, 256, (40, 70, 140))}
-TYRE = (256, 512, 512, 768)      # tread: u = one block across a wheel segment, v = across the tyre width
-TREAD = (0, 512, 256, 768)       # chequer plate (step / platform top), 1 m
-def uvp(x, y): return (x / T, 1 - y / T)
-def P(name, fu=0.5, z=1.0):
-    x, y, _ = PAINT[name]; fz = min(max(z / 3.0, 0.004), 0.996)
-    return uvp(x + 2 + min(max(fu, 0), 1) * 252, y + 254 - fz * 252)
-def PF(name):          # function uv for bars/cylinders: (z, side) -> uv
-    return lambda z, side=0.5: P(name, side, z)
-def tread(fu, fv): return uvp(TREAD[0] + (fu % 1) * 255, TREAD[3] - (fv % 1) * 255)
+from asset_kit import DUST, RUST, Kit, Z, face, made, moved, turn
+from make_stand_equipment import box, pipe
+from xpobj import Mesh
 
-def textures():
-    img = np.zeros((T, T, 3)); nml = np.zeros((T, T, 4)); nml[..., :2] = 128; nml[..., 2] = 10; nml[..., 3] = 90
-    def noise(h, w, sc):
-        n = rng.normal(0, 1, (h // sc + 2, w // sc + 2)).astype(np.float32)
-        n = np.array(Image.fromarray(n, 'F').resize((w, h), Image.BICUBIC)); return (n - n.min()) / (np.ptp(n) + 1e-9)
-    RUST = np.array([120, 66, 36.])
-    zz = np.linspace(3, 0, 256)[:, None]
-    for name, (x, y, col) in PAINT.items():
-        if col is None:
-            yy, xx = np.mgrid[0:256, 0:256]; band = ((xx + yy) // 32) % 2
-            c = np.where(band[..., None] == 0, np.array([214, 172, 40.]), np.array([28, 28, 28.]))
-        else:
-            c = np.broadcast_to(np.array(col, float), (256, 256, 3)).copy()
-        c *= (0.85 + 0.2 * noise(256, 256, 20))[..., None] * (0.95 + 0.07 * noise(256, 256, 3))[..., None]
-        if name not in ('black',):
-            chip = (noise(256, 256, 5) > 0.78) & (noise(256, 256, 2) > 0.4)
-            under = np.array([150, 150, 150.]) if name == 'galv' else RUST
-            c[chip] = under * (0.7 + 0.5 * noise(256, 256, 2)[chip])[:, None]
-            st = np.zeros((256, 256))
-            for i in range(25):
-                xi = rng.integers(0, 254); y0 = rng.integers(0, 150); L = rng.integers(20, 120)
-                seg = st[y0:y0 + L, xi:xi + 2]; seg += np.linspace(0.6, 0, seg.shape[0])[:, None]
-            st = np.array(Image.fromarray((st * 255).clip(0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))) / 255.
-            c = c * (1 - 0.5 * st[..., None]) + RUST * 0.5 * st[..., None]
-        g = np.clip((0.5 - zz) / 0.5, 0, 1) * (0.5 + 0.5 * noise(256, 256, 6))
-        c = c * (1 - 0.5 * g[..., None]) + np.array([86, 78, 60]) * 0.5 * g[..., None]
-        img[y:y + 256, x:x + 256] = c
-        if name in ('galv',): nml[y:y + 256, x:x + 256, 2] = 170; nml[y:y + 256, x:x + 256, 3] = 120
-    # chequer plate
-    x0, y0, x1, y1 = TREAD; h = y1 - y0
-    yy, xx = np.mgrid[0:h, 0:h]
-    a = ((xx // 12 + yy // 12) % 2 == 0); bump = a & ((np.abs((xx % 12) - (yy % 12)) < 2))
-    c = np.broadcast_to(np.array([120, 124, 120.]), (h, h, 3)).copy() * (0.8 + 0.3 * noise(h, h, 8))[..., None]
-    c[bump] *= 1.25; img[y0:y1, x0:x1] = c
-    gy, gx = np.gradient(bump.astype(float)); nml[y0:y1, x0:x1, 0] = 128 - gx * 120; nml[y0:y1, x0:x1, 1] = 128 + gy * 120
-    nml[y0:y1, x0:x1, 2] = 150
-    # tyre tread: dark rubber, chevron lugs, worn grey edges, dust
-    x0, y0, x1, y1 = TYRE; h = y1 - y0
-    yy, xx = np.mgrid[0:h, 0:h] / h
-    lug = (np.abs(((xx + np.abs(yy - 0.5) * 0.8) % 0.5) - 0.25) < 0.12) & (np.abs(yy - 0.5) < 0.42)
-    c = np.full((h, h, 3), 34.0) * (0.85 + 0.3 * noise(h, h, 6))[..., None]
-    c[lug] = c[lug] * 1.5 + 6
-    side = np.abs(yy - 0.5) > 0.44; c[side] = c[side] * 0.9 + np.array([70, 66, 58]) * 0.1
-    img[y0:y1, x0:x1] = c
-    gy, gx = np.gradient(lug.astype(float)); nml[y0:y1, x0:x1, 0] = 128 - gx * 150; nml[y0:y1, x0:x1, 1] = 128 + gy * 150; nml[y0:y1, x0:x1, 3] = 40
-    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(texture_path('an2_equipment.png'))
-    Image.fromarray(np.clip(nml, 0, 255).astype(np.uint8), 'RGBA').save(texture_path('an2_equipment_NML.png'))
+LONG = ('yellow', 'black', 'alu', 'silver', 'blue', 'steel', 'cable')
+REG = {'drum': (0, 0, 1000, 1000), 'front': (1010, 0, 400, 400), 'elbox': (1420, 0, 400, 310), 'side': (1420, 320, 300, 300), 'rim': (1010, 410, 400, 400), 'tyre': (1830, 0, 210, 1000), 'tread': (1010, 820, 380, 200), 'label': (1420, 630, 300, 60),
+       'mesh': (1420, 700, 200, 200), 'gauge': (1630, 700, 100, 100), 'red': (1630, 810, 100, 100), 'glass': (1740, 700, 64, 64), 'deck': (0, 1010, 600, 440), 'rubber': (610, 1030, 200, 100), **{k: (820, 1030 + 72 * i, 1200, 64) for i, k in enumerate(LONG)}}
+YEL = (214, 172, 26)
 
-def revolve(m, prof, c, axis, N, uvf):
-    """surface of revolution. prof: list of (r, a) with a along the axle; c centre; axis 'x' or 'y'.
-    uvf(seg_frac 0..1 within one segment, prof_index, k) -> uv. Smooth normals, winding fixed to face outward."""
-    cx, cy, cz = c
-    def P(r, a, t):
-        ct, st = math.cos(t), math.sin(t)
-        return np.array((cx + a, cy + r * ct, cz + r * st)) if axis == 'x' else np.array((cx + r * ct, cy + a, cz + r * st))
-    def N_(nr, na, t):
-        ct, st = math.cos(t), math.sin(t)
-        return np.array((na, nr * ct, nr * st)) if axis == 'x' else np.array((nr * ct, na, nr * st))
-    pn = []
-    for i in range(len(prof)):
-        r0, a0 = prof[max(i - 1, 0)]; r1, a1 = prof[min(i + 1, len(prof) - 1)]
-        dr, da = r1 - r0, a1 - a0; nr, na = da, -dr; l = math.hypot(nr, na) or 1.0
-        pn.append((nr / l, na / l))
-    for k in range(N):
-        t0, t1 = 2 * math.pi * k / N, 2 * math.pi * (k + 1) / N
-        for i in range(len(prof) - 1):
-            (ra, aa), (rb, ab) = prof[i], prof[i + 1]
-            q = [(P(ra, aa, t0), N_(*pn[i], t0), uvf(0, i, k)), (P(ra, aa, t1), N_(*pn[i], t1), uvf(1, i, k)),
-                 (P(rb, ab, t1), N_(*pn[i + 1], t1), uvf(1, i + 1, k)), (P(rb, ab, t0), N_(*pn[i + 1], t0), uvf(0, i + 1, k))]
-            for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
-                g = np.cross(tri[1][0] - tri[0][0], tri[2][0] - tri[0][0])
-                if np.dot(g, tri[0][1] + tri[1][1] + tri[2][1]) < 0:
-                    tri = (tri[0], tri[2], tri[1])
-                if np.linalg.norm(g) > 1e-10:
-                    m.tris.append(tri)
 
-def wheel(m, x, y, z, r, w, axis='x', N=20, rim='yellow', hub='black'):
-    """pneumatic wheel: rounded tyre with tread, sidewalls, dished painted rim, hub with nuts"""
-    rr = r * 0.62                       # rim radius
-    tyre = [(rr, -w * 0.42), (r * 0.80, -w * 0.50), (r * 0.94, -w * 0.47), (r * 0.99, -w * 0.38), (r, -w * 0.2),
-            (r, w * 0.2), (r * 0.99, w * 0.38), (r * 0.94, w * 0.47), (r * 0.80, w * 0.50), (rr, w * 0.42)]
-    def tuv(f, i, k):
-        if 3 <= i <= 6:                 # tread band
-            v = (tyre[i][1] / w + 0.5); return uvp(TYRE[0] + 4 + f * 247, TYRE[3] - 4 - v * 247)
-        return P('black', 0.3 + 0.4 * f, 0.25)
-    revolve(m, tyre, (x, y, z), axis, N, tuv)
-    # rim: rim edge -> dish -> hub, on both sides
-    for sgn in (1, -1):
-        disc = [(rr, sgn * w * 0.42), (rr * 0.96, sgn * w * 0.30), (rr * 0.55, sgn * w * 0.18), (rr * 0.30, sgn * w * 0.22), (0.0, sgn * w * 0.22)]
-        if sgn < 0: disc = disc[::-1]
-        revolve(m, disc, (x, y, z), axis, N, lambda f, i, k: P(rim, 0.2 + 0.6 * f, 0.4 + 0.1 * (i % 2)))
-        hp = [(rr * 0.22, sgn * w * 0.22), (rr * 0.22, sgn * w * 0.34), (rr * 0.12, sgn * w * 0.40), (0.0, sgn * w * 0.40)]
-        if sgn < 0: hp = hp[::-1]
-        revolve(m, hp, (x, y, z), axis, 10, lambda f, i, k: P(hub, 0.5, 0.4))
-        for k in range(5):                                   # wheel nuts
-            t = 2 * math.pi * k / 5; a = sgn * w * 0.24; rn = rr * 0.38
-            c0 = (x + a, y + rn * math.cos(t), z + rn * math.sin(t)) if axis == 'x' else (x + rn * math.cos(t), y + a, z + rn * math.sin(t))
-            c1 = (c0[0] + sgn * 0.02, c0[1], c0[2]) if axis == 'x' else (c0[0], c0[1] + sgn * 0.02, c0[2])
-            m.bar(c0, c1, 0.018 * (r / 0.3), P('galv', 0.5, 0.4))
+def textures(K):
+    for k, r in (('drum', 1.75), ('yellow', 1.7), ('elbox', 1.75)): K.paint(k, YEL, r, .05, 95, 0, .16); K.cut(K.rgb, k)[:] *= (1 + K.n(k, 60) * .025)[..., None]
+    K.lines('drum', us=(.075, .30, .67), w=2, dark=.74, depth=1.2, rivets=22); x, y, w, h = REG['drum']; g = (np.arange(h) / h); K.blend('drum', (np.exp(-((g - .5) / .10) ** 2) * .28)[:, None] * np.ones((1, w)) * (1 + K.n('drum', 20) * .2), DUST * .8)   # бруд знизу барабана
+    K.blend('drum', np.clip(np.exp(-((np.arange(w) / w - .52) / .07) ** 2)[None] * (np.exp(-(np.minimum(g, 1 - g) / .13) ** 2)[:, None]) * (.45 + K.n('drum', 16) * .15), 0, .5), (60, 54, 46))                                                         # кіптява біля газовідводів
+    def el(d, w, h):
+        d.rectangle([14, 14, w - 15, h - 15], outline=(150, 118, 16), width=3); d.ellipse([w / 2 - 9, 60, w / 2 + 9, 78], fill=(70, 70, 68)); T = [(w / 2, 112), (w / 2 - 50, 196), (w / 2 + 50, 196)]; d.line(T + T[:2], fill=(24, 24, 22), width=5)
+        d.polygon([(w / 2 + 8, 128), (w / 2 - 12, 162), (w / 2 - 1, 162), (w / 2 - 9, 188), (w / 2 + 13, 152), (w / 2 + 2, 152)], fill=(24, 24, 22))
+    K.draw('elbox', el); K.paint('front', (176, 180, 182), 1.7, .08, 120, 150, .15); K.paint('side', (166, 170, 172), 1.6, .08, 110, 150)
+    s = K.cut(K.rgb, 'front'); yy, xx = np.mgrid[0:400, 0:400]; R = np.hypot(xx - 200, yy - 200); s[:] *= (1 - .25 * np.clip(1 - np.abs(R - 188) / 3, 0, 1))[..., None]
+    for a in np.arange(16) * math.pi / 8: K.dot(int(200 + 180 * math.cos(a)) + 1010, int(200 + 180 * math.sin(a)))
+    K.paint('rim', YEL, 1.55, .12, 90, 0); K.blend('rim', np.clip((np.hypot(*np.mgrid[-200:200, -200:200]) - 165) / 40 + K.n('rim', 14) * .15, 0, .5), (92, 82, 62))
+    K.fill('tyre', (38, 38, 38), 45, 0, .06, .06); u = np.arange(210) / 210; K.cut(K.rel, 'tyre')[:] -= (np.clip(1 - np.abs(np.stack([u - c for c in (.36, .45, .55, .64)])).min(0) * 210 / 3, 0, 1) * 3)[None]; K.cut(K.rgb, 'tyre')[:] *= (1 - .4 * np.clip(1 - np.abs(np.stack([u - c for c in (.36, .45, .55, .64)])).min(0) * 210 / 3, 0, 1))[None, :, None]
+    K.blend('tyre', np.clip(np.exp(-((u - .5) / .16) ** 2)[None] * .45 + K.n('tyre', 14) * .12, 0, .6), (104, 98, 84)); K.fill('rubber', (36, 36, 36), 40, 0, .06, .06); K.blend('rubber', np.clip(K.n('rubber', 12) * .2 + .15, 0, .4), DUST)
+    K.fill('tread', (138, 141, 143), 100, 140, .05, .04); K.fill('deck', (140, 143, 145), 100, 140, .05, .05)                                                                                                                                                          # лист «квінтет»: п'ятірки паралельних рисок
+    for k in ('tread', 'deck'):
+        _, _, w, h = REG[k]; yy, xx = np.mgrid[0:h, 0:w]; c = 26; f = ((xx // c + yy // c) % 2).astype(bool); a, b = xx % c - c / 2, yy % c - c / 2; p, q = np.where(f, a, b), np.where(f, b, a); r = (np.abs(p) < 10) & (np.abs((q + 12.5) % 5 - 2.5) < 1.1) & (np.abs(q) < 12); K.cut(K.rel, k)[:] += r * 2.2; K.cut(K.rgb, k)[:] *= np.where(r, 1.13, .95)[..., None]; K.blend(k, np.clip(K.n(k, 18) * .22 + .12, 0, .5) * ~r, (92, 86, 74))
+    K.fill('label', (30, 30, 30), 60); K.draw('label', lambda d, w, h: [d.rectangle([4, 4, w - 5, h - 5], outline=(190, 190, 186), width=2)] + [d.line([(18, 26 + 9 * i), (w - 18 - 20 * (i % 2), 26 + 9 * i)], fill=(150, 150, 148), width=2) for i in range(3)] + [d.rectangle([90, 9, 210, 18], fill=(196, 196, 192))])
+    K.fill('mesh', (150, 30, 26), 60); yy, xx = np.mgrid[-100:100, -100:100]; R = np.hypot(xx, yy); T = np.arctan2(yy, xx); hole = (np.abs((T * 24 / (2 * math.pi)) % 1 - .5) < .33) & ((R % 16) > 4) & (R > 14) & (R < 94); K.blend('mesh', hole * .85, (22, 18, 18)); K.cut(K.rel, 'mesh')[:] -= hole * 2
+    K.fill('gauge', (226, 226, 220), 160); K.draw('gauge', lambda d, w, h: [d.ellipse([3, 3, w - 4, h - 4], outline=(30, 30, 30), width=5)] + [d.line([(50 + 34 * math.cos(a), 50 + 34 * math.sin(a)), (50 + 41 * math.cos(a), 50 + 41 * math.sin(a))], fill=(20, 20, 20), width=2) for a in np.linspace(2.4, 7.0, 11)] + [d.line([(50, 50), (26, 34)], fill=(20, 20, 20), width=3)])
+    K.paint('red', (150, 44, 28), 1.5, .1, 50); K.fill('glass', (34, 40, 42), 230)
+    K.paint('black', (34, 35, 36), 1.75, .10, 75, 0, .1); K.paint('alu', (150, 153, 155), 9, .10, 95, 140); K.paint('silver', (172, 176, 178), 1.8, .08, 115, 150); K.paint('blue', (32, 62, 116), 1.8, .1, 80); K.paint('steel', (124, 126, 126), 1.4, .12, 100, 110); K.fill('cable', (40, 40, 42), 40, 0, .05, .05)
 
-def castor(m, x, y, z_top, r, w, rim='black'):
-    """swivel castor: fork + small wheel (axle along x)"""
-    zc = r
-    m.bar((x, y, z_top), (x, y, zc + r + 0.03), 0.035, P('black', 0.5, 0.4))
-    for sx in (-1, 1):
-        m.bar((x + sx * (w / 2 + 0.015), y, zc + r + 0.03), (x + sx * (w / 2 + 0.015), y - 0.03, zc), 0.02, P('black', 0.5, 0.3))
-    m.bar((x - w / 2 - 0.02, y, zc + r + 0.03), (x + w / 2 + 0.02, y, zc + r + 0.03), 0.025, P('black', 0.5, 0.4))
-    wheel(m, x, y - 0.03, zc, r, w, 'x', N=16, rim=rim, hub='galv')
 
-def an2_service_ladder():
-    """platform top 2.4 m (reaches the upper cowling/engine of the An-2), 1.2 x 0.9 m platform with rails on three sides,
-    9 chequer-plate steps, 4 castors, stabiliser jacks. Platform faces +y."""
-    m = Mesh(); g, y_, st = PF('grey'), PF('yellow'), PF('stripe')
-    H, PW, PD, L = 2.4, 1.2, 0.9, 2.6           # height, platform width/depth, base length
-    py0, py1 = 0.0, PD                           # platform spans y 0..0.9, stairs go back to -1.7
-    # main frame posts under the platform
-    for x in (-PW / 2, PW / 2):
-        for y in (py0, py1):
-            m.bar((x, y, 0.25), (x, y, H), 0.06, g)
-        # stair stringers
-        m.bar((x, -1.7, 0.25), (x, py0, H), 0.07, g, h=0.16)
-        m.bar((x, -1.7, 0.25), (x, py1, 0.25), 0.07, g, h=0.10)          # base rail
-        m.bar((x, -1.0, 0.25), (x, -1.0, 1.15), 0.05, g)
-        m.bar((x, py0, 0.25), (x, py1, H - 0.05), 0.04, g)                  # diagonal
-    for y in (py1, -1.7):
-        m.bar((-PW / 2, y, 0.25), (PW / 2, y, 0.25), 0.07, g, h=0.10)
-    m.bar((-PW / 2, py1, 1.3), (PW / 2, py1, 1.3), 0.05, g)
-    # platform deck with yellow-black kick edge
-    m.box(-PW / 2 - 0.03, PW / 2 + 0.03, py0 - 0.03, py1 + 0.03, H - 0.05, H,
-          lambda f, p: tread(p[0] + 0.6, p[1]) if f == 't' else st(H, (p[0] + p[1]) * 0.5 % 1))
-    # steps
-    n = 9
-    for k in range(n):
-        t = (k + 1) / (n + 1); z = 0.25 + (H - 0.25) * t; y = -1.7 + 1.7 * t
-        m.box(-PW / 2 + 0.04, PW / 2 - 0.04, y - 0.13, y + 0.09, z - 0.035, z,
-              lambda f, p: tread(p[0], p[1]) if f == 't' else y_(z, 0.5))
-    # handrails (yellow): both sides of stairs + platform sides and front (front at 1.0 m, open to the engine side? no: front rail low)
-    RH = 1.0
-    for x in (-PW / 2, PW / 2):
-        m.bar((x, -1.7, 0.25 + RH), (x, py0, H + RH), 0.045, y_)
-        m.bar((x, -1.7, 0.25), (x, -1.7, 0.25 + RH), 0.045, y_)
-        m.bar((x, py0, H), (x, py0, H + RH), 0.045, y_)
-        m.bar((x, py1, H), (x, py1, H + RH), 0.045, y_)
-        m.bar((x, py0, H + RH), (x, py1, H + RH), 0.045, y_)
-        m.bar((x, py0, H + RH / 2), (x, py1, H + RH / 2), 0.035, y_)
-        m.bar((x, -1.7, 0.25 + RH / 2), (x, py0, H + RH / 2), 0.035, y_)
-    m.bar((-PW / 2, py1, H + 0.5), (PW / 2, py1, H + 0.5), 0.035, y_)        # low front rail (lean over the cowling)
-    # castors + stabiliser jacks
-    for x in (-PW / 2, PW / 2):
-        for y in (-1.6, py1 - 0.1):
-            castor(m, x, y, 0.25, 0.08, 0.045, rim='galv')
-        jy = py1 + 0.25
-        m.bar((x, py1, 0.3), (x, jy, 0.3), 0.04, g)
-        m.bar((x, jy, 0.3), (x, jy, 0.02), 0.03, PF('galv'))
-        m.box(x - 0.07, x + 0.07, jy - 0.07, jy + 0.07, 0.0, 0.02, lambda f, p: P('galv', 0.5, 0.1))
-    # tow handle at the stair end
-    m.bar((-0.3, -1.7, 0.3), (0, -2.4, 0.45), 0.035, g); m.bar((0.3, -1.7, 0.3), (0, -2.4, 0.45), 0.035, g)
-    m.bar((-0.15, -2.4, 0.45), (0.15, -2.4, 0.45), 0.035, y_)
-    return m
+# ---------------------------------------------------------------- спільне
+X_, Y_ = (1, 0, 0), (0, 1, 0)
 
-def an2_towbar():
-    """An-2 tow bar: ~3.2 m tube, fork for the tail/main gear, towing eye, two small wheels; lies on the ground along +y"""
-    m = Mesh(); y_ = PF('yellow')
-    m.bar((0, -1.6, 0.18), (0, 1.3, 0.18), 0.07, y_)
-    m.bar((0, 1.3, 0.18), (-0.25, 1.65, 0.16), 0.05, y_); m.bar((0, 1.3, 0.18), (0.25, 1.65, 0.16), 0.05, y_)   # fork
-    for x in (-0.25, 0.25):
-        m.bar((x, 1.65, 0.16), (x, 1.78, 0.16), 0.04, PF('galv'))
-    m.bar((-0.18, -1.6, 0.18), (0.18, -1.6, 0.18), 0.05, y_)          # towing eye (square ring)
-    m.bar((-0.18, -1.85, 0.18), (0.18, -1.85, 0.18), 0.05, y_)
-    m.bar((-0.18, -1.6, 0.18), (-0.18, -1.85, 0.18), 0.05, y_); m.bar((0.18, -1.6, 0.18), (0.18, -1.85, 0.18), 0.05, y_)
-    m.bar((-0.3, 0.6, 0.12), (0.3, 0.6, 0.12), 0.04, PF('galv'))
-    for x in (-0.32, 0.32):
-        wheel(m, x, 0.6, 0.12, 0.12, 0.06, 'x', N=16, rim='yellow')
-    return m
 
-def fire_ext_cart():
-    """wheeled foam extinguisher (~100 l): red cylinder in a tubular frame, two wheels, hose reel, handle"""
-    m = Mesh(); r = PF('red'); bk = PF('black')
-    m.cyl(0, 0, 0.32, 1.15, 0.24, lambda u, v: P('red', u, 0.32 + 0.83 * v), lambda u, v: P('red', 0.5, 1.2), N=16)
-    m.cyl(0, 0, 1.15, 1.22, 0.24, lambda u, v: P('red', u, 1.2), lambda u, v: P('red', 0.5, 1.2), N=16, r1=0.12)
-    m.cyl(0, 0, 1.22, 1.32, 0.06, lambda u, v: P('galv', u, 1.3), lambda u, v: P('galv', 0.5, 1.3), N=8)
-    for x in (-0.3, 0.3):
-        m.bar((x, 0, 0.3), (x, -0.25, 1.3), 0.035, PF('red'))
-        m.bar((x, 0, 0.3), (x, 0.15, 0.05), 0.035, PF('red'))
-    m.bar((-0.3, -0.25, 1.3), (0.3, -0.25, 1.3), 0.035, PF('black'))
-    m.bar((-0.36, 0, 0.3), (0.36, 0, 0.3), 0.04, PF('galv'))
-    for x in (-0.38, 0.38):
-        wheel(m, x, 0, 0.3, 0.3, 0.08, 'x', N=16)
-    # hose coiled on the side + nozzle
-    for k in range(3):
-        m.cyl(0.0, 0.0, 0.62 + k * 0.05, 0.66 + k * 0.05, 0.27, lambda u, v: P('black', u, 0.6), None, N=16, caps=False)
-    m.bar((0.2, 0.18, 0.7), (0.32, 0.35, 0.5), 0.04, bk)
-    return m
+def disc(m, c, n, r, reg, k=28, e=None):
+    """плаский круг із текстурою згори (не полярною)"""
+    n = np.asarray(n, float); c = np.asarray(c, float); a = np.cross((0, 0, 1.) if abs(n[2]) < .9 else (1., 0, 0), n); a /= np.linalg.norm(a); b = np.cross(n, a); k = 10 if Z.LOW else k; q = [2 * math.pi * i / k for i in range(k)]
+    face(m, [c + (a * math.cos(t) + b * math.sin(t)) * r for t in q], n, [Z.uv(reg, .5 + .49 * math.cos(t), .5 + .49 * math.sin(t)) for t in q])
 
-def engine_heater_cart():
-    """МП-85 engine pre-heater, after photos (nazemka.ru): horizontal yellow heater drum (d 0.70, L 1.23 m) with two black
-    straps and a silver fan cap at the front, rectangular fuel tank with two fillers over the rear, blue motor + flywheel and
-    coiled black leads at the rear, exhaust stub on top, electrical box on the side, tubular frame, two big wheels at the rear,
-    swivel castor at the front with the tow handle folded up. Front = +y."""
-    m = Mesh(); yl, bk, gv = PF('yellow'), PF('black'), PF('galv')
-    zc, R, y0, y1 = 0.83, 0.35, -0.45, 0.78            # drum axis height, radius, rear/front end
-    # drum (axis along y)
-    drum = [(0.0, y0), (R * 0.9, y0), (R, y0 + 0.03), (R, y1 - 0.03), (R * 0.97, y1)]
-    revolve(m, drum, (0, 0, zc), 'y', 24, lambda f, i, k: P('yellow', (k + f) / 24, zc - R + 2 * R * (0.5 + 0.5 * math.sin(2 * math.pi * (k + f) / 24))))
-    cap = [(R * 0.97, y1), (R * 0.95, y1 + 0.06), (R * 0.75, y1 + 0.11), (R * 0.3, y1 + 0.14), (0.0, y1 + 0.145)]
-    revolve(m, cap, (0, 0, zc), 'y', 24, lambda f, i, k: P('galv', f, 1.0))
-    for ys in (0.12, 0.62):                              # straps
-        revolve(m, [(R + 0.012, ys - 0.03), (R + 0.012, ys + 0.03)], (0, 0, zc), 'y', 24, lambda f, i, k: P('black', f, 0.8))
-    # frame: two longitudinal rails + cross members at 0.6 m
-    for x in (-0.3, 0.3):
-        m.bar((x, -0.95, 0.6), (x, 1.0, 0.6), 0.04, bk)
-        m.bar((x, -0.2, 0.6), (x * 0.6, -0.2, zc - R + 0.02), 0.035, bk)
-        m.bar((x, 0.55, 0.6), (x * 0.6, 0.55, zc - R + 0.02), 0.035, bk)
-    for y in (-0.95, -0.2, 0.55, 1.0):
-        m.bar((-0.3, y, 0.6), (0.3, y, 0.6), 0.04, bk)
-    # rear axle + big wheels (d 0.70)
-    m.bar((-0.52, -0.62, 0.35), (0.52, -0.62, 0.35), 0.05, bk)
-    for x in (-0.3, 0.3):
-        m.bar((x, -0.62, 0.35), (x, -0.62, 0.6), 0.04, bk)
-    for x in (-0.6, 0.6):
-        wheel(m, x, -0.62, 0.35, 0.35, 0.15, 'x', N=24, rim='yellow')
-    # front swivel castor + tow handle folded up
-    castor(m, 0.0, 0.95, 0.6, 0.12, 0.07)
-    m.bar((0.0, 1.0, 0.6), (0.05, 1.05, 1.2), 0.03, bk); m.bar((0.05, 1.05, 1.2), (0.0, 0.98, 1.62), 0.03, bk)
-    m.bar((-0.1, 0.96, 1.62), (0.1, 0.96, 1.62), 0.03, bk); m.bar((-0.1, 0.96, 1.62), (-0.08, 0.98, 1.52), 0.03, bk)
-    m.bar((0.1, 0.96, 1.62), (0.08, 0.98, 1.52), 0.03, bk)
-    # fuel tank on supports over the rear + two fillers
-    m.box(-0.26, 0.26, -0.82, -0.26, 1.06, 1.35, lambda f, p: P('yellow', (p[0] + p[1]) * 0.6 % 1, p[2]))
-    for x in (-0.2, 0.2):
-        m.bar((x, -0.75, 0.6), (x, -0.75, 1.06), 0.03, bk); m.bar((x, -0.33, zc + R - 0.02), (x, -0.33, 1.06), 0.03, bk)
-    for yf in (-0.75, -0.33):
-        m.cyl(0.0, yf, 1.35, 1.41, 0.05, lambda u, v: P('yellow', u, 1.4), lambda u, v: P('yellow', 0.5, 1.4), N=10)
-    # blower motor (blue) + flywheel + coiled leads at the rear
-    m.cyl(0.0, -0.55, 0.6, 0.6, 0.0, lambda u, v: P('blue', u, 0.7), None, N=4, caps=False)
-    revolve(m, [(0.0, -0.75), (0.13, -0.75), (0.15, -0.72), (0.15, -0.52), (0.13, -0.49), (0.0, -0.49)], (0, 0, 0.78), 'y', 16,
-            lambda f, i, k: P('blue', f, 0.75))
-    revolve(m, [(0.0, -0.86), (0.17, -0.86), (0.17, -0.80), (0.0, -0.80)], (0, 0, 0.78), 'y', 16, lambda f, i, k: P('black', f, 0.8))
-    for k in range(4):
-        revolve(m, [(0.16, -0.95 + 0.0), (0.16, -0.95 + 0.001)], (0.0, 0.0, 0.0), 'y', 3, lambda f, i, k: P('black', 0.5, 0.5)) if False else None
-        m.cyl(-0.22, -0.93, 0.48 + k * 0.04, 0.51 + k * 0.04, 0.14, lambda u, v: P('black', u, 0.5), None, N=12, caps=False)
-    # exhaust stub with plate on top, electrical box on the side
-    m.box(-0.1, 0.1, 0.18, 0.36, zc + R - 0.01, zc + R + 0.02, lambda f, p: P('white', 0.5, 1.2))
-    m.cyl(0.0, 0.27, zc + R, zc + R + 0.22, 0.055, lambda u, v: P('galv', u, 1.3), lambda u, v: P('black', 0.5, 1.4), N=12)
-    m.box(0.30, 0.42, -0.15, 0.30, 0.48, 0.86, lambda f, p: P('yellow', (p[1] + 0.2) * 1.5 % 1, p[2]))
-    m.box(0.42, 0.425, 0.0, 0.12, 0.66, 0.76, lambda f, p: P('black', 0.5, 0.7))       # warning plate
-    return m
+
+def bolt(m, p, ax, r=.009, reg='steel'): turn(m, [(r, 0), (r, r * .7), (r * .8, r * .8), (0, r * .82)], reg, p, ax, 6 if not Z.LOW else 4, 25)
+
+
+def tyre(m, x, y, z, r, rr, w, n=48):
+    """гладка шина з боковиною; профіль r-a, вісь уздовж x"""
+    h = w / 2; P = [(rr, -h * .62), (rr + .012, -h * .74), (rr + (r - rr) * .40, -h * .98), (rr + (r - rr) * .62, -h), (rr + (r - rr) * .84, -h * .88), (r - .008, -h * .60), (r, -h * .25), (r, h * .25), (r - .008, h * .60), (rr + (r - rr) * .84, h * .88), (rr + (r - rr) * .62, h), (rr + (r - rr) * .40, h * .98), (rr + .012, h * .74), (rr, h * .62)]
+    turn(m, P, 'tyre', (x, y, z), X_, n, 50)
+
+
+def big_wheel(m, s):
+    x, y, z = s * .485, -.45, .37; tyre(m, x, y, z, .37, .245, .165)
+    prof = [(.245, .055), (.238, .060), (.232, .050), (.222, .012), (.205, .006), (.125, .010), (.115, .030), (.085, .034)]                                                     # штампований диск із закраїною
+    for d in (s, -s): turn(m, prof, 'yellow', (x, y, z), (d, 0, 0), 40, 28)
+    turn(m, [(.082, .034), (.082, .044), (.040, .045), (.040, .075), (.034, .086), (0, .088)], 'black', (x, y, z), (s, 0, 0), 28, 28)
+    if Z.LOW: return
+    for i in range(8): a = math.pi / 4 * i + .2; bolt(m, (x + s * .008, y + .185 * math.cos(a), z + .185 * math.sin(a)), (s, 0, 0), .009)
+    for i in range(4): a = math.pi / 2 * i + .78; bolt(m, (x + s * .044, y + .060 * math.cos(a), z + .060 * math.sin(a)), (s, 0, 0), .010)
+
+
+def castor(m, x, y, r, w, top, hub='yellow', trail=.05, ang=0., reg='black'):
+    """поворотне колесо: вилка з двох щік, вісь із гайкою, п'ята; ang - поворот, радіани"""
+    t = Mesh(); tyre(t, 0, -trail, r, r, r * .52, w, 32); q = r * .52
+    for s in (-1, 1): turn(t, [(q, w * .30), (q * .92, w * .32), (q * .80, w * .10), (q * .42, w * .12), (q * .36, w * .36), (0, w * .37)], hub, (0, -trail, r), (s, 0, 0), 24, 28)
+    g = w / 2 + .012; z1 = 2 * r + .02
+    for s in (-1, 1):                                                                                                                                                                                      # щока - трапеція з листа
+        for d in (0, 1):
+            xx = s * (g + d * .005); P = [(xx, -trail - .022, r - .02), (xx, -trail + .022, r - .02), (xx, .045, z1), (xx, -.045, z1)]; face(t, P, (s if d else -s, 0, 0), [Z.uv(reg, u, v) for u, v in ((.1, .2), (.1, .5), (.14, .8), (.14, .1))])
+        if not Z.LOW: turn(t, [(.014, 0), (.014, .010), (.008, .011), (.008, .018), (0, .019)], 'steel', (s * (g + .005), -trail, r), (s, 0, 0), 6, 25)
+    box(t, -g - .005, g + .005, -.045, .045, z1, z1 + .008, reg, .003); turn(t, [(.032, z1 + .008), (.032, z1 + .024), (.022, z1 + .025), (.022, top)], reg, n=20); m.tris += moved(t, x, y, 0, ang).tris
+
+
+# ---------------------------------------------------------------- МП-85
+ZC, R = .71, .35
+Q = lambda a, y, r=R: (r * math.sin(a), y, ZC + r * math.cos(a))                                                                                                                                         # точка на кожусі, a від верху до +x
+
+
+def patch(m, a0, a1, y0, y1, reg, h=.004, n=6):
+    """латка з листа, зігнута по кожуху"""
+    n = 2 if Z.LOW else n
+    for i in range(n):
+        a, b = a0 + (a1 - a0) * i / n, a0 + (a1 - a0) * (i + 1) / n; P = [Q(a, y0, R + h), Q(a, y1, R + h), Q(b, y1, R + h), Q(b, y0, R + h)]; c = (a + b) / 2; face(m, P, (math.sin(c), 0, math.cos(c)), [Z.uv(reg, *u) for u in ((0, 1 - i / n), (1, 1 - i / n), (1, 1 - (i + 1) / n), (0, 1 - (i + 1) / n))])
+        if not Z.LOW:
+            for y, s in ((y0, -1), (y1, 1)): face(m, [Q(a, y, R), Q(b, y, R), Q(b, y, R + h), Q(a, y, R + h)], (0, s, 0), [Z.uv(reg, .02, .5)] * 4)
+
+
+def strip(m, P, y0, y1, t, reg):
+    """гнута штаба вздовж ламаної (x, z), шириною y0..y1 і завтовшки 2t, зі спільними кутами на згинах"""
+    P = [np.array(p, float) for p in P]; N = [np.array((b - a)[::-1]) * (1, -1) / np.linalg.norm(b - a) for a, b in zip(P, P[1:])]; V = [N[0]] + [(a + b) / (1 + a @ b) for a, b in zip(N, N[1:])] + [N[-1]]; A, B = [p + v * t for p, v in zip(P, V)], [p - v * t for p, v in zip(P, V)]; e = lambda q, y: (q[0], y, q[1]); u = Z.uv(reg, .3, .5), Z.uv(reg, .32, .5), Z.uv(reg, .32, .8), Z.uv(reg, .3, .8)
+    for i, n in enumerate(N):
+        for S, d in ((A, 1), (B, -1)): face(m, [e(S[i], y0), e(S[i], y1), e(S[i + 1], y1), e(S[i + 1], y0)], (n[0] * d, 0, n[1] * d), list(u))
+        for y, d in ((y0, -1), (y1, 1)): face(m, [e(A[i], y), e(A[i + 1], y), e(B[i + 1], y), e(B[i], y)], (0, d, 0), list(u))
+    d = P[-1] - P[-2]; face(m, [e(A[-1], y0), e(A[-1], y1), e(B[-1], y1), e(B[-1], y0)], (d[0], 0, d[1]) / np.linalg.norm(d), list(u))
+
+
+def heater(m):
+    turn(m, [(R - .012, -.34), (R, -.335), (R, .865), (R - .004, .87)], 'drum', (0, 0, ZC), Y_, 56, 35); turn(m, [(0, -.325), (R - .06, -.325)], 'black', (0, 0, ZC), Y_, 40); turn(m, [(R - .06, -.33), (R - .012, -.34)], 'red', (0, 0, ZC), Y_, 40)
+    turn(m, [(R + .003, .865), (R + .003, .885), (R - .025, .925), (R - .030, .935)], 'silver', (0, 0, ZC), Y_, 56, 25); disc(m, (0, .935, ZC), Y_, R - .030, 'front', 48)                                 # переднє днище з двома виходами під рукави
+    for s in (-1, 1): turn(m, [(.150, .935), (.150, .985), (.156, .986), (.156, .994), (.140, .998), (0, 1.004)], 'silver', (s * .160, 0, ZC), Y_, 36, 25)
+    if not Z.LOW:
+        for s in (-1, 1): pipe(m, [(s * .16 - .05, .990, ZC + .06), (s * .16 - .05, 1.02, ZC + .06), (s * .16 + .05, 1.02, ZC + .06), (s * .16 + .05, .990, ZC + .06)], .005, 'steel', 8, .01)
+        for i in range(12): a = i * math.pi / 6; bolt(m, Q(a, .930, R - .045), Y_, .007)
+    for y in (.315, .82):                                                                                                                                                                                 # хомути й касети для рукавів
+        turn(m, [(R, y), (R + .006, y), (R + .006, y + .06), (R, y + .06)], 'black', (0, 0, ZC), Y_, 56)
+        for s in (-1, 1):
+            a = Q(s * .86, 0, R + .008); P = [a, (s * .305, 0, 1.01), (s * .285, 0, 1.085)]
+            strip(m, [(p[0], p[2]) for p in P], y + .001, y + .059, .004, 'black')
+            if not Z.LOW: [bolt(m, Q(s * 1.05, y + d, R + .006), Q(s * 1.05, 0, 1.) - np.array((0, 0, ZC)), .007) for d in (.015, .045)]
+    for s in (-1, 1):                                                                                                                                                                                     # газовідводи з ковпачком на клямці
+        patch(m, s * .50, s * .98, .10, .27, 'side'); x = s * .235; turn(m, [(.054, .88), (.054, 1.07), (.058, 1.071), (.058, 1.10), (.050, 1.104), (0, 1.108)], 'silver', (x, .185, 0), n=28)
+        if not Z.LOW: [bolt(m, Q(s * a, y, R + .004), Q(a * s, 0, 1.) - np.array((0, 0, ZC)), .006, 'steel') for a in (.54, .94) for y in (.115, .255)]; pipe(m, [(x + s * .05, .185, 1.04), (x + s * .068, .185, 1.06), (x + s * .06, .185, 1.112), (x, .185, 1.116)], .004, 'steel', 6, .01)
+    box(m, -.045, .045, -.135, -.045, ZC + R - .01, 1.10, 'yellow', .02); turn(m, [(.045, 0), (.045, .012), (.038, .014)], 'black', (-.045, -.09, 1.095), (-1, 0, 0), 24); disc(m, (-.0585, -.09, 1.095), (-1, 0, 0), .039, 'gauge')           # термометр
+    patch(m, -.60, -.52, -.13, .09, 'label', .003, 2); patch(m, -1.55 - .24, -1.55 + .24, -.085, .085, 'side', .006); turn(m, [(.050, 0), (.050, .02), (.040, .024), (.038, .014)], 'steel', (-R - .004, 0, ZC + .008), (-1, 0, 0), 28); disc(m, (-R - .018, 0, ZC + .008), (-1, 0, 0), .039, 'glass')
+    if not Z.LOW: [bolt(m, Q(-1.55 + a, y, R + .006), Q(-1.55 + a, 0, 1.) - np.array((0, 0, ZC)), .007) for a in (-.19, .19) for y in (-.07, .07)]
+    patch(m, -1.14, -.80, -.30, -.16, 'side')
+    pipe(m, [(-.22, -.62, .93), (-.30, -.50, .95), (-.335, -.36, .92), (-.335, -.02, .915), (-.385, .10, .82), (-.385, .115, .50), (-.30, .10, .42)], .007, 'steel', 10, .05)                                                    # паливна трубка, кран і маховички
+    box(m, -.36, -.31, -.255, -.205, .885, .945, 'steel', .008); turn(m, [(.016, -.05), (.016, .05)], 'steel', (-.335, -.23, .915), Y_, 6)
+    for p, ax in (((-.345, -.225, .945), (-.25, .1, .96)), ((-.36, -.33, .925), (-.8, 0, .6))):
+        turn(m, [(.006, 0), (.006, .045), (.012, .046)], 'steel', p, ax / np.linalg.norm(ax), 10); turn(m, [(.012, .045), (.027, .047), (.030, .053), (.027, .060), (0, .063)], 'black', p, ax / np.linalg.norm(ax), 20, 50)
+    # вентилятор, двигун, повітропровід до пальника
+    turn(m, [(.10, -.715), (.172, -.715), (.180, -.707), (.180, -.60), (.172, -.592), (0, -.592)], 'black', (0, 0, ZC), Y_, 44, 28); turn(m, [(.10, -.715), (.10, -.728), (.092, -.730), (.088, -.716)], 'black', (0, 0, ZC), Y_, 36); disc(m, (0, -.717, ZC), (0, -1, 0), .09, 'mesh', 36)
+    box(m, .06, .178, -.705, -.605, .40, ZC, 'black', .006); pipe(m, [(.12, -.655, .42), (.12, -.655, .33), (.10, -.30, .33), (.08, .02, .33)], .045, 'black', 16, .06); box(m, -.10, .14, -.02, .20, .285, ZC - R + .05, 'black', .02)
+    fins = [(.040, -.592), (.040, -.575), (.088, -.574), (.095, -.565)] + sum([[(.095, y), (.095, y + .006), (.083, y + .0065), (.083, y + .0135)] for y in np.arange(-.56, -.42, .014)], []) + [(.095, -.42), (.095, -.38), (.085, -.372), (0, -.37)]
+    turn(m, fins if not Z.LOW else [(.09, -.59), (.09, -.37)], 'blue', (0, 0, ZC), Y_, 32, 25); box(m, .06, .125, -.50, -.41, ZC - .05, ZC + .05, 'black', .008); box(m, -.11, .11, -.55, -.42, .56, .62, 'black', .005)
+    for s in (-1, 1): box(m, s * .10 - .015, s * .10 + .015, -.80, -.36, .47, .50, 'black', .003); m.bar((s * .10, -.48, .49), (s * .10, -.48, .58), .03, Z.uv('black', .4, .4))
+    # рама: два яруси труб, стійки, задня дуга
+    pipe(m, [(-.36, -.86, .48), (-.36, .99, .48), (.36, .99, .48), (.36, -.86, .48)], .017, 'black', 14, .06); pipe(m, [(-.36, -.10, .29), (-.36, .74, .29), (-.30, .96, .38), (.30, .96, .38), (.36, .74, .29), (.36, -.10, .29)], .016, 'black', 14, .05)
+    for s in (-1, 1):
+        for y in (-.10, .25, .75): box(m, s * .36 - .005, s * .36 + .005, y - .021, y + .021, .29, .48, 'black', .002)
+        pipe(m, [(s * .36, -.71, .47), (s * .36, -.86, .47), (s * .36, -.86, .985), (s * .36, -.66, .985)], .015, 'black', 14, .07); pipe(m, [(s * .36, -.86, .50), (s * .36, -.88, .36), (s * .28, -.80, .31), (s * .20, -.50, .37)], .015, 'black', 12, .06)
+        for y in (-.02, .56): box(m, s * .36 - .02 * s, s * .30, y - .02, y + .02, .46, .50, 'black', .003)
+        pipe(m, [(s * .24, -.86, .40), (s * .24, -1.02, .40), (s * .24, -1.055, .66)], .011, 'black', 12, .04)                                                                                                     # гаки кабелю
+    for y, z in ((-.86, .985), (-.67, .985), (-.86, .48), (.52, .47), (.02, .47)): pipe(m, [(-.36, y, z), (.36, y, z)], .014, 'black', 12)
+    pipe(m, [(-.44, -.45, .37), (.44, -.45, .37)], .026, 'steel', 16); [box(m, s * .33 - .03, s * .33 + .03, -.48, -.42, .37, .48, 'black', .004) for s in (-1, 1)]
+    for s in (-1, 1): big_wheel(m, s)
+    castor(m, 0, .97, .13, .075, .40, 'green_', .045)
+    pipe(m, [(0, 1.045, .44), (0, .935, 1.07), (0, .835, 1.49)], .013, 'black', 14, .02); O = [(.052 * math.sin(a), .835 - .017 * (1 - math.cos(a)) * 1.0, 1.49 + .075 * (1 - math.cos(a))) for a in np.linspace(0, 2 * math.pi, 17)]; pipe(m, O, .011, 'black', 10, .005); box(m, -.03, .03, 1.0, 1.06, .40, .49, 'black', .006)          # ручка з петлею
+    # бак
+    a, b, z0, z1 = .33, .075, 1.0, 1.272; y0, y1 = -.865, -.285; S = [(a - b + b * math.cos(t), z1 - b + b * math.sin(t)) for t in np.linspace(0, math.pi / 2, 7)]; S += [(-x, z) for x, z in S[::-1]] + [(-x, z0 + z1 - z) for x, z in S] + [(x, z0 + z1 - z) for x, z in S[::-1]]; c = np.array([0, (z0 + z1) / 2]); S = S if not Z.LOW else S[::3]
+    for i in range(len(S)):
+        p, q = S[i], S[(i + 1) % len(S)]; n = np.array([q[1] - p[1], 0, -(q[0] - p[0])]); L = np.linalg.norm(n)
+        if L < 1e-5: continue
+        e = lambda w: Z.uv('yellow', .2 + .15 * w, abs((i / len(S) * 4) % 2 - 1)); m_ = lambda pt: (lambda v: np.array((v[0], 0, v[1])) / (np.linalg.norm(v) + 1e-9))(np.sign(np.array(pt) - (0, c[1])) * np.maximum(np.abs(np.array(pt) - (0, c[1])) - (a - b, (z1 - z0) / 2 - b), 0)) if L < .05 else n / L * (1 if np.dot((p[0] + q[0], 0, p[1] + q[1] - 2 * c[1]), n) > 0 else -1)
+        Z.add_tri(m, [(p[0], y0, p[1]), (p[0], y1, p[1]), (q[0], y1, q[1])], [m_(p), m_(p), m_(q)], [e(0), e(1), e(1)]); Z.add_tri(m, [(p[0], y0, p[1]), (q[0], y1, q[1]), (q[0], y0, q[1])], [m_(p), m_(q), m_(q)], [e(0), e(1), e(0)])
+    for y, s in ((y0, -1), (y1, 1)): face(m, [(x, y, z) for x, z in S], (0, s, 0), [Z.uv('yellow', .55 + x / 4, .04 + .92 * (z - z0) / (z1 - z0)) for x, z in S])
+    for y, r, zt in ((-.675, .062, 1.355), (-.37, .045, 1.345)):
+        turn(m, [(r, z1 - .01), (r, zt - .02), (r + .006, zt - .0195), (r + .006, zt - .002), (r - .004, zt), (0, zt)], 'yellow', (0, y, 0), n=30); box(m, -.012, .012, y + r + .003, y + r + .018, zt - .035, zt - .008, 'yellow', .003)
+    turn(m, [(0, .925), (.018, .926), (.045, .985), (.045, 1.005)], 'yellow', (-.18, -.62, 0), n=22)
+    # щит
+    box(m, -.575, -.40, .33, .80, .21, .575, 'yellow', .008); face(m, [(-.5765, .775, .225), (-.5765, .355, .225), (-.5765, .355, .56), (-.5765, .775, .56)], (-1, 0, 0), [Z.uv('elbox', *u) for u in ((0, 0), (1, 0), (1, 1), (0, 1))]); [box(m, -.41, -.34, y - .015, y + .015, .465, .495, 'black', .003) for y in (.42, .70)]
+    if not Z.LOW:                                                                                                                                                                                          # бухта кабелю на двох гаках
+        rg = np.random.default_rng(8)
+        for k in range(9): w, h, y, zc = .30 + rg.uniform(-.02, .035), .055 + rg.uniform(-.012, .02), -.985 + (k % 3 - 1) * .021 + rg.uniform(-.004, .004), .455 + (k // 3) * .012 + rg.uniform(-.006, .006); pipe(m, [(w * np.sign(math.cos(t)) * abs(math.cos(t)) ** .6, y, zc - .02 * math.cos(t) ** 2 * 0 + h * math.sin(t) - .03 * (1 - math.cos(t) ** 2) * (math.sin(t) < 0)) for t in np.linspace(0, 2 * math.pi, 23)], .0095, 'cable', 7, .01, False)
+
+
+# ---------------------------------------------------------------- стрем'янка СТУ-2350
+def stairs(m):
+    H, L, B = 2.0, 1.1, .40; g = math.tan(math.radians(60)); al = lambda P, r=.02: pipe(m, P, r, 'alu', 14, .07); bar = lambda a, b, w=.04, h=None: m.bar(a, b, w, lambda t, s: Z.uv('alu', min(t / 3, 1), .15 + .7 * abs(1 - 2 * s)), h)
+    foot = lambda z: -(H - z) / g - .03
+    for s in (-1, 1):
+        x = s * B; bar((x, foot(.20), .20), (x, foot(H - .02), H - .02), .03, .10)                                                                                                                         # тятива 100 x 30
+        box(m, x - .02, x + .02, L - .06, L - .02, .33, H - .04, 'alu', .003); box(m, x - .02, x + .02, -.72, -.68, .33, .84, 'alu', .003); box(m, x - .02, x + .02, -.72, L - .02, .60, .64, 'alu', .003); bar((x, -.17, 1.68), (x, L - .04, .94), .035)
+        al([(x + s * .035, foot(.72), .72), (x + s * .035, foot(.62) - .17, .74), (x + s * .035, foot(1.90) - .20, 1.92), (x + s * .035, foot(1.95) + .02, 1.97)], .016)                                                 # поруччя вздовж тятиви
+        if not Z.LOW: [box(m, x + s * .015, x + s * .035, foot(z) - .02, foot(z) + .02, z - .02, z + .02, 'alu', .003) for z in (.72, 1.95)]
+        box(m, x - .02, x + .02, 0, L, H - .06, H - .005, 'alu', .003); box(m, x - s * .018, x - s * .014, .0, L, H, H + .15, 'alu', .001)                                                                 # обв'язка й борт 150 мм
+        for y in (.02, L - .02): box(m, x - .02, x + .02, y - .02, y + .02, H - .05, H + .35, 'alu', .003)
+        box(m, x - .02, x + .02, 0, L, H + .33, H + .37, 'alu', .004)
+        for y in (-.70, L - .04):                                                                                                                                                                         # колесо й гвинтова опора на виносі
+            castor(m, x, y, .125, .04, .34, 'steel', .045, .5 * s, 'steel'); xo = s * .715; box(m, s * .38, xo, y - .02, y + .02, .40, .44, 'alu', .003); turn(m, [(.020, .36), (.020, .50)], 'alu', (xo, y, 0), n=16)
+            turn(m, [(0, .02), (.045, .021), (.045, .028), (.014, .040), (.010, .05), (.010, .62), (0, .622)], 'steel', (xo, y, 0), n=16, hard=40); pipe(m, [(xo - .055, y, .612), (xo + .055, y, .612)], .005, 'steel', 8)
+    for z in np.arange(1, 8) * .25:                                                                                                                                                                       # сходинки 200 x 30 із рифленого листа
+        y = foot(z); m.box(-B + .015, B - .015, y - .10, y + .10, z - .03, z, lambda f, p: Z.uv('tread', (p[0] + B) / .8, (p[1] - y + .1) / .4) if f == 't' else Z.uv('alu', .5 * (p[0] + B), .3 + .4 * (p[2] - z + .03) / .03), 'nsewtb')
+    m.box(-B, B, 0, L, H - .004, H + .004, lambda f, p: Z.uv('deck', p[1] / L, (p[0] + B) / .8) if f in 'tb' else Z.uv('alu', .5 * p[1], .5), 'nsewtb')
+    for y in (.02, L - .02, L / 2): box(m, -B, B, y - .02, y + .02, H - .06, H - .006, 'alu', .003)
+    box(m, -B, B, L - .04, L, H + .33, H + .37, 'alu', .004); box(m, -B, B, L - .018, L - .014, H, H + .15, 'alu', .001)
+    for y, z in ((L - .04, .62), (L - .04, 1.05), (-.70, .62), (-.70, .42), (L - .04, .42)): box(m, -B, B, y - .02, y + .02, z - .02, z + .02, 'alu', .003)
+    for s in (-1, 1): bar((s * (B - .02), L - .04, 1.07), (-s * (B - .02), L - .04, H - .07), .03)
+    for z in (H - .03, H + .35, 1.05): turn(m, [(0, -B + .02), (.028, -B + .021), (.028, B - .021), (0, B - .02)], 'rubber', (0, L + .028, z), X_, 18, 40)                                                    # відбійники з пінополіетилену
+    y = L - .04                                                                                                                                                                                           # ящик для інструментів на поруччі
+    for a, b, c, d in ((-.35, .35, y - .150, y - .147), (-.35, .35, y - .033, y - .030), (-.35, -.347, y - .147, y - .033), (.347, .35, y - .147, y - .033)): box(m, a, b, c, d, H + .15, H + .35, 'alu', .001)
+    box(m, -.35, .35, y - .15, y - .03, H + .15, H + .153, 'alu', .001); pipe(m, [(-.13, L + .01, .66), (-.13, L + .03, 1.50), (.13, L + .03, 1.50), (.13, L + .01, .66)], .013, 'alu', 12, .06)                       # водило складене
+
+
+# ---------------------------------------------------------------- водило
+def towbar(m):
+    z = .16; pipe(m, [(0, -1.62, z), (0, 1.30, z)], .035, 'yellow', 22)
+    turn(m, [(.036, 1.22), (.044, 1.222), (.044, 1.30), (0, 1.302)], 'yellow', (0, 0, z), Y_, 24)
+    for s in (-1, 1):
+        pipe(m, [(s * .02, 1.27, z), (s * .25, 1.60, z), (s * .25, 1.76, z)], .024, 'yellow', 16, .06); turn(m, [(.017, -.05), (.017, .03), (.022, .031), (.022, .040), (0, .041)], 'steel', (s * .25, 1.78, z), (-s, 0, 0), 16); box(m, s * .25 - .03, s * .25 + .03, 1.74, 1.81, z - .03, z + .03, 'steel', .008)
+    if not Z.LOW: [face(m, [(-.09, 1.40, z + h), (.09, 1.40, z + h), (.02, 1.25, z + h), (-.02, 1.25, z + h)], (0, 0, d), [Z.uv('yellow', *u) for u in ((.1, .1), (.15, .1), (.14, .8), (.11, .8))]) for h, d in ((.004, 1), (-.004, -1))]
+    O = [(.085 * math.sin(a), -1.70 - .085 * math.cos(a), z) for a in np.linspace(0, 2 * math.pi, 25)]; pipe(m, O, .016, 'steel', 12, .004); turn(m, [(.030, -1.66), (.040, -1.62), (.040, -1.54), (.036, -1.535)], 'yellow', (0, 0, z), Y_, 24)                  # зчіпна петля
+    pipe(m, [(-.32, .6, .12), (.32, .6, .12)], .012, 'steel', 14); box(m, -.05, .05, .57, .63, .10, .19, 'yellow', .006)
+    for s in (-1, 1):
+        pipe(m, [(0, .30, z), (s * .27, .585, .12)], .014, 'yellow', 12); x = s * .34; tyre(m, x, .6, .12, .12, .062, .055, 32)
+        for d in (-1, 1): turn(m, [(.062, .016), (.056, .018), (.050, .004), (.026, .006), (.022, .022), (0, .023)], 'yellow', (x, .6, .12), (d, 0, 0), 24, 28)
+        turn(m, [(.014, .024), (.014, .034), (.008, .035), (0, .040)], 'steel', (x, .6, .12), (s, 0, 0), 6, 25)
+
 
 if __name__ == '__main__':
-    textures()
-    for name, fn, lod in (('an2_service_stairs', an2_service_ladder, 800), ('an2_towbar', an2_towbar, 400),
-                          ('engine_heater_cart', engine_heater_cart, 600)):
-        nv, nt = write_obj8(object_path('ground_equipment/' + name + '.obj'), [(fn(), 0, lod)], '../../textures/an2_equipment.png', '../../textures/an2_equipment_NML.png',
-                            extra_header=['GLOBAL_specular\t1'])
-        print(name, nv, 'verts', nt, 'tris')
+    LONG = LONG + ('green_',); REG['green_'] = (820, 1030 + 72 * 7, 1200, 64); K = Kit('an2_equipment', REG, 2048, 2048, LONG, 23); K.bind(); textures(K); K.paint('green_', (34, 82, 56), 1.7, .15, 70); K.save()
+    for n, f, far in (('an2_service_stairs', stairs, 900), ('an2_towbar', towbar, 400), ('engine_heater_cart', heater, 600)): K.export('ground_equipment/' + n, f, ((False, 0, 90), (True, 90, far)))

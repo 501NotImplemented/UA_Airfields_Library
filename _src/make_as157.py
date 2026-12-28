@@ -118,7 +118,7 @@ def main():
     Z.texture_path = lambda n: texture_path(n.replace('zil130_', 'as157_')); near, far = build(24), build(6)
     for v in PAL:
         Z.PAL[v] = PAL[v]; Z.textures(v); paint(v)
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/as157_%s.obj' % v), lods, '../../textures/as157_%s.png' % v, '../../textures/skp11_NML.png'); print('as157_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

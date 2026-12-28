@@ -15,6 +15,7 @@ from library_paths import object_path
 from xpobj import Mesh, write_obj8
 
 U, A, Z, P, V = R.U, R.A, R.Z, R.P, np.array
+A.DISC, A.NL, A.NOSE = A.UC.disc, 24, '375'; A.R, A.HW, A.AXF, A.AXM, A.AXR, A.TR = .62, .20, 6.05, 2.53, 1.10, 1.0                                                # make_ac40 ставить колеса ЗІЛ-131: повертаємо Урал-375
 pipe, boxr, rext, flat, rounded, tube = E.pipe, Z.boxr, Z.rext, Z.flat, Z.rounded, Z.tube
 Y0, Y1, W, ZB, ZS, ZT, XT, ZN = -.30, 4.22, 1.22, 1.15, 2.84, 3.26, .80, 1.46               # задок, передок, півширина, низ, злам борту, дах, край даху, верх вирізу над колесами
 NOTCH = ((.26, ZB), (.60, ZN), (3.02, ZN), (3.36, ZB))
@@ -43,7 +44,7 @@ def awning(m, s, y, z, w=.44, h=.34, n=4):
 
 
 def kung(m, seg, f):
-    hi = seg > 12; ys = [Y0, Y0 + .30] + [q for a, _ in NOTCH for q in (a, a)] + [Y1 - .4, Y1]; U.loft(m, prof, ys, .04 if hi else .02, 3 if hi else 1, f)
+    hi = seg > 12; ys = [Y0, Y0 + .30] + [q for a, _ in NOTCH for q in (a, a)] + [Y1 - .4, Y1]; U.loft(m, prof, ys, .04 if hi else .02, 3 if hi else 1, f); R.inside(m, prof, ys)
     if hi: [U.band(m, prof, y - .022, y + .022, .004, f) for y in (.02, 1.30, 2.36, Y1 - .14)]
     for s in (-1, 1):
         boxr(m, s * .46 - .05, s * .46 + .05, Y0 + .06, Y1 - .04, 1.12, ZB + .012, 'chassis', .006); boxr(m, s * .46 - .04, s * .46 + .04, .50, 3.12, ZB, ZN + .01, 'chassis', .006)      # підрамник під кузовом і над візком
@@ -66,7 +67,7 @@ def kung(m, seg, f):
     U.rdoor(m, .26, .96, 1.28, 2.94, Y0, f, hi, .05)
     if hi:
         o = V([.61, Y0 - .012, 2.49]); q = rounded([(-.13, -.17), (.13, -.17), (.13, .17), (-.13, .17)], .05, 4); L = lambda k, d: [o + (a * k, -d, b * k) for a, b in q]
-        pipe(m, [tuple(p) for p in L(1.06, .010) + L(1.06, .010)[:1]], .018, P, 8, bend=0, caps=False); face(m, L(1, .003), V([0, -1., 0]), [Z.uv('dark', .5, .5)] * len(q)); face(m.glass, L(1, .009), V([0, -1., 0]), [Z.uv('glass', .5, .5)] * len(q))
+        R.K.opening(m, o, (1, 0, 0), (0, 0, 1), (0, -1, 0), q, P); pipe(m, [tuple(p) for p in L(1.06, .010) + L(1.06, .010)[:1]], .018, P, 8, bend=0, caps=False); face(m.glass, L(1, .009), V([0, -1., 0]), [Z.uv('glass', .5, .5)] * len(q))
         U.latch(m, 1, .34, 1.96, Y0 - .012, hi, True); [boxr(m, .945, .978, Y0 - .024, Y0 - .004, z - .06, z + .06, P, .004) for z in (1.56, 2.10, 2.70)]
         pipe(m, [(.19, Y0, 1.60), (.19, Y0 - .06, 1.60), (.19, Y0 - .06, 2.25), (.19, Y0, 2.25)], .012, 'steel', 8, bend=.03); boxr(m, .24, .98, Y0 - .10, Y0 + .01, 2.985, 3.00, P, .004)
     R.wheel(m, -.50, Y0 - .25, 2.02, seg); boxr(m, -.72, -.28, Y0 - .055, Y0 + .01, 1.325, 1.375, P, .008); boxr(m, -.70, -.30, Y0 - .40, Y0 - .355, 1.405, 1.437, P, .008)      # полиця запаски: опорна планка й поперечка

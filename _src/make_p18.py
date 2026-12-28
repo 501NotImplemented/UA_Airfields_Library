@@ -167,7 +167,8 @@ def van(m, seg):
     """апаратна машина: кунг зі скошеними краями даху, двері праворуч спереду, вікна ліворуч, кондиціонер і запасне колесо ззаду"""
     hi = seg > 12; nr = 2 if hi else 1; Y0, Y1, W_ = .03, 4.26, 1.20
     boxr(m, -.78, .78, .15, 4.20, 1.13, 1.37, 'chassis', .01)
-    rext(m, rounded([(-W_, 1.36), (W_, 1.36), (W_, 2.72), (.85, 3.18), (-.85, 3.18), (-W_, 2.72)], .06, 3 if hi else 1), Y0, Y1, .04, body_uv, 'y', nr)
+    pr = rounded([(-W_, 1.36), (W_, 1.36), (W_, 2.72), (.85, 3.18), (-.85, 3.18), (-W_, 2.72)], .06, 3 if hi else 1); rext(m, pr, Y0, Y1, .04, body_uv, 'y', nr)
+    if hi: Z.kung_lining(m, pr, Y0, Y1)
     for s in (-1, 1):
         for z_ in (1.43, 2.70): boxr(m, s * (W_ - .02), s * (W_ + .018), Y0 + .05, Y1 - .05, z_ - .02, z_ + .02, 'body', .006)
         for y in (1.45, 2.90) if hi else (): boxr(m, s * (W_ - .02), s * (W_ + .015), y - .03, y + .03, 1.45, 2.68, 'body', .005)
@@ -253,7 +254,7 @@ def main():
                 if name.endswith('rot'): return [(m, ['ATTR_no_blend\t0.5']), (r, SPIN), (g, ['ANIM_end', 'ATTR_blend'])]
                 return [(m, ['ATTR_no_blend\t0.5']), (turned(r, 35), []), (g, ['ATTR_blend'])]
             for v in PAL:
-                write_obj8(object_path('vehicles/%s_%s.obj' % (name, v)), [(0, 600, parts(near)), (600, 4000, parts(far))], '../../textures/p18_%s.png' % v, '../../textures/p18_NML.png')
+                write_obj8(object_path('vehicles/%s_%s.obj' % (name, v)), [(0, 300, parts(near)), (300, 4000, parts(far))], '../../textures/p18_%s.png' % v, '../../textures/p18_NML.png')
             print(name, sum(len(q.tris) for q in near), sum(len(q.tris) for q in far))
 
 

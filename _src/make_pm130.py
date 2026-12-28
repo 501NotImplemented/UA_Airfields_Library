@@ -51,7 +51,7 @@ def rope(m, pts, r, name, hi, n=10):
     for i, p in enumerate(path):
         t = path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]; t /= np.linalg.norm(t); e = e - t * np.dot(e, t) if i else np.cross(t, (0, 0, 1.) if abs(t[2]) < .95 else (1., 0, 0)); e /= np.linalg.norm(e); f = np.cross(t, e)
         G.append([p + r * (e * math.cos(2 * math.pi * j / n) + f * math.sin(2 * math.pi * j / n)) for j in range(n)])
-    C = np.array(path); grid(m, G, flat(name), close_j=True, nfix=lambda p, q: q if np.dot(q, p - C[np.argmin(np.linalg.norm(C - p, axis=1))]) >= 0 else -q)
+    grid(m, G, flat(name), close_j=True, nfix=lambda p, q: -q)                                # t x (t x e) = -e: бік сталий; найближча точка осі на витках належала б сусідньому витку
     for i, s in ((0, -1), (-1, 1)): v = (path[1] - path[0]) if i == 0 else (path[-1] - path[-2]); cap(m, G[i], tuple(v * s / np.linalg.norm(v)), flat(name))
 
 
@@ -161,7 +161,7 @@ def main():
     Z.texture_path = lambda n: texture_path(n.replace('zil130_', 'pm130_')); near, far = build(24), build(6)
     for v in PAL:
         Z.PAL[v] = PAL[v]; Z.textures(v); paint(v)
-        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 600, near), (600, 4000, far))]
+        lods = [(a, b, [(q[0], ['ATTR_no_blend\t0.5']), (q[1], ['ATTR_blend'])]) for a, b, q in ((0, 300, near), (300, 4000, far))]
         write_obj8(object_path('vehicles/pm130_%s.obj' % v), lods, '../../textures/pm130_%s.png' % v, '../../textures/skp11_NML.png'); print('pm130_%s' % v, [sum(len(g.tris) for g in q) for q in (near, far)])
 
 

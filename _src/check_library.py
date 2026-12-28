@@ -8,6 +8,8 @@ import os
 import re
 import sys
 
+from PIL import Image
+
 from client_files import dsf_references, package_files, text_references
 
 ROOT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -50,6 +52,9 @@ for path in sorted(objects):
         if target not in textures: errors.append('%s -> немає текстури %s' % (path, name))
     for name in CHILD.findall(text):
         if exact(os.path.join(os.path.dirname(path), name)) not in objects: errors.append('%s -> немає OBJ %s' % (path, name))
+for path in sorted(p for p in textures if p.endswith('.png')):
+    with Image.open(os.path.join(ROOT, path)) as im: size = im.size
+    if any(n & (n - 1) for n in size): errors.append('%s: %dx%d - сторони мають бути степенями двійки' % (path, *size))
 for path in sorted(textures - used): errors.append('%s ніхто не використовує' % path)
 table = {r['old']: r['new'] for r in csv.DictReader(open(os.path.join(ROOT, 'RENAMES.csv'), encoding='utf-8')) if r['kind'] == 'virtual_path'}
 for before, after in table.items():

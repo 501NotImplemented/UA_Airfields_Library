@@ -7,7 +7,7 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/s
 <table>
 <tr>
 <td align="center" valign="top" width="25%"><a name="aircraft_under_guard"></a><img src="../previews/signs/aircraft_under_guard.jpg" width="200" alt="Aircraft under guard"><br><b>Aircraft under guard</b><br><code>aircraft_under_guard</code><br>0.3 x 0.05 x 0.72 m</td>
-<td align="center" valign="top" width="25%"><a name="arrow_red"></a><img src="../previews/signs/arrow_red.jpg" width="200" alt="Arrow red"><br><b>Arrow red</b><br><code>arrow_red</code><br>0.84 x 0.06 x 0.61 m</td>
+<td align="center" valign="top" width="25%"><a name="arrow_red"></a><img src="../previews/signs/arrow_red.jpg" width="200" alt="Arrow red"><br><b>Arrow red</b><br><code>arrow_red</code><br>0.84 x 0.07 x 0.86 m</td>
 <td align="center" valign="top" width="25%"><a name="no_entry"></a><img src="../previews/signs/no_entry.jpg" width="200" alt="No entry"><br><b>No entry</b><br><code>no_entry</code><br>0.4 x 0.17 x 1.75 m</td>
 <td align="center" valign="top" width="25%"><a name="restricted_area_fence"></a><img src="../previews/signs/restricted_area_fence.jpg" width="200" alt="Restricted area fence"><br><b>Restricted area fence</b><br><code>restricted_area_fence</code><br>0.56 x 0.03 x 0.28 m</td>
 </tr>

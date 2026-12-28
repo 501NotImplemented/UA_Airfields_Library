@@ -39,6 +39,7 @@ def main():
         return '<td align="center" valign="top" width="25%%"><a name="%s"></a><img src="../previews/%s/%s.jpg" width="200" alt="%s"><br><b>%s</b><br><code>%s</code>%s</td>' % (n, cat, n, label(cat, n), label(cat, n), n, size)
     for cat in order:
         t = ['# ' + TITLES[cat], '', '[All categories](../../README.md#assets)', '', 'Size is width x length x height at heading 0. In WED the path is `ua_airfields/%s/`%s followed by the name shown under the picture.' % (cat, ' and the subgroup,' if '' not in groups[cat] else ''), '']
+        if any(r.endswith('_lit.obj') for L in groups[cat].values() for _, r in L): t += ['Objects ending in `_lit` glow at night. Use them only where `apt.dat` has no lights of its own: portable lights, old approach layouts, floodlights. Elsewhere take the plain object, otherwise the light doubles.', '']
         for sub, L in groups[cat].items():
             if sub: t += ['## ' + heads.get((cat, sub), sub), '', '`ua_airfields/%s/%s/`' % (cat, sub), '']
             t.append('<table>'); C = [cell(cat, *q) for q in L]

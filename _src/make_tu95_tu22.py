@@ -1,4 +1,4 @@
-"""Далекі бомбардувальники на стоянці: aircraft/tu95_grey (Ту-95) і aircraft/tu22_metal (перший Ту-22, «Шило»).
+"""Далекі бомбардувальники на стоянці: aircraft/tu22_metal (перший Ту-22, «Шило»). Ту-95 звідси ЗАСТАРІВ: його замінив make_tu95ms.py, гілку tu95 не запускати.
 
 Основи автора helijah (Emmanuel Baranger), CC BY 4.0:
   «Tupolev Tu-95 "Bear"», https://sketchfab.com/3d-models/tupolev-tu-95-bear-c0f87ce4c461451a96e9d0a0990831b3 (текстуру доповнив N-SCOT, 2011)

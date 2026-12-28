@@ -58,7 +58,7 @@ Image.fromarray(np.clip(tex,0,255).astype(np.uint8)).filter(ImageFilter.Gaussian
 HREF=3.0   # world height that maps to the full v range of a paint cell (grime at the bottom)
 def vmap(mat,y):
     u0,v0,u1,v1=UV[mat]; return v0+(v1-v0)*min(max(y/HREF,0),1)
-def tube(V,p0,p1,r,mat,N=8):
+def tube(V,p0,p1,r,mat,N=16):
     p0=np.array(p0,float);p1=np.array(p1,float); d=p1-p0; L=np.linalg.norm(d); t=d/L
     ref=np.array([0,0,1.]) if abs(t[2])<0.9 else np.array([1.,0,0]); a=np.cross(t,ref); a/=np.linalg.norm(a); b=np.cross(t,a)
     u0,v0,u1,v1=UV[mat]
@@ -107,7 +107,7 @@ V=[(x-1.0,y,z-W/2,*r) for (x,y,z,*r) in V]
 V=[]; L_,Wt,H=1.9,0.75,0.55
 for x in (0.04,L_-0.04):
     for z in (0.04,Wt-0.04): tube(V,(x,0,z),(x,H,z),R,'white')
-box(V,(0,H,0),(L_,H+0.05,Wt),'wood',planar=True)
+for k in range(5): box(V,(0.006*(k%2),H,k*Wt/5+0.003),(L_-0.005*(k%3),H+0.05-0.0015*(k%2),(k+1)*Wt/5-0.003),'wood')      # дошки настилу зі щілинами
 for z in (0.02,Wt-0.02): tube(V,(0,H-0.03,z),(L_,H-0.03,z),0.02,'white')
 y0=H+0.05; dh=1.45; rr=0.22; zd=Wt-0.025; dx1=L_-0.03; dx0=dx1-0.8
 pts=[(dx0,y0)]+[(dx0,y0+dh-rr)]
@@ -116,18 +116,20 @@ for k in range(1,7):
 for k in range(0,7):
     a=np.pi/2-np.pi/2*k/6; pts.append((dx1-rr+rr*np.cos(a), y0+dh-rr+rr*np.sin(a)))
 pts.append((dx1,y0)); pts.append((dx0,y0))
-for (xa,ya),(xb,yb) in zip(pts[:-1],pts[1:]): tube(V,(xa,ya,zd),(xb,yb,zd),0.022,'white',N=6)
-box(V,(-0.55,0,0.1),(-0.05,0.22,Wt-0.1),'wood',planar=True)
+for (xa,ya),(xb,yb) in zip(pts[:-1],pts[1:]): tube(V,(xa,ya,zd),(xb,yb,zd),0.022,'white')
+for k in range(4): box(V,(-0.55,0.19,0.1+k*(Wt-0.2)/4+0.003),(-0.05,0.22,0.1+(k+1)*(Wt-0.2)/4-0.003),'wood')
+for x in (-0.53,-0.095): box(V,(x,0,0.115),(x+0.025,0.19,Wt-0.115),'wood')
+for z in (0.115,Wt-0.14): box(V,(-0.505,0,z),(-0.095,0.19,z+0.025),'wood')
 V=[(x-L_/2,y,z-Wt/2,*r) for (x,y,z,*r) in V]
 write('parachute_training/exit_platform.obj',V)
 
 # --- 23b: big П-frame (plain pipe, sharp corners) with two parachute suspension harnesses
-V=[]; Wf=5.0; Hf=3.0; R2=0.055
+V=[]; Wf=7.8; Hf=3.6; R2=0.055
 for x in (0.0,Wf):
-    box(V,(x-0.22,0,-0.22),(x+0.22,0.08,0.22),'concrete')
-    tube(V,(x,0,0),(x,Hf+R2,0),R2,'white',N=10)
-tube(V,(-R2,Hf,0),(Wf+R2,Hf,0),R2,'white',N=10)
-def strap_line(p0,p1,r=0.012): tube(V,p0,p1,r,'strap',N=5)
+    box(V,(x-(0.22 if x==0 else 0.92),0,-0.22),(x+(0.92 if x==0 else 0.22),0.08,0.22),'concrete')
+    tube(V,(x,0,0),(x,Hf+R2,0),R2,'white',N=20)
+tube(V,(-R2,Hf,0),(Wf+R2,Hf,0),R2,'white',N=20)
+def strap_line(p0,p1,r=0.012): tube(V,p0,p1,r,'strap',N=6)
 def ring(c,rx,ry,r=0.014,n=12):
     P=[(c[0]+rx*np.cos(2*np.pi*k/n),c[1],c[2]+ry*np.sin(2*np.pi*k/n)) for k in range(n+1)]
     for p,q in zip(P[:-1],P[1:]): strap_line(p,q,r)
@@ -135,7 +137,7 @@ def harness(xc,drop=0.0):
     box(V,(xc-0.05,Hf-0.16,-0.04),(xc+0.05,Hf-0.05,0.04),'strap')
     yb=Hf-0.65-drop
     strap_line((xc,Hf-0.16,0),(xc,yb,0),0.01)
-    tube(V,(xc-0.22,yb,0),(xc+0.22,yb,0),0.015,'blue',N=6)
+    tube(V,(xc-0.22,yb,0),(xc+0.22,yb,0),0.015,'blue',N=12)
     y1=yb-0.75; y2=y1-0.3; y3=y2-0.3; y4=y3-0.25
     for sx in (-0.2,0.2): strap_line((xc+sx,yb,0),(xc+sx*0.9,y1,0))
     for sx in (-0.17,0.17):
@@ -147,40 +149,19 @@ def harness(xc,drop=0.0):
         ring((xc+sx,y4,0.02),0.08,0.085)
         strap_line((xc+sx*1.4,y3,0.1),(xc+sx,y4+0.06,0.09)); strap_line((xc+sx*1.4,y3,-0.1),(xc+sx,y4+0.06,-0.06))
     box(V,(xc-0.06,y2-0.05,0.07),(xc+0.06,y2+0.05,0.1),'blue')
-harness(Wf/3); harness(2*Wf/3,0.15)
+harness(Wf/2-1.5333,0.6); harness(Wf/2+1.5333,0.75)
 V=[(x-Wf/2,y,z,*r) for (x,y,z,*r) in V]
 write('parachute_training/harness_frame_double.obj',V,lod=1000)
 
-# --- garden swing bench with canopy (гойдалка-диван з навісом)
-V=[]; Ls=2.0; Hs=1.95; Ds=1.3
-for x in (0.0,Ls):
-    tube(V,(x,0,-Ds/2),(x,Hs,0),0.025,'strap'); tube(V,(x,0,Ds/2),(x,Hs,0),0.025,'strap')
-    tube(V,(x,0.05,-Ds/2),(x,0.05,Ds/2),0.02,'strap')
-tube(V,(-0.03,Hs,0),(Ls+0.03,Hs,0),0.03,'strap')
-# canopy (two sloped fabric panels + valance)
-ch=Hs+0.12
-for sz in (-1,1):
-    p=[(-0.08,ch+0.1,0),(Ls+0.08,ch+0.1,0),(Ls+0.08,ch-0.12,sz*0.75),(-0.08,ch-0.12,sz*0.75)]
-    n=np.array([0,0.75,sz*0.22]); n/=np.linalg.norm(n); u0,v0,u1,v1=UV['strap']
-    uv=[(u0,v1),(u1,v1),(u1,v0),(u0,v0)]
-    order=(0,1,2,0,2,3) if sz>0 else (0,2,1,0,3,2)
-    for i in order: V.append((*p[i],*n,*uv[i]))
-    for i in (order[2],order[1],order[0],order[5],order[4],order[3]): V.append((*p[i],*(-n),*uv[i]))
-    box(V,(-0.08,ch-0.3,sz*0.75-0.01),(Ls+0.08,ch-0.12,sz*0.75+0.01),'strap')
-# seat on two suspension rods
-sx0,sx1=0.2,Ls-0.2; sy=0.5
-for x in (sx0+0.05,sx1-0.05):
-    tube(V,(x,Hs,0),(x,sy+0.55,-0.25),0.008,'strap',N=4); tube(V,(x,Hs,0),(x,sy,0.2),0.008,'strap',N=4)
-box(V,(sx0,sy,-0.25),(sx1,sy+0.1,0.25),'board')          # cushion
-box(V,(sx0,sy+0.1,-0.3),(sx1,sy+0.6,-0.22),'board')      # backrest
-for x in (sx0,sx1): box(V,(x-0.03,sy,-0.25),(x+0.03,sy+0.3,0.25),'strap')  # armrests
-V=[(x-Ls/2,y,z,*r) for (x,y,z,*r) in V]
-write('recreation/swing_bench_canopy.obj',V)
+# garden swing with canopy: make_leisure.py (this script must not write recreation/swing_bench_canopy.obj)
 
 # --- white pipe fence segment, 3 m (posts at both ends; place end-to-end)
 V=[]; Lf=3.0; Hp=1.1
-for x in (0.0,Lf): tube(V,(x,0,0),(x,Hp+0.02,0),0.022,'white',N=6)
-tube(V,(-0.02,Hp,0),(Lf+0.02,Hp,0),0.02,'white',N=6)
-tube(V,(0,0.35,0),(Lf,0.35,0),0.016,'white',N=6)
+for x in (0.0,Lf): tube(V,(x,0,0),(x,Hp+0.02,0),0.022,'white')
+tube(V,(-0.02,Hp,0),(Lf+0.02,Hp,0),0.02,'white')
+tube(V,(0,0.35,0),(Lf,0.35,0),0.016,'white')
+for x in (0.0,Lf): box(V,(x-0.05,0,-0.05),(x+0.05,0.006,0.05),'white')      # опорна пластина й зварні шви
+for x in (0.0,Lf):
+    for y,q in ((Hp,0.02),(0.35,0.016)): tube(V,(x+(0.020 if x==0 else -0.027),y,0),(x+(0.027 if x==0 else -0.020),y,0),q+0.003,'white',N=16)
 V=[(x-Lf/2,y,z,*r) for (x,y,z,*r) in V]
 write('fences/pipe_fence_3m.obj',V,lod=600)

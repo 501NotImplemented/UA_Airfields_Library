@@ -1,6 +1,6 @@
 """Бортовий КамАЗ-5320 із тентом (vehicles/kamaz5320_tent_orange цивільний, kamaz5320_tent_khaki військовий).
 
-Зразок - заводська габаритна схема (wikitrucks.ru, sinref.ru) і фото (bigfoto.top та інші); усе лише для перегляду. Кабіна спільна з make_aa8.py: та сама ширина й скоси, але коротка й нижча.
+Зразок - заводська габаритна схема (wikitrucks.ru, sinref.ru) і фото (bigfoto.top та інші); усе лише для перегляду. Кабіна й колеса - kamaz_cab.py (джерела там).
 Розміри за схемою: бази 3,19 + 1,32 м, передній звис 1,275 м, колія 2,026 / 1,856 м, підлога 1,35 м, борт 0,5 м, тент до 3,35 м, платформа 5,2 x 2,32 м. Припущення: начиння рами узагальнене; написів і номерів немає.
 Осі: x праворуч, y вперед, z вгору; початок координат на землі посередині довжини. Запуск: python make_kamaz5320.py [тека виводу]"""
 import math
@@ -8,6 +8,7 @@ import math
 import numpy as np
 
 import make_aa60 as A
+import kamaz_cab as C
 import make_aa8 as E
 import make_skp11 as Z
 from asset_kit import Kit, made, moved, turn
@@ -16,7 +17,7 @@ from make_stand_equipment import box, pipe
 V = np.array
 REG = {'cabs': (0, 0, 900, 600), 'cabf': (900, 0, 780, 600), 'plain': (1680, 0, 368, 300), 'wscreen': (1680, 300, 368, 200), 'dwin': (1680, 500, 368, 220), 'cwin': (1680, 720, 220, 200), 'tent': (0, 600, 1300, 440), 'tentt': (0, 1040, 1300, 560), 'tente': (1300, 920, 600, 440), 'bside': (0, 1600, 1300, 130), 'bend': (1300, 1360, 600, 130),
        'red': (0, 1740, 1024, 44), 'white': (0, 1784, 1024, 44), 'steel': (0, 1828, 1024, 44), 'black': (0, 1872, 1024, 44), 'under': (0, 1916, 1024, 44), 'body': (0, 1960, 1024, 44), 'rope': (0, 2004, 1024, 40), 'tyre': (1300, 1500, 240, 200), 'rim': (1540, 1500, 200, 200), 'lamp': (1740, 1500, 128, 128),
-       **{k: (1100 + 50 * (i % 6), 1740 + 50 * (i // 6), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'blue', 'steelk', 'rubber', 'glass', 'redk', 'bodyk', 'belt', 'glassw'))}}
+       **{k: (1100 + 50 * (i % 6), 1740 + 50 * (i // 6), 46, 46) for i, k in enumerate(('dark', 'amber', 'lred', 'blue', 'steelk', 'rubber', 'glass', 'redk', 'bodyk', 'belt', 'glassw', 'interior', 'seat', 'dash', 'chrome'))}}
 COL = {'orange': ((206, 74, 40), (66, 104, 140), (74, 112, 146), True), 'khaki': ((88, 96, 64), (86, 92, 64), (84, 92, 62), False)}                                       # кабіна, тент, платформа, білий низ кабіни
 KITS = {c: Kit('kamaz5320_' + c, REG, 2048, 2048, ('red', 'white', 'steel', 'black', 'under', 'body', 'rope'), 5320) for c in COL}
 for k_ in KITS.values(): k_.nml = 'kamaz5320'
@@ -30,31 +31,19 @@ def textures(c):
     for k in ('cabs', 'cabf', 'plain'): K.paint(k, cab, 9, .02, 130, 0, .03)
     K.paint('red', cab, 9, 0, 120); K.paint('white', wh if band else tuple(x * .72 for x in cab), 9, .05, 110); K.paint('steel', (164, 166, 166), 9, .05, 130, 150); K.paint('black', (36, 36, 35), 9, .08, 55); K.paint('under', (42, 41, 38), 9, .2, 40); K.paint('body', plat, 9, .06, 90); K.paint('rope', (186, 178, 156), 9, .08, 20)
     for k in ('cabs', 'cabf'): h = REG[k][3]; K.blend(k, np.clip(np.linspace(-1.9, 1, h), 0, 1)[:, None] * np.clip(K.n(k, 8) * .3 + .5, 0, 1) * .26, (116, 100, 82))
-    CR = FA - .56; C = lambda y, z: ((y - CR + .02) / 2.70 * 900, (1 - (z - 1.20) / 1.80) * 600); Y = lambda q: FA + q
-    def cd(d, a, b):
-        ln = tuple(int(x * .45) for x in cab)
-        if band: d.polygon([C(*q) for q in [(Y(.60), 1.20), (Y(1.40), 1.20), (Y(1.40), 1.70), (Y(1.02), 1.70), (Y(1.00), 1.20)]], fill=cab)
-        d.line([C(*q) for q in [(Y(.56), 1.25), (Y(.93), 1.25), (Y(.97), 1.62), (Y(.95), 2.04), (Y(.70), 2.82), (Y(.08), 2.82), (Y(.08), 1.60), (Y(.30), 1.60), (Y(.56), 1.45), (Y(.56), 1.25)]], fill=ln, width=3)
-        d.line([C(Y(-.56), 1.72), C(Y(.95), 1.72)], fill=tuple(int(x * .8) for x in cab), width=2); d.line([C(Y(-.50), 2.88), C(Y(.75), 2.88)], fill=ln, width=2)
-    E.smooth('cabs', cd); F = lambda x, z: ((x + 1.17) / 2.34 * 780, (1 - (z - 1.20) / 1.80) * 600)
-    def fr(d, a, b):
-        if band: d.polygon([F(-.98, 1.715), F(.98, 1.715), F(.98, 1.24), F(-.98, 1.24)], fill=wh)
-        for z in (1.725, 2.035): d.line([F(-1.17, z), F(1.17, z)], fill=tuple(int(x * .3) for x in cab), width=3)
-        for k in range(12): x = .52 + k * .030; d.line([F(x, 1.92), F(x, 1.83)], fill=(20, 18, 17), width=5)
-    E.smooth('cabf', fr)
     # тент: м'які складки, затьоки, шви полотнищ
     for k in ('tent', 'tentt', 'tente'):
-        _, _, a, b = REG[k]; K.fill(k, tent, 26, 0, .04, .05); yy, xx = np.mgrid[0:b, 0:a]; sag = np.sin(xx / a * math.pi * 10 + K.n(k, 40) * .5) if k != 'tente' else np.sin(xx / 70 + K.n(k, 40))
-        f = K.n(k, 18) * .5 + sag * .35 * (np.linspace(.2, 1, b)[:, None] if k != 'tentt' else .4); K.cut(K.rgb, k)[:] *= (1 + .045 * f)[..., None]; K.cut(K.rel, k)[:] += f * 3.2 + (np.abs((xx % 6) - 3) < 1) * .15
-        K.blend(k, np.clip(K.n(k, 26) * .10, 0, .12), tuple(x * .6 for x in tent)); K.lines(k, us=[i / 5 for i in range(1, 5)] if k != 'tente' else (.5,), w=3, dark=.82, depth=1.2)
+        _, _, a, b = REG[k]; K.fill(k, tent, 26, 0, .03, .010); yy, xx = np.mgrid[0:b, 0:a]; sag = np.sin(xx / a * math.pi * 10 + K.n(k, 40) * .5) if k != 'tente' else np.sin(xx / 70 + K.n(k, 40))
+        f = K.n(k, 18) * .16 + sag * .35 * (np.linspace(.2, 1, b)[:, None] if k != 'tentt' else .4); K.cut(K.rgb, k)[:] *= (1 + .045 * f)[..., None]; K.cut(K.rel, k)[:] += f * 3.2 + (np.abs((xx % 6) - 3) < 1) * .15
+        K.blend(k, np.clip(K.n(k, 60, 3) * .5 + K.n(k, 24, 10) * .4 - .35, 0, 1) * .16, tuple(x * .62 for x in tent)); K.lines(k, us=[i / 5 for i in range(1, 5)] if k != 'tente' else (.5,), w=3, dark=.82, depth=1.2)
     K.blend('tent', np.clip(np.linspace(-1.2, 1, REG['tent'][3]), 0, 1)[:, None] * np.clip(K.n('tent', 8) * .3 + .5, 0, 1) * .25, (120, 104, 84))
     for k in ('bside', 'bend'): K.paint(k, plat, 9, .08, 90, 0, .05); K.blend(k, np.clip(K.n(k, 7) * .25 + .10, 0, .4), (110, 98, 80))
     A.glass(K, 'wscreen', (.12, .62)); A.glass(K, 'dwin', (.36,)); A.glass(K, 'cwin', (.30,)); A.tyre_tex(K, (44, 44, 43) if band else (84, 92, 62))
     g, r = K.cut(K.rgb, 'tyre'), K.cut(K.rel, 'tyre'); h, w = r.shape; vv, uu = np.mgrid[0:h, 0:w]; u = uu / w; g[:] = g * .45 + V((46, 45, 43)) * .55                                                                                   # дорожній протектор: кільцеві канавки й навскісні ламелі
     t = np.abs(u - .5) < .17; gr = t & ((np.abs(((u - .33) / .085) % 1 - .5) > .40) | (((vv * 12 / h + u * 8) % 1) < .22)); g[gr] *= .42; r[gr] -= 2.2
     K.fill('lamp', (208, 214, 214), 240); yy, xx = np.mgrid[0:128, 0:128]; q = np.hypot(xx - 64, yy - 64) / 64; K.cut(K.rgb, 'lamp')[:] *= np.where(q > .94, .45, np.where(q < .30, 1.12, 1 - .12 * ((xx % 10) < 2)))[..., None]
-    for k, cc, gl in (('dark', (14, 14, 13), 12), ('amber', (228, 124, 24), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 60, 190), 235), ('steelk', (126, 128, 128), 130), ('glassw', (204, 210, 210), 235), ('rubber', (30, 30, 29), 30), ('glass', (40, 48, 52), 235), ('redk', cab, 120), ('bodyk', plat, 90), ('belt', tuple(x * .55 for x in tent), 25)): K.fill(k, cc, gl)
-    K.save(nml=band)
+    for k, cc, gl in (('dark', (14, 14, 13), 12), ('amber', (228, 124, 24), 210), ('lred', (160, 18, 16), 210), ('blue', (26, 60, 190), 235), ('steelk', (126, 128, 128), 130), ('glassw', (204, 210, 210), 235), ('rubber', (30, 30, 29), 30), ('glass', (150, 168, 176), 240), ('interior', (74, 74, 68), 40), ('seat', (58, 46, 38), 30), ('dash', (40, 40, 38), 60), ('chrome', (186, 190, 194), 220), ('redk', cab, 120), ('bodyk', plat, 90), ('belt', tuple(x * .55 for x in tent), 25)): K.fill(k, cc, gl)
+    K.cut(K.alpha, 'glass')[:] = 72; K.save(nml=band)
 
 
 # ---------------------------------------------------------------- ходова
@@ -65,28 +54,14 @@ def tyre(m, x, y, s):
 
 def front_wheel(m, s, y):
     """керований міст: безсередковий обід на п'ятипроменевій маточині"""
-    hi = not Z.LOW; x = s * 1.013; tyre(m, x, y, s); c = V((x, y, R)); ax = V((s, 0, 0.)); turn(m, [(0, -.110), (.292, -.107)], 'under', (x, y, R), (s, 0, 0), 30); turn(m, [(.247, -.0995), (0, -.099)], 'under', (x, y, R), (s, 0, 0), 30)                       # гальмівний щит із двох боків
-    Z.revolve(m, [(.268, .112), (.252, .114), (.244, .07), (.244, -.10)], c, ax, Z.flat('rim'), 30 if hi else 12, caps=False, face='in')
-    turn(m, [(.15, -.06), (.135, .03), (.115, .075), (.085, .085), (.080, .125), (.060, .140), (0, .142)], 'rim', (x, y, R), (s, 0, 0), 24, 28)
-    for k in range(5):
-        t = 2 * math.pi * (k + .25) / 5; d = V((0, math.cos(t), math.sin(t))); e = V((0, -math.sin(t), math.cos(t)))
-        P = [(c + d * .10 + e * q * .040 + ax * .02, c + d * .10 + e * q * .040 + ax * .082, c + d * .236 + e * q * .030 + ax * .100, c + d * .236 + e * q * .030 + ax * .03) for q in (-1, 1)]; nn = lambda v: v / np.linalg.norm(v)
-        E.flatface(m, [P[0][1], P[1][1], P[1][2], P[0][2]], nn(ax - d * .13), 'rim')
-        for q in (0, 1): E.flatface(m, list(P[q]), e * (2 * q - 1), 'rim')
-        if hi: pipe(m, [c + d * .222 + ax * .085, c + d * .222 + ax * .125], .016, 'steelk', 6); box_ = c + d * .243 + ax * .098; pipe(m, [box_ - e * .035, box_ + e * .035], .012, 'rim', 6); pipe(m, [c + e * .048 + d * .0 + ax * .12 + d * .03, c + e * .048 + d * .03 + ax * .146], .008, 'steelk', 6)
+    x = s * 1.013; tyre(m, x, y, s); turn(m, [(0, -.110), (.292, -.107)], 'under', (x, y, R), (s, 0, 0), 30); C.hub_front(m, x, y, R, s, not Z.LOW)
 
 
 def rear_wheel(m, s, y):
     """ведучий міст: спарені шини, глибокий обід і маточина з кришкою"""
     hi = not Z.LOW; x1, x0 = s * 1.085, s * .772; tyre(m, x1, y, s); tyre(m, x0, y, s); c = V((x1, y, R)); ax = V((s, 0, 0.))
     turn(m, [(0, -.110), (.292, -.107)], 'under', (x0, y, R), (s, 0, 0), 30); turn(m, [(.262, 0), (.262, .10)], 'under', (s * .85, y, R), (s, 0, 0), 30)
-    Z.revolve(m, [(.268, .112), (.252, .114), (.244, .07), (.244, -.16)], c, ax, Z.flat('rim'), 30 if hi else 12, caps=False, face='in')
-    turn(m, [(.246, -.165), (.18, -.150), (.135, -.12), (.130, -.01), (.115, .02), (.095, .025), (.090, .07), (0, .078)], 'rim', (x1, y, R), (s, 0, 0), 24, 28)
-    for k in range(5):
-        t = 2 * math.pi * (k + .25) / 5; d = V((0, math.cos(t), math.sin(t))); e = V((0, -math.sin(t), math.cos(t))); q = [(c + d * .12 + e * a * .035 - ax * .135, c + d * .12 + e * a * .035 - ax * .06, c + d * .242 + e * a * .028 - ax * .10, c + d * .242 + e * a * .028 - ax * .155) for a in (-1, 1)]; n_ = ax + d * .3
-        E.flatface(m, [q[0][1], q[1][1], q[1][2], q[0][2]], n_ / np.linalg.norm(n_), 'rim'); [E.flatface(m, list(q[i]), e * (2 * i - 1), 'rim') for i in (0, 1)]
-        if hi: pipe(m, [c + d * .222 - ax * .115, c + d * .222 - ax * .075], .016, 'steelk', 6)
-    for k in range(8 if hi else 0): t = 2 * math.pi * k / 8; pipe(m, [c + V((0, .105 * math.cos(t), .105 * math.sin(t))) + ax * .015, c + V((0, .105 * math.cos(t), .105 * math.sin(t))) + ax * .034], .010, 'steelk', 6)
+    C.hub_rear(m, x1, y, R, s, not Z.LOW)
 
 
 def chassis(m):
@@ -115,26 +90,17 @@ def chassis(m):
 
 
 # ---------------------------------------------------------------- кабіна
-def cabin(m):
-    """спільна з АА-8 кабіна, опущена на DZ; білий низ із прорізами решітки, люк, бампер із підніжками"""
-    hi = not Z.LOW; E.FA, E.CR, E.ARC, E.AZ = FA, FA - .56, .60, R - DZ; old = E.yf_; E.yf_ = lambda z: old(z) - .12
-    try: t = made(E.cab, False); yf = E.yf
-    finally: E.yf_ = old
-    yf = lambda z: FA + old(z) - .12
-    for r in range(3):                                                                       # решітка: три ряди по три прорізи з відгином
-        for c in (-1, 0, 1):
-            z = 1.40 + r * .075; x = c * .36; P = Z.rounded([(x - .165, z - .021), (x + .165, z - .021), (x + .165, z + .021), (x - .165, z + .021)], .018, 3 if hi else 1); Q = [(a, yf(b) + .004, b) for a, b in P]; E.face(t, Q[::-1], V((0, 1., 0)), [Z.uv('dark', .5, .5)] * len(Q)); pipe(t, [(a, b + .002, d) for a, b, d in Q + Q[:1]], .006, 'white', 6, bend=0, caps=False)
-    for s in (-1, 1): turn(t, [(.086, .012), (.094, .030), (.112, .034), (.118, .020), (.118, 0)][::-1], 'steelk', (s * .72, yf(1.42) - .004, 1.42), (0, 1, 0), 30)
-    box(t, -.33, .33, FA - .12, FA + .46, 2.935, 2.985, 'redk', .02)
-    for x in (-.30, 0, .30): turn(t, [(.030, -.005), (.030, .03), (.018, .042), (0, .044)], 'amber', (x, FA + .70, 2.935), (0, 0, 1), 14)
-    P = Z.rounded([(-.40, 2.30), (.40, 2.30), (.40, 2.66), (-.40, 2.66)], .07, 4 if hi else 1); E.pane(t, [(x, FA - .56 - .001, z) for x, z in P], (0, -1, 0), 'cwin', [((x + .4) / .8, (z - 2.3) / .36) for x, z in P], .016)
-    m.tris += moved(t, 0, 0, DZ).tris
-    # бампер із протитуманками, підніжки
-    pl = lambda d: Z.rounded([(-1.23, FA + .96), (1.23, FA + .96), (1.23, FA + 1.16 - d), (1.10, FA + 1.275 - d), (-1.10, FA + 1.275 - d), (-1.23, FA + 1.16 - d)], .03, 3 if hi else 1); A.loft_z(m, [(z, pl(d)) for z, d in ((.46, .03), (.49, .005), (.50, 0), (.70, 0), (.71, .005), (.735, .03))], lambda p, n, c: Z.uv('black', (p[0] + 1.3) / 3, .5)); y = FA + 1.275
-    for s in (-1, 1):
-        A.lamp(m, (s * .99, y - .002, .61), (0, 1, 0), .058, 'amber', 'steelk', .03); box(m, s * .70, s * .88, y - .01, y + .010, .56, .665, 'steelk', .008); box(m, s * .715, s * .865, y + .004, y + .016, .575, .650, 'glassw', .003)
-        pipe(m, [(s * .34, y - .03, .50), (s * .34, y + .04, .47), (s * .46, y + .04, .47), (s * .46, y - .03, .50)], .014, 'black', 8, bend=.03); box(m, s * .98, s * 1.24, FA + .70, FA + .97, .455, .480, 'steel', .005); box(m, s * 1.02, s * 1.06, FA + .80, FA + .86, .47, .82, 'black', .005); box(m, s * .34, s * .43, FA + 1.10, y - .05, .55, .70, 'under', .008)
-    for x in (-.95, -.55, .55, .95) if hi else (): turn(m, [(.014, 0), (.014, .008), (0, .010)], 'steelk', (x, y, .69), (0, 1, 0), 6)
+def f_cab(p, n, c):
+    y, z = p[1] - FA + .70, (p[2] - .90) / 1.70
+    if abs(n[0]) > max(abs(n[1]), abs(n[2])): return Z.uv('cabs', y / 2.0, z)
+    if n[1] > .4: return Z.uv('cabf', (p[0] + 1.2) / 2.4, z)
+    return Z.uv('plain', (p[0] + 1.2) / 2.4, y / 2.0 if abs(n[2]) > .5 else z)
+
+
+BAND = [False]
+
+
+def cabin(m, g=None): C.build(m, g, not Z.LOW, FA, f_cab, low=(lambda p, n, c: Z.uv('white', (p[0] + 1.3) / 2.6 if abs(n[0]) < .7 else (p[1] % 1), min(max((p[2] - .9) / .9, 0), 1))) if BAND[0] else None, vents=BAND[0])
 
 
 # ---------------------------------------------------------------- платформа й тент
@@ -187,11 +153,12 @@ def tent(m):
 
 
 def truck(m): chassis(m); cabin(m); platform(m); tent(m)
+def panes(m): cabin(Z.Mesh(), m)
 
 
 def main():
     for c in COL: textures(c)
-    for c, K in KITS.items(): K.export('vehicles/kamaz5320_tent_' + c, truck, ((False, 0, 300), (True, 300, 3000)))
+    for c, K in KITS.items(): BAND[0] = COL[c][3]; K.export('vehicles/kamaz5320_tent_' + c, truck, ((False, 0, 300), (True, 300, 3000)), glass=panes)
 
 
 if __name__ == '__main__': main()
