@@ -3,7 +3,10 @@
   python make_release.py credits    CREDITS.md з releases/credits.csv (перевіряє, що кожен шаблон знаходить ассети)
   python make_release.py check      чи не зламає нинішній стан сценарії, зроблені під останній знімок
   python make_release.py freeze     знімок releases/<VERSION>.json: робити перед публікацією
-  python make_release.py zip        _tmp/UA_Airfields_Library_<VERSION>.zip без _src і службових файлів
+  python make_release.py zip        _tmp/release/UA_Airfields_Library_<категорія>_<VERSION>.zip: окремий модуль на кожну категорію objects/*
+
+Модулі незалежні: своя тека UA_Airfields_Library_<категорія>, у library.txt лише її ассети (зі старими псевдонімами), усі потрібні їм текстури,
+ліцензії й README. Спільні текстури є в кожному модулі, якому вони потрібні. Віртуальні шляхи ті самі, що в повній бібліотеці.
 
 Правила після публікації: шлях не видаляти; центр, розмір і курс ассета не міняти (новий вигляд з іншими габаритами - нова назва);
 нові ассети - більший номер VERSION. Ці правила перевіряє й check_library.py."""
@@ -12,14 +15,15 @@ import fnmatch
 import glob
 import json
 import os
+import re
 import sys
 import shutil
 import subprocess
 import tempfile
+import time
 import zipfile
 
 SRC = os.path.dirname(os.path.realpath(__file__)); ROOT = os.path.dirname(SRC); REL = os.path.join(SRC, 'releases')
-PACK = ('library.txt', 'CREDITS.md', 'LICENSE.txt', 'VERSION', 'README.md')
 TOL = .25                                                                    # м: на стільки можуть зсунутися межі ассета
 # свідомі виправлення хибної геометрії 1.0.0: нові межі (той самий допуск), точка прив'язки й колеса на місці
 CORRECTED = {**{'objects/aircraft/su25_%s.obj' % v: {4: 5.10} for v in ('camo', 'pixel')},      # Су-25: кіль за кресленням, верх 5,10 замість 5,70 м
@@ -139,21 +143,72 @@ def add(z, src, name, data=None):
     finally: zipfile._get_compressor = f
 
 
+HEAD = {'TEXTURE', 'TEXTURE_NORMAL', 'TEXTURE_LIT', 'TEXTURE_NOWRAP', 'TEXTURE_LIT_NOWRAP', 'TEXTURE_NORMAL_NOWRAP', 'TEXTURE_DRAPED', 'TEXTURE_DRAPED_NORMAL', 'TEXTURE_DRAPED_LIT', 'TEXTURE_MAP', 'OBJ', 'FACADE', 'DECAL_LIB'}
+
+
+def needs(real):
+    """файли бібліотеки, на які посилається OBJ, FAC чи POL"""
+    out = set(); d = os.path.dirname(real)
+    for l in open(os.path.join(ROOT, real), encoding='utf-8', errors='replace'):
+        if real.endswith('.obj') and l.startswith(('VT', 'IDX')): break
+        w = l.split()
+        if w and (w[0] in HEAD or w[0].startswith('TEXTURE')):
+            out |= {os.path.normpath(os.path.join(d, q)).replace('\\', '/') for q in w[1:] if re.search(r'\.(png|dds|obj|fac|pol)$', q)}
+    return out
+
+
+def modules():
+    """{категорія: файли objects і textures}; кожен файл бібліотеки має потрапити хоча б в один модуль"""
+    out = {}
+    for real in sorted(set(exports().values())):
+        cat = out.setdefault(real.split('/')[1], set()); todo = [real]
+        while todo:
+            f = todo.pop()
+            if f in cat: continue
+            if not os.path.isfile(os.path.join(ROOT, f)): raise SystemExit('%s посилається на відсутній %s' % (real, f))
+            cat.add(f)
+            if f.endswith(('.obj', '.fac', '.pol')): todo += needs(f)
+    have = {os.path.relpath(f, ROOT).replace('\\', '/') for d in ('objects', 'textures') for f in glob.glob(os.path.join(ROOT, d, '**', '*'), recursive=True) if os.path.isfile(f)}
+    if have - set().union(*out.values()): raise SystemExit('файли, яких не використовує жоден ассет: %s' % sorted(have - set().union(*out.values()))[:20])
+    return out
+
+
+def module_library(cat):
+    """library.txt модуля: шапка, розділи й псевдоніми лише цієї категорії"""
+    out, notes = [], []
+    for k, l in enumerate(open(os.path.join(ROOT, 'library.txt'), encoding='utf-8').read().split('\n')):
+        w = l.split()
+        if k < 3: out.append(l)
+        elif w[:1] == ['EXPORT']:
+            if w[2].split('/')[1] == cat: out += notes + [l]; notes = []
+        elif w and not l.startswith('#'): out += ['', l]; notes = []                          # PUBLIC, DEPRECATED
+        elif w: notes = (notes if notes and notes[-1].startswith('#') else ['']) + [l]
+        else: notes = []
+        if l.startswith('# See README.md'): notes = []
+    return '\n'.join(out).rstrip('\n') + '\n'
+
+
+def write_module(cat, files, D):
+    top = 'UA_Airfields_Library_%s' % cat; out = os.path.join(SRC, '_tmp', 'release', '%s_%s.zip' % (top, version()))
+    with zipfile.ZipFile(out, 'w') as z:
+        z.writestr(zipfile.ZipInfo(top + '/library.txt', time.localtime()[:6]), module_library(cat), zipfile.ZIP_DEFLATED)
+        z.writestr(zipfile.ZipInfo(top + '/README.md', time.localtime()[:6]), open(os.path.join(REL, 'README_package.md'), encoding='utf-8').read().replace('<category>', cat), zipfile.ZIP_DEFLATED)
+        for p in ['CREDITS.md', 'LICENSE.txt', 'VERSION'] + sorted(files): src = os.path.join(ROOT, *p.split('/')); add(z, src, top + '/' + p, D.get(src))
+    with zipfile.ZipFile(out) as z:
+        if z.testzip(): raise SystemExit('пошкоджений файл в архіві: %s' % z.testzip())
+    size = os.path.getsize(out)
+    if size >= 2 ** 31: raise SystemExit('%s завеликий для GitHub Releases: має бути < 2 ГіБ' % out)
+    print(os.path.basename(out), 'файлів', len(files) + 5, 'МБ %.1f' % (size / 1e6), 'розпаковано МБ %.1f' % (sum(os.path.getsize(os.path.join(ROOT, f)) for f in files) / 1e6), flush=True)
+
+
 def pack():
     old = latest()
     if not old or old['version'] != version(): raise SystemExit('немає знімка для %s: спершу freeze' % version())
     bad = compatibility()
     if bad: raise SystemExit('\n'.join(bad))
-    out = os.path.join(SRC, '_tmp', 'UA_Airfields_Library_%s.zip' % version()); os.makedirs(os.path.dirname(out), exist_ok=True); n = 0
-    D = tight(sorted(glob.glob(os.path.join(ROOT, 'objects', '**', '*.obj'), recursive=True)))
-    with zipfile.ZipFile(out, 'w') as z:
-        for p in list(PACK) + [os.path.relpath(f, ROOT) for d in ('objects', 'textures') for f in sorted(glob.glob(os.path.join(ROOT, d, '**', '*'), recursive=True)) if os.path.isfile(f)]:
-            src = os.path.join(SRC, 'releases', 'README_package.md') if p == 'README.md' else os.path.join(ROOT, p)
-            add(z, src, 'UA_Airfields_Library/' + p.replace('\\', '/'), D.get(src)); n += 1
-    with zipfile.ZipFile(out) as z:
-        if z.testzip(): raise SystemExit('пошкоджений файл в архіві: %s' % z.testzip())
-    if os.path.getsize(out) >= 2 ** 31: raise SystemExit('архів завеликий для GitHub Releases: має бути < 2 ГіБ')
-    print(out, 'файлів', n, 'ГБ %.2f' % (os.path.getsize(out) / 1e9))
+    M = modules(); os.makedirs(os.path.join(SRC, '_tmp', 'release'), exist_ok=True)
+    D = tight(sorted({os.path.join(ROOT, *f.split('/')) for q in M.values() for f in q if f.endswith('.obj')}))
+    for c, q in sorted(M.items()): write_module(c, q, D)                                     # по черзі: add() підміняє компресор для всього zipfile
 
 
 if __name__ == '__main__':

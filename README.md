@@ -11,9 +11,41 @@ Most objects also suit other airfields of the former Soviet Union and Eastern Eu
 
 ### X-Plane 12
 
-1. Download `UA_Airfields_Library_<version>.zip` from the [latest release](https://github.com/501NotImplemented/UA_Airfields_Library/releases/latest) (2.1 GB, about 3.3 GB unpacked).
-2. Unpack the `UA_Airfields_Library` folder into `X-Plane 12/Custom Scenery`.
-3. Restart X-Plane. To update, replace the whole folder.
+The library is split into modules, one for each asset category. They do not depend on each other: take only the ones you, or the sceneries you use, need. All are in the [latest release](https://github.com/501NotImplemented/UA_Airfields_Library/releases/latest).
+
+| Module | Contents | Assets | Download | Unpacked |
+|---|---|---|---|---|
+| `aircraft` | [Aircraft and helicopters](docs/catalog/aircraft.md) | 163 | 1.7 GB | 2.3 GB |
+| `ammo_storage` | [Ammunition storage](docs/catalog/ammo_storage.md) | 4 | 5 MB | 8 MB |
+| `apron` | [Apron equipment and markings](docs/catalog/apron.md) | 32 | 14 MB | 20 MB |
+| `buildings` | [Buildings](docs/catalog/buildings.md) | 33 | 42 MB | 54 MB |
+| `earthworks` | [Earthworks and shelters](docs/catalog/earthworks.md) | 12 | 19 MB | 21 MB |
+| `fences` | [Fences, gates and barriers](docs/catalog/fences.md) | 20 | 13 MB | 15 MB |
+| `field_camp` | [Field camp and camouflage](docs/catalog/field_camp.md) | 13 | 19 MB | 27 MB |
+| `fire_safety` | [Fire safety](docs/catalog/fire_safety.md) | 10 | 11 MB | 14 MB |
+| `flying_start` | [Aeroclub flying start](docs/catalog/flying_start.md) | 26 | 11 MB | 12 MB |
+| `fuel_storage` | [Fuel storage](docs/catalog/fuel_storage.md) | 8 | 19 MB | 21 MB |
+| `ground_equipment` | [Ground equipment](docs/catalog/ground_equipment.md) | 56 | 43 MB | 70 MB |
+| `helipad` | [Helipad](docs/catalog/helipad.md) | 10 | 17 MB | 18 MB |
+| `masts` | [Masts and poles](docs/catalog/masts.md) | 43 | 11 MB | 25 MB |
+| `monuments` | [Aircraft monuments](docs/catalog/monuments.md) | 3 | 21 MB | 30 MB |
+| `navaids` | [Navigation aids](docs/catalog/navaids.md) | 21 | 26 MB | 50 MB |
+| `obstacle_course` | [Obstacle course](docs/catalog/obstacle_course.md) | 8 | 4 MB | 5 MB |
+| `obstacles` | [Obstacles](docs/catalog/obstacles.md) | 13 | 7 MB | 8 MB |
+| `ordnance` | [Ordnance](docs/catalog/ordnance.md) | 9 | 4 MB | 9 MB |
+| `parachute_training` | [Parachute training ground](docs/catalog/parachute_training.md) | 6 | 5 MB | 8 MB |
+| `pavement` | [Pavement](docs/catalog/pavement.md) | 11 | 23 MB | 24 MB |
+| `power` | [Power supply](docs/catalog/power.md) | 24 | 12 MB | 19 MB |
+| `recreation` | [Recreation and sport](docs/catalog/recreation.md) | 19 | 21 MB | 25 MB |
+| `signs` | [Signs and runway markers](docs/catalog/signs.md) | 19 | 22 MB | 22 MB |
+| `stand_numbers` | [Stand numbers 1-20](docs/catalog/stand_numbers.md) | 80 | 4 MB | 5 MB |
+| `vehicles` | [Vehicles](docs/catalog/vehicles.md) | 207 | 804 MB | 2.2 GB |
+| `weather_station` | [Weather station](docs/catalog/weather_station.md) | 12 | 4 MB | 10 MB |
+
+1. If you have version 1.0.0, delete its `UA_Airfields_Library` folder first: it holds the same assets.
+2. Download `UA_Airfields_Library_<module>_<version>.zip` for each module you need.
+3. Unpack the `UA_Airfields_Library_<module>` folder into `X-Plane 12/Custom Scenery`.
+4. Restart X-Plane. To update a module, replace its folder; to remove it, delete the folder.
 
 If you clone the repository instead, `_src` and `docs` are not needed in the simulator.
 
@@ -23,9 +55,9 @@ The library is split into four packages. Each works on its own, so take only wha
 
 | Package | Contents | Download | Unpacked |
 |---|---|---|---|
-| `airfield` | buildings, fences, masts, signs, navigation aids, apron equipment, pavement | 0.2 GB | 0.5 GB |
-| `vehicles` | vehicles, radars, ground support equipment | 0.6 GB | 1.3 GB |
-| `aircraft-transport` | airliners, transports, helicopters, aeroclub aircraft | 0.5 GB | 1.7 GB |
+| `airfield` | buildings, fences, masts, signs, navigation aids, apron and ground equipment, pavement | 0.2 GB | 0.5 GB |
+| `vehicles` | vehicles, radars | 0.7 GB | 1.6 GB |
+| `aircraft-transport` | airliners, transports, helicopters, aeroclub aircraft | 0.7 GB | 1.6 GB |
 | `aircraft-combat` | combat, naval and training aircraft | 0.5 GB | 1.4 GB |
 
 1. Download `UA_Airfields_Library_MSFS2024_<package>_<version>.zip`.
@@ -39,7 +71,7 @@ The packages only add models: nothing appears at an airport until a scenery plac
 **X-Plane 12**
 
 - In World Editor (WED) the assets are in the library list under `ua_airfields`.
-- Tell your users to install this library, version 1.0.0 or newer. Please link to it instead of copying files into your package.
+- Tell your users which modules of this library to install and in which version, or newer. The module name is the second part of the asset path: `ua_airfields/vehicles/...` is in `vehicles`. Please link to the library instead of copying files into your package.
 - Do not submit sceneries that use it to the X-Plane Scenery Gateway: only the default X-Plane library is accepted there.
 - At heading 0 aircraft and vehicles face north. Signs, boards and most buildings face south.
 

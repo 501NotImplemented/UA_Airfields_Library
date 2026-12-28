@@ -131,7 +131,7 @@ python make_<назва>.py [тека виводу]                 генера
 1. Нову чужу модель дописати в `_src/releases/credits.csv`, далі `python make_release.py credits`.
 2. Збільшити `VERSION`, `python check_library.py`, `python make_release.py freeze`: знімок усіх шляхів і меж OBJ у `_src/releases/<версія>.json`.
 3. `python make_previews.py`, далі `python make_catalog.py`: картинки `docs/previews` і каталог `docs/catalog` та перелік у README.md. Нову машину чи літак дописати в NAMES.
-4. `python make_release.py zip`: архів у `_src/_tmp` без `_src`. У ньому README з `_src/releases/README_package.md`.
+4. `python make_release.py zip`, далі `python check_modules.py`: незалежні модулі `_src/_tmp/release/UA_Airfields_Library_<категорія>_<версія>.zip`, по одному на теку `objects/*`. У кожному своя тека, свій `library.txt`, усі потрібні текстури, ліцензії й README з `_src/releases/README_package.md`. `check_modules.py --table` друкує таблицю розмірів для README.
 
 Після публікації шлях не видаляти, а центр, розмір і напрям ассета не міняти: для іншої форми потрібна нова назва. Відхилення меж понад 0,25 м,
 зниклий шлях і нові шляхи без нового номера `check_library.py` показує як помилку. Поки версію не опубліковано, її знімок можна видалити й зробити заново.

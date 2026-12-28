@@ -863,3 +863,17 @@ uaaf_aircraft_su27ub_blue,{3161385f-e427-53eb-9214-fbc54450f16c}
 uaaf_aircraft_su27ub_pixel,{4ec65746-7e34-57eb-bf0f-c8b96fe88f67}
 uaaf_aircraft_tu134ubl_blue,{5351d243-6a65-5d33-99ad-c309916cd505}
 uaaf_aircraft_tu134ubl_stored,{df3298f4-e9bb-568b-be74-c73d7a7030bd}
+uaaf_masts_approach_light_single_lit,{e5adda48-0c8b-556f-8d12-6d6eac4f374c}
+uaaf_masts_approach_light_horizon_30m_lit,{13058ec0-99c5-5cd0-b2b7-02d8502942a7}
+uaaf_masts_approach_mast_3m_lit,{9b65a934-e2ef-56a9-acf7-d3191efeda99}
+uaaf_masts_approach_mast_6m_lit,{c06778f3-477f-5ebc-a664-4d6189bba731}
+uaaf_masts_approach_mast_12m_lit,{5e472ab4-1164-5066-b24f-ac2fcfe00fd7}
+uaaf_masts_projector_light_green_lit,{64f5788c-3702-5ce0-ad0e-6338257c13a7}
+uaaf_masts_projector_light_red_lit,{49458288-e501-5579-bd84-bb4892f6fbce}
+uaaf_masts_projector_light_white_lit,{27a4906c-12ff-5b5d-a218-8394137ca49b}
+uaaf_masts_portable_light_white_lit,{45396f79-0299-5b87-9fee-de950aaff60c}
+uaaf_masts_portable_light_green_lit,{0d786e07-2a73-506a-b0a6-7068a0b0d2a8}
+uaaf_masts_portable_light_red_lit,{2d8ddad6-7ab5-526c-a79d-31a98fe4800f}
+uaaf_masts_portable_floodlight_lit,{c767aed6-a10f-5189-af9d-14979edf49f8}
+uaaf_vehicles_apm90_khaki_lit,{43799f27-4ad7-53b9-9d8b-0462a858230c}
+uaaf_vehicles_apm90_orange_lit,{8f04eb61-a97a-5740-8dcd-176bd247add4}
