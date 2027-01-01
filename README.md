@@ -3,7 +3,7 @@
 Object library for Ukrainian airfields in **X-Plane 12** and **Microsoft Flight Simulator 2024**: static aircraft, airfield vehicles, radars, buildings, fences, navigation aids, signs and more.
 Most objects also suit other airfields of the former Soviet Union and Eastern Europe.
 
-![Version](https://img.shields.io/badge/version-1.0.2-blue) ![X-Plane 12](https://img.shields.io/badge/X--Plane-12-informational) ![MSFS 2024](https://img.shields.io/badge/MSFS-2024-informational)
+![Version](https://img.shields.io/badge/version-1.0.3-blue) ![X-Plane 12](https://img.shields.io/badge/X--Plane-12-informational) ![MSFS 2024](https://img.shields.io/badge/MSFS-2024-informational)
 
 > **Note:** the pictures here are Blender renders. The assets have not all been checked inside the simulators yet, so please report anything that looks wrong in [Issues](https://github.com/501NotImplemented/UA_Airfields_Library/issues).
 
@@ -15,7 +15,7 @@ The library is split into modules, one for each asset category. They do not depe
 
 | Module | Contents | Assets | Download | Unpacked |
 |---|---|---|---|---|
-| `aircraft` | [Aircraft and helicopters](docs/catalog/aircraft.md) | 163 | 1.7 GB | 2.3 GB |
+| `aircraft` | [Aircraft and helicopters](docs/catalog/aircraft.md) | 163 | 1.8 GB | 2.3 GB |
 | `ammo_storage` | [Ammunition storage](docs/catalog/ammo_storage.md) | 4 | 5 MB | 8 MB |
 | `apron` | [Apron equipment and markings](docs/catalog/apron.md) | 32 | 14 MB | 20 MB |
 | `buildings` | [Buildings](docs/catalog/buildings.md) | 33 | 42 MB | 54 MB |
