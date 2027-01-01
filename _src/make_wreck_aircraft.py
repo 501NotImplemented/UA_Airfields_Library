@@ -44,7 +44,7 @@ def bulkhead(t, C):
 
 
 def main(name, C):
-    src = W.read(os.path.join(LIBRARY, 'objects', 'aircraft', name + '.obj')); base = name.split('_')[0]; rng = np.random.default_rng(C['seed']); assert not any(b for l, b, t in src)
+    src = W.read(os.path.join(LIBRARY, 'objects', 'aircraft', name + '.obj')); base = name.split('_')[0]; rng = np.random.default_rng(C['seed']); panes = [np.concatenate([t for l, b, t in src if l == k and b] or [np.zeros((0, 3, 8), np.float32)]) for k in (0, 1)]; src = [q for q in src if not q[1]]
     rgba = np.asarray(Image.open(os.path.join(LIBRARY, 'textures', name + '.png')).convert('RGBA')).astype(np.float32); h, w = rgba.shape[:2]; N = max(h, w); rgb = rgba[..., :3].copy()
     nmp = next(l.split()[1] for l in open(os.path.join(LIBRARY, 'objects', 'aircraft', name + '.obj')) if l.startswith('TEXTURE_NORMAL') or l.startswith('TEXTURE_MAP')); nm = np.asarray(Image.open(os.path.join(LIBRARY, 'objects', 'aircraft', nmp)).convert('RGBA').resize((w, h))).astype(np.float32)
     near, far = (np.concatenate([t for l, b, t in src if l == k]) for k in (0, 1)); near, far = strip(near, C, True), strip(far, C, False); near = bulkhead(near, C) if 'core' in C else near
@@ -67,9 +67,10 @@ def main(name, C):
         H, L = 64 * h // 2048, 288 * w // 2048; y, x = W.free(K, H + 8, L + 8) + 4; q = np.stack([np.broadcast_to(np.arange(L)[None] / L * 1.2, (H, L)), np.broadcast_to(np.arange(H)[:, None] / H * .7, (H, L)), np.zeros((H, L))], 2).reshape(-1, 3).astype(np.float32); g1, g2 = (M.noise3(q, .004, s, 60 + i).reshape(H, L) for i, s in enumerate(((.5, .012, 1), (.16, .03, 1))))
         wd = np.array((112, 102, 88)) * ((1 + .13 * np.clip(g1, -2, 2) + .07 * g2) * (1 - .55 * smooth(1.1, 1.7, g1)))[..., None]; e = L - H; yy, xx = np.mgrid[:H, :H] / H - .5; rr = np.hypot(xx + .12, yy - .08); wd[:, e:] = np.array((104, 92, 76)) * (1 + .12 * np.sin(rr * 70) - .25 * (rr > .52))[..., None]
         out[y - 3:y + H + 3, x - 3:x + L + 3] = cv2.copyMakeBorder(wd.astype(np.float32), 3, 3, 3, 3, cv2.BORDER_REPLICATE); nm[y - 3:y + H + 3, x - 3:x + L + 3] = (128, 128, 0, 14); wood = W.cribs(solid[0], C, ((x + 2) / w, 1 - (y + H - 2) / h, (x + e - 2) / w, 1 - (y + 2) / h, (x + e + 2) / w, (x + L - 2) / w), rng)
+    clear = rgba[..., 3] < 200; out[clear] = (104, 104, 92); al = np.where(clear, 150, 255)[..., None]; out = np.concatenate([out, al], 2) if clear.any() else out      # скло кабіни в пилюці
     Image.fromarray(out.clip(0, 255).astype(np.uint8)).save(texture_path('wreck_%s.png' % name), compress_level=9); ns = Image.fromarray(nm.clip(0, 255).astype(np.uint8), 'RGBA'); ns.resize((min(w, 2048), min(h, 2048 * h // w)), Image.BOX).save(texture_path('wreck_%s_NML.png' % base), compress_level=9)
     lods, D = [], [0] + list(C['lod'])
-    for l in (0, 1): m = Mesh(); m.tris = [tuple((tuple(p[:3]), tuple(p[3:6]), tuple(p[6:8])) for p in t) for t in solid[l]] + wood.tris; lods.append((D[l], D[l + 1], [(m, [])]))
+    for l in (0, 1): m = Mesh(); m.tris = [tuple((tuple(p[:3]), tuple(p[3:6]), tuple(p[6:8])) for p in t) for t in solid[l]] + wood.tris; g = Mesh(); g.tris = [tuple((tuple(p[:3]), tuple(p[3:6]), tuple(p[6:8])) for p in t) for t in (W.settle(panes[l], C) if len(panes[l]) else [])]; lods.append((D[l], D[l + 1], [(m, ['ATTR_no_blend\t0.5']), (g, ['ATTR_blend'])] if g.tris else [(m, [])]))
     write_obj8(object_path('aircraft/wreck_%s.obj' % name), lods, '../../textures/wreck_%s.png' % name, '../../textures/wreck_%s_NML.png' % base); print(name, (w, h), 'трикутників', len(near), len(far), 'низ', solid[0][..., 2].min().round(3), 'метал', bare[K].mean().round(3))
 
 

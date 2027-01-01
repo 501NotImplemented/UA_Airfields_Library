@@ -337,6 +337,6 @@ Size is width x length x height at heading 0. In WED the path is `ua_airfields/a
 <td align="center" valign="top" width="25%"><a name="wreck_an2_hull"></a><img src="../previews/aircraft/wreck_an2_hull.jpg" width="200" alt="Derelict An-2, hull"><br><b>Derelict An-2, hull</b><br><code>wreck_an2_hull</code><br>3.7 x 11.1 x 3.79 m</td>
 <td align="center" valign="top" width="25%"><a name="wreck_an2_torn"></a><img src="../previews/aircraft/wreck_an2_torn.jpg" width="200" alt="Derelict An-2, torn"><br><b>Derelict An-2, torn</b><br><code>wreck_an2_torn</code><br>18.2 x 12 x 4.34 m</td>
 <td align="center" valign="top" width="25%"><a name="wreck_an24_white"></a><img src="../previews/aircraft/wreck_an24_white.jpg" width="200" alt="Derelict An-24, white"><br><b>Derelict An-24, white</b><br><code>wreck_an24_white</code><br>29.2 x 23.6 x 8.34 m</td>
-<td align="center" valign="top" width="25%"><a name="wreck_mi8_blue"></a><img src="../previews/aircraft/wreck_mi8_blue.jpg" width="200" alt="Derelict Mi-8, blue"><br><b>Derelict Mi-8, blue</b><br><code>wreck_mi8_blue</code><br>3.58 x 19.6 x 4.83 m</td>
+<td align="center" valign="top" width="25%"><a name="wreck_mi8_blue"></a><img src="../previews/aircraft/wreck_mi8_blue.jpg" width="200" alt="Derelict Mi-8, blue"><br><b>Derelict Mi-8, blue</b><br><code>wreck_mi8_blue</code><br>3.58 x 20 x 4.83 m</td>
 </tr>
 </table>

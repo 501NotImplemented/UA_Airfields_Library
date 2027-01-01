@@ -1,0 +1,8185 @@
+{
+"bounds": {
+"objects/aircraft/a22_white.obj": [
+-4.78,
+0.0,
+-2.4,
+4.78,
+2.41,
+3.77
+],
+"objects/aircraft/a22_yellow.obj": [
+-4.78,
+0.0,
+-2.4,
+4.78,
+2.41,
+3.77
+],
+"objects/aircraft/an124_blue.obj": [
+-36.4,
+0.0,
+-32.71,
+36.4,
+20.55,
+36.39
+],
+"objects/aircraft/an124_white.obj": [
+-36.4,
+0.0,
+-32.71,
+36.4,
+20.55,
+36.39
+],
+"objects/aircraft/an12_blue.obj": [
+-18.89,
+-0.01,
+-16.43,
+18.89,
+10.53,
+16.52
+],
+"objects/aircraft/an12_grey.obj": [
+-18.89,
+-0.01,
+-16.43,
+18.89,
+10.53,
+16.52
+],
+"objects/aircraft/an12_grey_26.obj": [
+-18.89,
+-0.01,
+-16.43,
+18.89,
+10.53,
+16.52
+],
+"objects/aircraft/an12_red.obj": [
+-18.89,
+-0.01,
+-16.43,
+18.89,
+10.53,
+16.52
+],
+"objects/aircraft/an140_blue.obj": [
+-12.25,
+0.0,
+-11.18,
+12.25,
+8.2,
+11.4
+],
+"objects/aircraft/an140_red.obj": [
+-12.25,
+0.0,
+-11.18,
+12.25,
+8.2,
+11.4
+],
+"objects/aircraft/an148_blue.obj": [
+-14.45,
+0.0,
+-14.43,
+14.45,
+8.32,
+14.73
+],
+"objects/aircraft/an148_ua.obj": [
+-14.45,
+0.0,
+-14.43,
+14.45,
+8.32,
+14.73
+],
+"objects/aircraft/an22_stored.obj": [
+-32.26,
+0.0,
+-26.04,
+32.26,
+13.31,
+31.38
+],
+"objects/aircraft/an22_white.obj": [
+-32.26,
+0.0,
+-26.04,
+32.26,
+13.31,
+31.38
+],
+"objects/aircraft/an24_stripes.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/an24_ua_blue.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/an24_ua_grey.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/an24_ua_stripe.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/an24_white.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/an26_grey.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.3,
+12.43
+],
+"objects/aircraft/an26_white.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.3,
+12.43
+],
+"objects/aircraft/an28_blue.obj": [
+-11.03,
+0.0,
+-5.66,
+11.03,
+4.88,
+7.4
+],
+"objects/aircraft/an28_ua.obj": [
+-11.03,
+0.0,
+-5.66,
+11.03,
+4.88,
+7.4
+],
+"objects/aircraft/an2_parked.obj": [
+-9.1,
+0.0,
+-2.37,
+9.1,
+4.34,
+9.98
+],
+"objects/aircraft/an30_grey.obj": [
+-14.62,
+0.0,
+-11.83,
+14.62,
+8.3,
+12.43
+],
+"objects/aircraft/an30_white.obj": [
+-14.62,
+0.0,
+-11.83,
+14.62,
+8.3,
+12.43
+],
+"objects/aircraft/an32_white.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.45,
+12.43
+],
+"objects/aircraft/an32p_red.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.45,
+12.43
+],
+"objects/aircraft/an72_stored.obj": [
+-15.76,
+0.0,
+-14.02,
+15.76,
+8.75,
+14.02
+],
+"objects/aircraft/an72_ua.obj": [
+-15.76,
+0.0,
+-14.02,
+15.76,
+8.75,
+14.02
+],
+"objects/aircraft/an74_antonov.obj": [
+-15.76,
+0.0,
+-14.02,
+15.76,
+8.75,
+14.02
+],
+"objects/aircraft/an74_ua.obj": [
+-15.76,
+0.0,
+-14.02,
+15.76,
+8.75,
+14.02
+],
+"objects/aircraft/be12_stored.obj": [
+-15.13,
+0.0,
+-9.93,
+15.13,
+8.31,
+20.23
+],
+"objects/aircraft/be12_ua.obj": [
+-15.13,
+0.0,
+-9.93,
+15.13,
+8.31,
+20.23
+],
+"objects/aircraft/blanik_silver.obj": [
+-7.63,
+0.0,
+-4.24,
+8.23,
+3.2,
+4.24
+],
+"objects/aircraft/blanik_white.obj": [
+-7.63,
+0.0,
+-4.24,
+8.23,
+3.2,
+4.24
+],
+"objects/aircraft/decoy_mig21_green.obj": [
+-3.57,
+0.0,
+-8.95,
+3.57,
+4.08,
+7.15
+],
+"objects/aircraft/decoy_mig21_grey.obj": [
+-3.57,
+0.0,
+-8.95,
+3.57,
+4.08,
+7.15
+],
+"objects/aircraft/glider_trailer.obj": [
+-1.0,
+0.0,
+-5.93,
+1.0,
+2.55,
+4.62
+],
+"objects/aircraft/il18_blue.obj": [
+-18.7,
+0.0,
+-17.95,
+18.7,
+10.33,
+17.85
+],
+"objects/aircraft/il18_white.obj": [
+-18.7,
+0.0,
+-17.95,
+18.7,
+10.33,
+17.85
+],
+"objects/aircraft/il28_grey.obj": [
+-10.74,
+0.0,
+-9.65,
+10.74,
+6.73,
+10.13
+],
+"objects/aircraft/il28_silver.obj": [
+-10.74,
+0.0,
+-9.65,
+10.74,
+6.73,
+10.13
+],
+"objects/aircraft/il38_stored.obj": [
+-18.7,
+0.0,
+-17.95,
+18.7,
+10.33,
+21.97
+],
+"objects/aircraft/il38_ua.obj": [
+-18.7,
+0.0,
+-17.95,
+18.7,
+10.33,
+21.97
+],
+"objects/aircraft/il62_blue.obj": [
+-21.52,
+0.0,
+-26.56,
+21.52,
+12.37,
+26.34
+],
+"objects/aircraft/il62_ua.obj": [
+-21.52,
+0.0,
+-26.56,
+21.52,
+12.37,
+26.34
+],
+"objects/aircraft/il76_blue.obj": [
+-25.25,
+-0.0,
+-23.25,
+25.25,
+14.85,
+23.12
+],
+"objects/aircraft/il76_white.obj": [
+-25.25,
+-0.0,
+-23.25,
+25.25,
+14.85,
+23.12
+],
+"objects/aircraft/il76_yellow.obj": [
+-25.25,
+-0.0,
+-23.25,
+25.25,
+14.85,
+23.12
+],
+"objects/aircraft/il78_blue.obj": [
+-25.25,
+-0.0,
+-23.25,
+25.25,
+14.85,
+23.12
+],
+"objects/aircraft/ka25_pl.obj": [
+-6.86,
+0.0,
+-7.87,
+7.33,
+5.37,
+5.85
+],
+"objects/aircraft/ka25_stored.obj": [
+-6.86,
+0.0,
+-7.87,
+7.33,
+5.37,
+5.85
+],
+"objects/aircraft/ka26_agro.obj": [
+-5.67,
+0.0,
+-6.47,
+5.65,
+4.16,
+6.49
+],
+"objects/aircraft/ka26_blue.obj": [
+-5.67,
+0.0,
+-6.47,
+5.65,
+4.16,
+6.49
+],
+"objects/aircraft/ka26_red.obj": [
+-5.67,
+0.0,
+-6.47,
+5.65,
+4.16,
+6.49
+],
+"objects/aircraft/ka27_pl.obj": [
+-6.93,
+0.0,
+-7.93,
+7.27,
+5.45,
+7.95
+],
+"objects/aircraft/ka27_ps.obj": [
+-6.93,
+0.0,
+-7.93,
+7.27,
+5.45,
+7.95
+],
+"objects/aircraft/ka29.obj": [
+-6.93,
+0.0,
+-7.93,
+7.27,
+5.45,
+7.95
+],
+"objects/aircraft/l29_silver.obj": [
+-5.2,
+0.0,
+-4.89,
+5.2,
+2.85,
+5.99
+],
+"objects/aircraft/l29_white.obj": [
+-5.2,
+0.0,
+-4.89,
+5.2,
+2.85,
+5.99
+],
+"objects/aircraft/l39_camo.obj": [
+-4.74,
+0.0,
+-6.1,
+4.74,
+4.78,
+6.04
+],
+"objects/aircraft/l39_grey.obj": [
+-4.74,
+0.0,
+-6.1,
+4.74,
+4.78,
+6.04
+],
+"objects/aircraft/l410_blue.obj": [
+-9.74,
+0.0,
+-7.21,
+9.74,
+5.91,
+7.12
+],
+"objects/aircraft/l410_red.obj": [
+-9.74,
+0.0,
+-7.21,
+9.74,
+5.91,
+7.12
+],
+"objects/aircraft/li2_green.obj": [
+-14.4,
+0.0,
+-9.35,
+14.4,
+5.39,
+10.17
+],
+"objects/aircraft/li2_metal.obj": [
+-14.4,
+0.0,
+-9.35,
+14.4,
+5.84,
+10.17
+],
+"objects/aircraft/mi14_bt.obj": [
+-10.31,
+0.0,
+-10.66,
+10.06,
+7.4,
+14.39
+],
+"objects/aircraft/mi14_pl.obj": [
+-10.31,
+0.0,
+-10.66,
+10.06,
+7.4,
+14.39
+],
+"objects/aircraft/mi24_green.obj": [
+-8.13,
+0.0,
+-9.38,
+8.14,
+5.4,
+9.6
+],
+"objects/aircraft/mi24_grey.obj": [
+-8.13,
+0.0,
+-9.38,
+8.14,
+5.4,
+9.6
+],
+"objects/aircraft/mi26_camo.obj": [
+-15.66,
+0.0,
+-15.66,
+15.66,
+11.76,
+23.67
+],
+"objects/aircraft/mi26_white.obj": [
+-15.66,
+0.0,
+-15.66,
+15.66,
+11.76,
+23.67
+],
+"objects/aircraft/mi2_canvas_cover.obj": [
+-7.37,
+0.0,
+-8.49,
+7.43,
+3.75,
+7.77
+],
+"objects/aircraft/mi2_crimson.obj": [
+-7.22,
+0.0,
+-6.72,
+4.45,
+4.09,
+9.56
+],
+"objects/aircraft/mi2_white.obj": [
+-7.22,
+0.0,
+-6.72,
+4.45,
+4.09,
+9.56
+],
+"objects/aircraft/mi2_yellow.obj": [
+-7.22,
+0.0,
+-6.72,
+4.45,
+4.09,
+9.56
+],
+"objects/aircraft/mi6.obj": [
+-16.82,
+0.0,
+-17.51,
+16.75,
+9.44,
+23.9
+],
+"objects/aircraft/mi6_stored.obj": [
+-16.82,
+0.0,
+-17.51,
+16.75,
+9.44,
+23.9
+],
+"objects/aircraft/mi8_blue.obj": [
+-10.18,
+-0.01,
+-11.54,
+10.2,
+5.71,
+11.54
+],
+"objects/aircraft/mi8_camo.obj": [
+-10.18,
+-0.01,
+-11.54,
+10.2,
+5.71,
+11.54
+],
+"objects/aircraft/mi8_rescue.obj": [
+-10.18,
+-0.01,
+-11.54,
+10.2,
+5.71,
+11.54
+],
+"objects/aircraft/mi8_white.obj": [
+-10.18,
+-0.01,
+-11.54,
+10.2,
+5.71,
+11.54
+],
+"objects/aircraft/mig15bis_metal.obj": [
+-5.04,
+0.0,
+-4.28,
+5.04,
+3.57,
+5.89
+],
+"objects/aircraft/mig15bis_monument.obj": [
+-5.04,
+0.0,
+-4.03,
+5.04,
+5.28,
+6.28
+],
+"objects/aircraft/mig17f_metal.obj": [
+-4.81,
+0.0,
+-4.28,
+4.81,
+3.57,
+6.94
+],
+"objects/aircraft/mig17f_monument.obj": [
+-4.81,
+0.0,
+-4.03,
+4.81,
+5.3,
+7.4
+],
+"objects/aircraft/mig21_camo.obj": [
+-3.58,
+-0.0,
+-7.89,
+3.58,
+4.3,
+7.71
+],
+"objects/aircraft/mig21_metal.obj": [
+-3.58,
+-0.0,
+-7.89,
+3.58,
+4.3,
+7.71
+],
+"objects/aircraft/mig21um_camo.obj": [
+-3.58,
+-0.0,
+-7.35,
+3.58,
+4.3,
+7.84
+],
+"objects/aircraft/mig21um_metal.obj": [
+-3.58,
+-0.0,
+-7.35,
+3.58,
+4.3,
+7.84
+],
+"objects/aircraft/mig23ml_camo.obj": [
+-6.99,
+0.0,
+-10.82,
+6.99,
+4.55,
+6.94
+],
+"objects/aircraft/mig23ml_grey.obj": [
+-6.99,
+0.0,
+-10.82,
+6.99,
+4.55,
+6.94
+],
+"objects/aircraft/mig23mld_brown.obj": [
+-3.77,
+-0.0,
+-8.37,
+3.77,
+4.37,
+8.34
+],
+"objects/aircraft/mig23mld_green.obj": [
+-3.77,
+-0.0,
+-8.37,
+3.77,
+4.37,
+8.34
+],
+"objects/aircraft/mig23ub_camo.obj": [
+-6.99,
+0.0,
+-10.82,
+6.99,
+4.55,
+6.94
+],
+"objects/aircraft/mig23ub_stored.obj": [
+-6.99,
+0.0,
+-10.82,
+6.99,
+4.55,
+6.94
+],
+"objects/aircraft/mig25pd_ua.obj": [
+-7.02,
+0.0,
+-14.37,
+7.02,
+5.96,
+7.89
+],
+"objects/aircraft/mig25rb_stored.obj": [
+-7.02,
+0.0,
+-14.51,
+7.02,
+5.96,
+7.89
+],
+"objects/aircraft/mig25rb_ua.obj": [
+-7.02,
+0.0,
+-14.46,
+7.02,
+5.96,
+7.89
+],
+"objects/aircraft/mig29_grey.obj": [
+-5.52,
+-0.01,
+-8.61,
+5.52,
+4.69,
+8.61
+],
+"objects/aircraft/mig29_pixel.obj": [
+-5.52,
+-0.01,
+-8.61,
+5.52,
+4.69,
+8.61
+],
+"objects/aircraft/pzl101_gawron.obj": [
+-6.37,
+0.0,
+-1.94,
+6.37,
+3.09,
+7.06
+],
+"objects/aircraft/su15_metal.obj": [
+-4.67,
+0.0,
+-12.02,
+4.67,
+5.05,
+9.81
+],
+"objects/aircraft/su15_stored.obj": [
+-4.67,
+0.0,
+-10.53,
+4.67,
+5.05,
+9.81
+],
+"objects/aircraft/su17_camo.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su17_faded.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su17m4r_camo.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su17m4r_faded.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su17um3_camo.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su17um3_faded.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su22m4_grey.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su22m4_nato.obj": [
+-5.27,
+-0.01,
+-9.56,
+5.28,
+4.81,
+9.52
+],
+"objects/aircraft/su24m_grey.obj": [
+-8.83,
+-0.0,
+-12.29,
+8.83,
+6.18,
+12.29
+],
+"objects/aircraft/su24m_pixel.obj": [
+-8.83,
+-0.0,
+-12.29,
+8.83,
+6.18,
+12.29
+],
+"objects/aircraft/su24mr_grey.obj": [
+-8.83,
+-0.0,
+-12.29,
+8.83,
+6.18,
+12.29
+],
+"objects/aircraft/su24mr_pixel.obj": [
+-8.83,
+-0.0,
+-12.29,
+8.83,
+6.18,
+12.29
+],
+"objects/aircraft/su25_camo.obj": [
+-7.15,
+0.0,
+-7.83,
+7.15,
+5.1,
+7.83
+],
+"objects/aircraft/su25_pixel.obj": [
+-7.15,
+0.0,
+-7.83,
+7.15,
+5.1,
+7.83
+],
+"objects/aircraft/su25ub_camo.obj": [
+-7.15,
+0.0,
+-7.83,
+7.15,
+6.08,
+7.83
+],
+"objects/aircraft/su25ub_pixel.obj": [
+-7.15,
+0.0,
+-7.83,
+7.15,
+6.08,
+7.83
+],
+"objects/aircraft/su27_blue.obj": [
+-7.25,
+-0.0,
+-10.98,
+7.25,
+5.95,
+10.97
+],
+"objects/aircraft/su27_pixel.obj": [
+-7.25,
+-0.0,
+-10.98,
+7.25,
+5.95,
+10.97
+],
+"objects/aircraft/su27ub_blue.obj": [
+-7.25,
+-0.0,
+-10.98,
+7.25,
+6.36,
+10.97
+],
+"objects/aircraft/su27ub_pixel.obj": [
+-7.25,
+-0.0,
+-10.98,
+7.25,
+6.36,
+10.97
+],
+"objects/aircraft/su7b_camo.obj": [
+-4.64,
+0.0,
+-10.45,
+4.64,
+5.19,
+7.72
+],
+"objects/aircraft/su7b_metal.obj": [
+-4.64,
+0.0,
+-10.45,
+4.64,
+5.19,
+7.72
+],
+"objects/aircraft/su9_k5.obj": [
+-4.26,
+0.0,
+-10.54,
+4.26,
+5.19,
+7.31
+],
+"objects/aircraft/su9_metal.obj": [
+-4.26,
+0.0,
+-10.54,
+4.26,
+5.19,
+7.31
+],
+"objects/aircraft/trike_blue.obj": [
+-5.01,
+0.0,
+-1.86,
+5.01,
+4.14,
+2.05
+],
+"objects/aircraft/trike_red.obj": [
+-5.01,
+0.0,
+-1.86,
+5.01,
+4.14,
+2.05
+],
+"objects/aircraft/tu134_navy.obj": [
+-14.5,
+-0.01,
+-18.51,
+14.5,
+9.19,
+18.57
+],
+"objects/aircraft/tu134_white.obj": [
+-14.5,
+-0.01,
+-18.51,
+14.5,
+9.19,
+18.57
+],
+"objects/aircraft/tu134ubl_blue.obj": [
+-14.5,
+-0.01,
+-23.33,
+14.5,
+9.19,
+18.57
+],
+"objects/aircraft/tu134ubl_stored.obj": [
+-14.5,
+-0.01,
+-23.33,
+14.5,
+9.19,
+18.57
+],
+"objects/aircraft/tu142_stored.obj": [
+-25.05,
+0.0,
+-26.51,
+25.05,
+13.18,
+26.7
+],
+"objects/aircraft/tu142_ua.obj": [
+-25.05,
+0.0,
+-26.51,
+25.05,
+13.18,
+26.7
+],
+"objects/aircraft/tu154_blue.obj": [
+-18.76,
+0.0,
+-23.93,
+18.76,
+11.18,
+24.25
+],
+"objects/aircraft/tu154_ua.obj": [
+-18.76,
+0.0,
+-23.93,
+18.76,
+11.18,
+24.25
+],
+"objects/aircraft/tu160_stored.obj": [
+-27.84,
+0.0,
+-29.7,
+27.84,
+12.98,
+24.34
+],
+"objects/aircraft/tu160_ua.obj": [
+-27.84,
+0.0,
+-29.7,
+27.84,
+12.98,
+24.34
+],
+"objects/aircraft/tu16_silver.obj": [
+-16.5,
+0.0,
+-17.67,
+16.5,
+10.05,
+18.8
+],
+"objects/aircraft/tu16k_white.obj": [
+-16.5,
+0.0,
+-17.71,
+16.5,
+10.05,
+18.8
+],
+"objects/aircraft/tu22_metal.obj": [
+-11.56,
+-0.01,
+-21.32,
+11.56,
+9.8,
+21.36
+],
+"objects/aircraft/tu22m3_stored.obj": [
+-17.14,
+0.0,
+-26.36,
+17.14,
+11.17,
+16.5
+],
+"objects/aircraft/tu22m3_ua.obj": [
+-17.14,
+0.0,
+-26.36,
+17.14,
+11.17,
+16.5
+],
+"objects/aircraft/tu95_grey.obj": [
+-25.05,
+0.0,
+-24.91,
+25.05,
+13.12,
+24.01
+],
+"objects/aircraft/wilga_red.obj": [
+-5.57,
+0.0,
+-4.02,
+5.57,
+3.15,
+4.21
+],
+"objects/aircraft/wilga_yellow.obj": [
+-5.57,
+0.0,
+-4.02,
+5.57,
+3.15,
+4.21
+],
+"objects/aircraft/wreck_an24_white.obj": [
+-14.62,
+0.0,
+-11.14,
+14.62,
+8.34,
+12.43
+],
+"objects/aircraft/wreck_an2_hull.obj": [
+-1.85,
+0.0,
+-2.01,
+1.85,
+3.79,
+9.05
+],
+"objects/aircraft/wreck_an2_torn.obj": [
+-9.1,
+0.0,
+-2.01,
+9.1,
+4.34,
+9.97
+],
+"objects/aircraft/wreck_mi8_blue.obj": [
+-1.79,
+0.0,
+-8.41,
+1.79,
+4.83,
+11.57
+],
+"objects/aircraft/yak12a.obj": [
+-6.33,
+0.0,
+-1.94,
+6.33,
+2.92,
+7.15
+],
+"objects/aircraft/yak18t_blue.obj": [
+-5.58,
+0.0,
+-4.2,
+5.58,
+3.25,
+4.29
+],
+"objects/aircraft/yak18t_red.obj": [
+-5.58,
+0.0,
+-4.28,
+5.58,
+3.25,
+4.29
+],
+"objects/aircraft/yak28pp_camo.obj": [
+-5.88,
+0.0,
+-9.72,
+5.88,
+4.96,
+12.61
+],
+"objects/aircraft/yak28pp_stored.obj": [
+-5.88,
+0.0,
+-9.79,
+5.88,
+4.96,
+12.61
+],
+"objects/aircraft/yak40_blue.obj": [
+-12.5,
+0.0,
+-10.46,
+12.5,
+6.57,
+9.75
+],
+"objects/aircraft/yak40_navy.obj": [
+-12.5,
+0.0,
+-10.46,
+12.5,
+6.57,
+9.75
+],
+"objects/aircraft/yak42_lviv.obj": [
+-17.44,
+0.0,
+-18.07,
+17.44,
+9.83,
+18.07
+],
+"objects/aircraft/yak52_blue.obj": [
+-4.64,
+-0.0,
+-3.79,
+4.64,
+3.02,
+3.96
+],
+"objects/aircraft/yak52_red.obj": [
+-4.64,
+-0.0,
+-3.79,
+4.64,
+3.02,
+3.96
+],
+"objects/ammo_storage/lightning_mast_18m.obj": [
+-0.45,
+-0.5,
+-0.45,
+0.6,
+18.0,
+0.45
+],
+"objects/ammo_storage/magazine_closed.obj": [
+-9.8,
+-0.5,
+-19.1,
+9.8,
+5.4,
+6.2
+],
+"objects/ammo_storage/magazine_open.obj": [
+-9.8,
+-0.5,
+-19.1,
+9.8,
+5.4,
+6.2
+],
+"objects/ammo_storage/magazine_small.obj": [
+-7.1,
+-0.5,
+-11.7,
+7.1,
+4.02,
+3.6
+],
+"objects/apron/an2_stand_barrier.obj": [
+-9.54,
+0.0,
+-12.04,
+9.54,
+1.4,
+12.04
+],
+"objects/apron/barrier_post.obj": [
+-0.35,
+0.0,
+-0.35,
+0.35,
+1.4,
+0.35
+],
+"objects/apron/barrier_post_leaning.obj": [
+-0.35,
+0.0,
+-0.35,
+0.35,
+1.4,
+0.35
+],
+"objects/apron/barrier_posts_stacked.obj": [
+-1.09,
+-0.0,
+-1.22,
+2.62,
+1.4,
+2.25
+],
+"objects/apron/blast_deflector_concrete_12m.obj": [
+-6.0,
+0.0,
+-3.75,
+6.0,
+3.0,
+0.45
+],
+"objects/apron/blast_deflector_concrete_6m.obj": [
+-3.0,
+0.0,
+-3.75,
+3.0,
+3.0,
+0.45
+],
+"objects/apron/blast_deflector_lattice_12m.obj": [
+-6.01,
+0.0,
+-2.57,
+6.01,
+3.12,
+0.15
+],
+"objects/apron/blast_deflector_lattice_6m.obj": [
+-3.01,
+0.0,
+-2.57,
+3.01,
+3.12,
+0.15
+],
+"objects/apron/fuel_hose_coil.obj": [
+-0.78,
+-0.01,
+-0.76,
+0.83,
+0.22,
+0.81
+],
+"objects/apron/fuel_hose_curve_90.obj": [
+-0.07,
+-0.01,
+-3.07,
+2.99,
+0.13,
+-0.01
+],
+"objects/apron/fuel_hose_nozzle.obj": [
+-0.18,
+-0.01,
+-3.08,
+0.37,
+0.28,
+-0.01
+],
+"objects/apron/fuel_hose_straight_6m.obj": [
+-0.08,
+-0.01,
+-5.99,
+0.08,
+0.13,
+-0.01
+],
+"objects/apron/fuel_hydrant_closed.obj": [
+-1.2,
+-0.0,
+-1.2,
+1.2,
+0.05,
+1.2
+],
+"objects/apron/fuel_hydrant_open.obj": [
+-1.2,
+-0.01,
+-5.99,
+1.2,
+0.98,
+1.2
+],
+"objects/apron/fuel_pump_old.obj": [
+-0.75,
+0.0,
+-0.75,
+0.75,
+1.98,
+0.75
+],
+"objects/apron/fuel_pump_red.obj": [
+-0.75,
+0.0,
+-0.75,
+0.75,
+1.97,
+0.75
+],
+"objects/apron/marker_pole_striped.obj": [
+-0.08,
+0.0,
+-0.08,
+0.75,
+1.93,
+0.08
+],
+"objects/apron/runup_pad_fighter.obj": [
+-10.35,
+-0.05,
+-14.35,
+10.35,
+0.51,
+10.35
+],
+"objects/apron/stand_block_01.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_02.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_03.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_04.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_05.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_06.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_07.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_08.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_09.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_10.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_11.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_12.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/stand_block_blank.obj": [
+-3.04,
+0.0,
+-0.84,
+3.04,
+5.8,
+0.84
+],
+"objects/apron/tiedown_mat.obj": [
+-0.8,
+0.0,
+-0.5,
+0.8,
+0.03,
+0.5
+],
+"objects/buildings/bus_stop_blue.obj": [
+-2.5,
+-0.15,
+-1.24,
+2.5,
+3.1,
+1.55
+],
+"objects/buildings/bus_stop_white.obj": [
+-2.5,
+-0.15,
+-1.24,
+2.5,
+2.6,
+1.55
+],
+"objects/buildings/cabin_siding.obj": [
+-1.92,
+-0.1,
+-2.26,
+1.77,
+3.58,
+2.26
+],
+"objects/buildings/checkpoint_kpp.obj": [
+-3.32,
+-0.25,
+-2.9,
+3.32,
+3.21,
+2.9
+],
+"objects/buildings/command_post_mound.obj": [
+-11.6,
+-0.1,
+-17.67,
+11.6,
+13.39,
+6.58
+],
+"objects/buildings/command_post_mound_b.obj": [
+-11.6,
+-0.1,
+-17.67,
+11.6,
+13.39,
+6.58
+],
+"objects/buildings/container_20ft_checker.obj": [
+-3.11,
+0.0,
+-1.22,
+3.03,
+2.59,
+1.22
+],
+"objects/buildings/container_20ft_flag_stripe.obj": [
+-3.11,
+0.0,
+-1.22,
+3.03,
+2.59,
+1.22
+],
+"objects/buildings/guard_tower_steel.obj": [
+-1.92,
+-0.1,
+-1.92,
+3.69,
+8.0,
+2.33
+],
+"objects/buildings/guard_tower_wood.obj": [
+-1.92,
+-0.1,
+-1.92,
+3.69,
+8.0,
+2.33
+],
+"objects/buildings/hangar_polygonal_roof_20x30m.obj": [
+-13.6,
+-0.3,
+-15.65,
+13.6,
+12.17,
+16.37
+],
+"objects/buildings/hut_plank.obj": [
+-3.32,
+-0.2,
+-2.83,
+3.32,
+3.32,
+2.83
+],
+"objects/buildings/phone_booth.obj": [
+-0.48,
+-0.1,
+-0.48,
+0.48,
+2.21,
+0.5
+],
+"objects/buildings/phone_booth_pair.obj": [
+-0.94,
+-0.1,
+-0.48,
+0.94,
+2.21,
+1.18
+],
+"objects/buildings/stand_shed_01.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_02.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_03.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_04.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_05.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_06.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_07.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_08.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_09.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_10.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_11.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_12.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/stand_shed_blank.obj": [
+-3.13,
+0.0,
+-3.13,
+3.13,
+2.35,
+0.16
+],
+"objects/buildings/tech_hangar_abandoned.obj": [
+-18.65,
+0.0,
+-18.0,
+25.1,
+18.0,
+19.25
+],
+"objects/buildings/tech_hangar_closed.obj": [
+-18.65,
+0.0,
+-18.0,
+25.1,
+18.0,
+19.25
+],
+"objects/buildings/tech_hangar_open.obj": [
+-18.65,
+0.0,
+-18.0,
+25.1,
+18.0,
+19.25
+],
+"objects/buildings/water_tower_rozhnovsky_15m3.obj": [
+-1.52,
+0.0,
+-1.52,
+1.72,
+15.37,
+2.44
+],
+"objects/buildings/water_tower_rozhnovsky_25m3.obj": [
+-1.52,
+0.0,
+-1.52,
+1.72,
+19.77,
+2.44
+],
+"objects/buildings/woodshed_open.obj": [
+-2.3,
+0.0,
+-1.9,
+2.3,
+2.38,
+1.9
+],
+"objects/earthworks/aircraft_shelter_au11_closed.obj": [
+-14.18,
+-0.3,
+-29.87,
+15.02,
+7.09,
+1.83
+],
+"objects/earthworks/aircraft_shelter_au11_no_gates.obj": [
+-14.18,
+-0.3,
+-29.87,
+15.02,
+7.09,
+0.6
+],
+"objects/earthworks/aircraft_shelter_au11_open.obj": [
+-14.18,
+-0.3,
+-29.87,
+15.02,
+7.09,
+1.83
+],
+"objects/earthworks/aircraft_shelter_au13_closed.obj": [
+-16.8,
+-0.3,
+-39.7,
+17.8,
+8.9,
+1.83
+],
+"objects/earthworks/aircraft_shelter_au13_no_gates.obj": [
+-16.8,
+-0.3,
+-39.7,
+17.8,
+8.9,
+0.6
+],
+"objects/earthworks/aircraft_shelter_au13_open.obj": [
+-16.8,
+-0.3,
+-39.7,
+17.8,
+8.9,
+1.83
+],
+"objects/earthworks/earth_bank_straight_20m.obj": [
+-14.0,
+-0.15,
+-4.5,
+14.0,
+3.12,
+4.5
+],
+"objects/earthworks/gun_range_bank.obj": [
+-19.0,
+-0.3,
+-13.5,
+19.0,
+5.27,
+21.0
+],
+"objects/earthworks/gun_range_stand.obj": [
+-3.0,
+-0.16,
+-8.0,
+3.0,
+0.19,
+8.0
+],
+"objects/earthworks/revetment_u_18x20m.obj": [
+-18.0,
+-0.15,
+-29.0,
+18.0,
+3.18,
+4.0
+],
+"objects/earthworks/revetment_u_30x32m.obj": [
+-24.0,
+-0.15,
+-41.0,
+24.0,
+3.17,
+4.0
+],
+"objects/earthworks/sam_revetment_ring.obj": [
+-15.08,
+-0.15,
+-15.07,
+15.08,
+2.33,
+13.93
+],
+"objects/fences/barbed_wire_concrete_posts.fac": null,
+"objects/fences/barrier_arm_down.obj": [
+-0.9,
+-0.25,
+-0.28,
+4.56,
+1.1,
+0.28
+],
+"objects/fences/barrier_arm_up.obj": [
+-0.28,
+-0.25,
+-0.28,
+4.56,
+5.49,
+0.28
+],
+"objects/fences/chainlink_barbed_wire.fac": null,
+"objects/fences/chainlink_concrete_posts.fac": null,
+"objects/fences/chainlink_red_white.fac": null,
+"objects/fences/chainlink_red_white_12m.obj": [
+-0.08,
+0.0,
+-0.1,
+12.08,
+1.5,
+0.08
+],
+"objects/fences/chainlink_red_white_3m.obj": [
+-0.08,
+0.0,
+-0.1,
+3.08,
+1.5,
+0.08
+],
+"objects/fences/chainlink_yellow.fac": null,
+"objects/fences/chainlink_yellow_12m.obj": [
+-0.08,
+0.0,
+-0.08,
+12.0,
+1.27,
+0.08
+],
+"objects/fences/chainlink_yellow_3m.obj": [
+-0.08,
+0.0,
+-0.08,
+3.0,
+1.27,
+0.08
+],
+"objects/fences/chainlink_yellow_post.obj": [
+-0.08,
+0.0,
+-0.08,
+0.08,
+1.27,
+0.08
+],
+"objects/fences/concrete_panel_po2_white.fac": null,
+"objects/fences/concrete_panel_po2_yellow.fac": null,
+"objects/fences/framed_mesh_stone_posts.fac": null,
+"objects/fences/framed_mesh_stone_posts_post.obj": [
+-0.07,
+0.0,
+-0.07,
+0.07,
+1.65,
+0.07
+],
+"objects/fences/framed_mesh_stone_posts_segment.obj": [
+-1.38,
+0.0,
+-0.07,
+1.25,
+1.65,
+0.07
+],
+"objects/fences/gate_steel_6m_closed.obj": [
+-3.56,
+-0.3,
+-0.3,
+3.56,
+2.88,
+0.3
+],
+"objects/fences/gate_steel_6m_open.obj": [
+-3.56,
+-0.3,
+-2.85,
+3.56,
+2.88,
+0.3
+],
+"objects/fences/pipe_fence_3m.obj": [
+-1.55,
+0.0,
+-0.05,
+1.55,
+1.12,
+0.05
+],
+"objects/field_camp/camo_net_aircraft.obj": [
+-12.02,
+-0.3,
+-14.02,
+12.02,
+6.52,
+12.72
+],
+"objects/field_camp/camo_net_vehicle.obj": [
+-7.12,
+-0.3,
+-9.12,
+7.12,
+4.21,
+8.72
+],
+"objects/field_camp/camo_screen_10m.obj": [
+-5.05,
+-0.3,
+-2.02,
+5.05,
+3.32,
+2.02
+],
+"objects/field_camp/dining_awning.obj": [
+-3.72,
+-0.2,
+-6.02,
+3.72,
+3.05,
+6.02
+],
+"objects/field_camp/firewood.obj": [
+-0.31,
+-0.2,
+-1.31,
+1.75,
+1.15,
+1.31
+],
+"objects/field_camp/generator_trailer.obj": [
+-0.95,
+-0.01,
+-2.44,
+0.97,
+2.28,
+2.45
+],
+"objects/field_camp/kitchen_kp125.obj": [
+-1.01,
+0.0,
+-2.27,
+1.01,
+3.51,
+1.47
+],
+"objects/field_camp/tent_large_beige.obj": [
+-5.04,
+-0.13,
+-6.75,
+5.04,
+4.22,
+6.75
+],
+"objects/field_camp/tent_large_green.obj": [
+-5.04,
+-0.13,
+-6.75,
+5.04,
+4.22,
+6.75
+],
+"objects/field_camp/tent_small_beige.obj": [
+-4.3,
+-0.13,
+-4.31,
+4.3,
+4.22,
+4.31
+],
+"objects/field_camp/tent_small_green.obj": [
+-4.3,
+-0.13,
+-4.31,
+4.3,
+4.22,
+4.31
+],
+"objects/field_camp/washstand.obj": [
+-0.38,
+-0.0,
+-2.51,
+0.42,
+2.15,
+1.6
+],
+"objects/field_camp/water_trailer.obj": [
+-0.95,
+-0.01,
+-2.49,
+0.95,
+1.76,
+1.37
+],
+"objects/fire_safety/fire_board.obj": [
+-0.6,
+0.0,
+-0.03,
+0.6,
+1.6,
+0.35
+],
+"objects/fire_safety/fire_equipment_box.obj": [
+-0.3,
+0.0,
+-0.37,
+0.53,
+0.9,
+0.34
+],
+"objects/fire_safety/fire_pond_12x18m.obj": [
+-10.55,
+-0.35,
+-13.57,
+10.64,
+2.95,
+13.97
+],
+"objects/fire_safety/fire_pond_12x18m_overgrown.obj": [
+-10.58,
+-0.35,
+-13.55,
+10.62,
+2.95,
+13.97
+],
+"objects/fire_safety/sand_bin.obj": [
+-0.48,
+-0.0,
+-0.25,
+0.48,
+0.83,
+0.55
+],
+"objects/fire_safety/sand_bin_on_skids.obj": [
+-0.68,
+0.0,
+-0.31,
+0.68,
+0.79,
+0.35
+],
+"objects/fire_safety/sand_bin_open.obj": [
+-0.48,
+-0.0,
+-0.32,
+0.48,
+1.47,
+0.55
+],
+"objects/fire_safety/sand_box.obj": [
+-0.52,
+0.0,
+-0.27,
+0.52,
+0.67,
+0.39
+],
+"objects/fire_safety/sand_box_framed.obj": [
+-0.53,
+0.0,
+-0.27,
+0.53,
+1.06,
+0.39
+],
+"objects/fire_safety/sand_box_framed_extinguisher.obj": [
+-0.53,
+0.0,
+-0.27,
+0.53,
+1.19,
+0.39
+],
+"objects/flying_start/boundary_flag_large_red.obj": [
+-0.05,
+-0.3,
+-0.02,
+0.07,
+2.2,
+0.88
+],
+"objects/flying_start/boundary_flag_large_white.obj": [
+-0.05,
+-0.3,
+-0.02,
+0.07,
+2.2,
+0.88
+],
+"objects/flying_start/boundary_flag_red.obj": [
+-0.03,
+-0.3,
+-0.01,
+0.05,
+1.0,
+0.49
+],
+"objects/flying_start/boundary_flag_white.obj": [
+-0.03,
+-0.3,
+-0.01,
+0.05,
+1.0,
+0.49
+],
+"objects/flying_start/landing_t_red.obj": [
+-2.5,
+-0.05,
+-3.0,
+2.5,
+0.07,
+3.0
+],
+"objects/flying_start/landing_t_white.obj": [
+-2.5,
+-0.05,
+-3.0,
+2.5,
+0.07,
+3.0
+],
+"objects/flying_start/sign_day_landmark.obj": [
+-1.5,
+-0.3,
+-1.83,
+1.5,
+1.86,
+0.02
+],
+"objects/flying_start/sign_day_landmark_old.obj": [
+-1.5,
+-0.3,
+-1.83,
+1.5,
+1.86,
+0.02
+],
+"objects/flying_start/sign_hazard_prism.obj": [
+-1.5,
+-0.14,
+-0.3,
+1.5,
+0.52,
+0.3
+],
+"objects/flying_start/sign_hazard_prism_old.obj": [
+-1.5,
+-0.14,
+-0.3,
+1.5,
+0.52,
+0.3
+],
+"objects/flying_start/sign_runway_centre.obj": [
+-0.7,
+-0.15,
+-1.17,
+0.7,
+0.99,
+0.04
+],
+"objects/flying_start/sign_runway_centre_old.obj": [
+-0.7,
+-0.15,
+-1.17,
+0.7,
+0.99,
+0.04
+],
+"objects/flying_start/sign_strip_axis_triangle.obj": [
+-1.5,
+0.0,
+-1.73,
+1.5,
+0.0,
+0.91
+],
+"objects/flying_start/sign_strip_edge_board.obj": [
+-0.6,
+-0.35,
+-0.64,
+0.6,
+1.4,
+0.03
+],
+"objects/flying_start/sign_strip_edge_board_old.obj": [
+-0.6,
+-0.35,
+-0.64,
+0.6,
+1.4,
+0.03
+],
+"objects/flying_start/sign_strip_edge_prism.obj": [
+-0.75,
+-0.14,
+-0.35,
+0.75,
+0.61,
+0.35
+],
+"objects/flying_start/sign_strip_edge_prism_old.obj": [
+-0.75,
+-0.14,
+-0.35,
+0.75,
+0.61,
+0.35
+],
+"objects/flying_start/sign_threshold_prism.obj": [
+-2.45,
+-0.14,
+-0.6,
+2.45,
+1.0,
+0.6
+],
+"objects/flying_start/sign_threshold_prism_old.obj": [
+-2.45,
+-0.14,
+-0.6,
+2.45,
+1.0,
+0.6
+],
+"objects/flying_start/sign_touchdown_prism.obj": [
+-1.5,
+-0.14,
+-0.45,
+1.5,
+0.78,
+0.45
+],
+"objects/flying_start/sign_touchdown_prism_old.obj": [
+-1.5,
+-0.14,
+-0.45,
+1.5,
+0.78,
+0.45
+],
+"objects/flying_start/table_under_canopy.obj": [
+-1.7,
+-0.2,
+-1.42,
+1.7,
+2.48,
+1.42
+],
+"objects/flying_start/table_with_benches.obj": [
+-0.9,
+-0.03,
+-0.9,
+0.9,
+1.51,
+0.9
+],
+"objects/flying_start/wind_flag_red.obj": [
+-0.06,
+-0.3,
+-0.03,
+0.09,
+3.05,
+0.99
+],
+"objects/flying_start/wind_flag_white.obj": [
+-0.06,
+-0.3,
+-0.03,
+0.09,
+3.05,
+0.99
+],
+"objects/flying_start/windsock_pole_5m.obj": [
+-1.93,
+-0.3,
+-1.12,
+1.93,
+4.95,
+2.22
+],
+"objects/fuel_storage/bund_14x12m.obj": [
+-10.8,
+-0.15,
+-9.8,
+10.8,
+1.16,
+9.8
+],
+"objects/fuel_storage/bund_18x18m.obj": [
+-12.8,
+-0.15,
+-12.8,
+12.8,
+1.16,
+12.8
+],
+"objects/fuel_storage/bund_ramp.obj": [
+-4.28,
+-0.15,
+-5.0,
+4.28,
+1.26,
+5.9
+],
+"objects/fuel_storage/tank_buried_50m3.obj": [
+-6.22,
+-0.4,
+-9.39,
+6.22,
+4.37,
+9.6
+],
+"objects/fuel_storage/tank_horizontal_25m3.obj": [
+-2.49,
+0.0,
+-1.38,
+3.19,
+5.48,
+1.7
+],
+"objects/fuel_storage/tank_horizontal_50m3.obj": [
+-4.58,
+0.0,
+-1.38,
+5.28,
+5.48,
+1.7
+],
+"objects/fuel_storage/tank_vertical_200m3.obj": [
+-3.77,
+0.0,
+-4.39,
+3.77,
+7.56,
+4.21
+],
+"objects/fuel_storage/tanks_buried_3x50m3.obj": [
+-10.42,
+-0.4,
+-9.39,
+10.42,
+4.43,
+9.79
+],
+"objects/ground_equipment/an2_service_stairs.obj": [
+-0.77,
+0.0,
+-1.16,
+0.77,
+2.38,
+1.14
+],
+"objects/ground_equipment/an2_towbar.obj": [
+-0.38,
+0.0,
+-1.81,
+0.38,
+0.24,
+1.8
+],
+"objects/ground_equipment/arresting_net_lowered.obj": [
+-46.0,
+-0.09,
+-5.19,
+46.0,
+6.46,
+5.3
+],
+"objects/ground_equipment/arresting_net_raised.obj": [
+-46.0,
+-0.09,
+-5.19,
+46.0,
+6.46,
+5.3
+],
+"objects/ground_equipment/baggage_trolley_empty.obj": [
+-0.74,
+0.0,
+-2.1,
+0.74,
+1.5,
+1.51
+],
+"objects/ground_equipment/baggage_trolley_loaded.obj": [
+-0.74,
+0.0,
+-2.1,
+0.74,
+1.5,
+1.51
+],
+"objects/ground_equipment/baggage_trolley_loaded_2.obj": [
+-0.74,
+0.0,
+-2.1,
+0.74,
+1.5,
+1.51
+],
+"objects/ground_equipment/big_bag.obj": [
+-0.5,
+0.0,
+-0.52,
+0.52,
+1.47,
+0.5
+],
+"objects/ground_equipment/big_bags_6.obj": [
+-1.63,
+0.0,
+-1.08,
+1.65,
+1.47,
+1.11
+],
+"objects/ground_equipment/chemical_drum.obj": [
+-0.29,
+0.0,
+-0.29,
+0.29,
+0.88,
+0.29
+],
+"objects/ground_equipment/chemical_drums_12.obj": [
+-1.59,
+0.0,
+-1.26,
+2.07,
+0.88,
+0.99
+],
+"objects/ground_equipment/cockpit_ladder_mig29.obj": [
+-0.24,
+0.0,
+-1.33,
+0.24,
+0.49,
+1.33
+],
+"objects/ground_equipment/cockpit_ladder_su24.obj": [
+-0.23,
+0.0,
+-1.61,
+0.23,
+0.62,
+1.61
+],
+"objects/ground_equipment/drum_rusty.obj": [
+-0.29,
+0.0,
+-0.29,
+0.29,
+0.86,
+0.29
+],
+"objects/ground_equipment/drum_rusty_lying.obj": [
+-0.29,
+-0.0,
+-0.43,
+0.29,
+0.58,
+0.43
+],
+"objects/ground_equipment/drums_rusty_5.obj": [
+-1.17,
+-0.03,
+-1.69,
+1.76,
+0.86,
+0.44
+],
+"objects/ground_equipment/engine_heater_cart.obj": [
+-0.58,
+0.0,
+-1.06,
+0.57,
+1.65,
+1.07
+],
+"objects/ground_equipment/fertilizer_loader_blue.obj": [
+-1.1,
+-0.01,
+-5.35,
+1.04,
+3.98,
+2.64
+],
+"objects/ground_equipment/fertilizer_loader_red.obj": [
+-1.1,
+-0.01,
+-5.35,
+1.04,
+3.98,
+2.64
+],
+"objects/ground_equipment/fertilizer_pile.obj": [
+-2.86,
+-0.08,
+-2.33,
+2.86,
+1.17,
+2.33
+],
+"objects/ground_equipment/gas_charging_cart.obj": [
+-0.52,
+0.0,
+-0.39,
+0.46,
+1.76,
+0.39
+],
+"objects/ground_equipment/gas_cylinder_cradle.obj": [
+-0.48,
+0.0,
+-0.26,
+0.48,
+0.49,
+0.26
+],
+"objects/ground_equipment/gas_cylinder_rack.obj": [
+-0.96,
+0.0,
+-0.34,
+0.96,
+1.91,
+0.46
+],
+"objects/ground_equipment/pallet_stack.obj": [
+-0.43,
+0.0,
+-0.63,
+0.42,
+1.17,
+0.63
+],
+"objects/ground_equipment/pallet_wood.obj": [
+-0.4,
+0.0,
+-0.6,
+0.4,
+0.14,
+0.6
+],
+"objects/ground_equipment/rolling_ladder_red.obj": [
+-0.35,
+0.0,
+-1.28,
+0.35,
+2.96,
+0.04
+],
+"objects/ground_equipment/scissor_lift_lowered.obj": [
+-2.16,
+0.0,
+-1.34,
+2.72,
+3.12,
+1.29
+],
+"objects/ground_equipment/scissor_lift_raised.obj": [
+-2.14,
+0.0,
+-1.34,
+1.87,
+4.62,
+1.29
+],
+"objects/ground_equipment/service_platform_orange.obj": [
+-2.15,
+0.0,
+-0.62,
+1.64,
+2.52,
+0.72
+],
+"objects/ground_equipment/service_stairs_yellow.obj": [
+-0.05,
+0.0,
+-0.46,
+1.85,
+2.82,
+0.46
+],
+"objects/ground_equipment/steel_drum_lying.obj": [
+-0.43,
+-0.0,
+-0.29,
+0.43,
+0.59,
+0.29
+],
+"objects/ground_equipment/step_box_yellow.obj": [
+-0.38,
+-0.0,
+-0.23,
+0.38,
+0.15,
+0.23
+],
+"objects/ground_equipment/storage_box_tarp.obj": [
+-0.56,
+0.0,
+-0.4,
+0.49,
+0.59,
+0.41
+],
+"objects/ground_equipment/storage_cabinet_red.obj": [
+-0.43,
+0.0,
+-0.3,
+0.43,
+1.12,
+0.34
+],
+"objects/ground_equipment/tail_jack.obj": [
+-0.32,
+0.0,
+-0.35,
+0.32,
+0.76,
+0.2
+],
+"objects/ground_equipment/tall_ladder_3m5.obj": [
+-0.78,
+0.0,
+-1.15,
+0.78,
+3.82,
+0.83
+],
+"objects/ground_equipment/tall_ladder_4m5.obj": [
+-0.59,
+0.0,
+-1.52,
+0.59,
+5.47,
+2.77
+],
+"objects/ground_equipment/towbar_an24_hitched_red.obj": [
+-0.38,
+0.0,
+-4.25,
+0.38,
+1.04,
+0.04
+],
+"objects/ground_equipment/towbar_an24_hitched_yellow.obj": [
+-0.38,
+0.0,
+-4.25,
+0.38,
+1.04,
+0.04
+],
+"objects/ground_equipment/towbar_an24_red.obj": [
+-0.38,
+0.0,
+-4.25,
+0.38,
+0.68,
+-0.0
+],
+"objects/ground_equipment/towbar_an24_yellow.obj": [
+-0.38,
+0.0,
+-4.25,
+0.38,
+0.68,
+-0.0
+],
+"objects/ground_equipment/towbar_fighter_red.obj": [
+-0.48,
+-0.0,
+-2.36,
+0.48,
+0.69,
+2.19
+],
+"objects/ground_equipment/towbar_fighter_yellow.obj": [
+-0.48,
+-0.0,
+-2.36,
+0.48,
+0.69,
+2.19
+],
+"objects/ground_equipment/towbar_tu154_hitched_red.obj": [
+-0.53,
+0.0,
+-5.62,
+0.53,
+1.2,
+0.05
+],
+"objects/ground_equipment/towbar_tu154_hitched_yellow.obj": [
+-0.53,
+0.0,
+-5.62,
+0.53,
+1.2,
+0.05
+],
+"objects/ground_equipment/towbar_tu154_red.obj": [
+-0.53,
+0.0,
+-5.63,
+0.53,
+0.78,
+0.02
+],
+"objects/ground_equipment/towbar_tu154_yellow.obj": [
+-0.53,
+0.0,
+-5.63,
+0.53,
+0.78,
+0.02
+],
+"objects/ground_equipment/trestle_ladder_red.obj": [
+-0.56,
+-0.0,
+-0.88,
+0.56,
+2.6,
+0.88
+],
+"objects/ground_equipment/waste_container_green.obj": [
+-0.57,
+0.0,
+-0.8,
+0.57,
+1.28,
+0.53
+],
+"objects/ground_equipment/waste_container_rusty.obj": [
+-0.57,
+0.0,
+-0.49,
+0.57,
+1.26,
+0.53
+],
+"objects/ground_equipment/waste_yard.obj": [
+-1.75,
+-0.3,
+-1.15,
+1.75,
+1.66,
+1.15
+],
+"objects/ground_equipment/wheel_chock_red.obj": [
+-0.25,
+0.0,
+0.0,
+0.25,
+0.25,
+0.48
+],
+"objects/ground_equipment/wheel_chock_striped.obj": [
+-0.27,
+0.0,
+-0.25,
+0.21,
+0.25,
+0.25
+],
+"objects/ground_equipment/wheel_chocks_pair_red.obj": [
+-0.28,
+0.0,
+-0.85,
+0.39,
+0.25,
+0.83
+],
+"objects/ground_equipment/wheel_chocks_pair_striped.obj": [
+-0.88,
+0.0,
+-0.39,
+0.87,
+0.25,
+0.28
+],
+"objects/ground_equipment/wing_jack.obj": [
+-0.38,
+0.0,
+-0.45,
+0.49,
+1.49,
+0.45
+],
+"objects/helipad/light_green.obj": [
+-0.17,
+-0.12,
+-0.17,
+0.17,
+0.25,
+0.17
+],
+"objects/helipad/light_yellow.obj": [
+-0.17,
+-0.12,
+-0.17,
+0.17,
+0.25,
+0.17
+],
+"objects/helipad/roof_deck_h.obj": [
+-9.0,
+-0.8,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/helipad/roof_deck_hospital.obj": [
+-9.0,
+-0.8,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/helipad/safety_net_3m.obj": [
+-1.51,
+-0.71,
+-1.53,
+1.51,
+0.21,
+0.0
+],
+"objects/helipad/safety_net_corner.obj": [
+-0.16,
+-0.71,
+-1.53,
+1.53,
+0.21,
+0.16
+],
+"objects/helipad/slabs_h_new.obj": [
+-9.0,
+0.0,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/helipad/slabs_h_old.obj": [
+-9.0,
+0.0,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/helipad/slabs_hospital_new.obj": [
+-9.0,
+0.0,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/helipad/slabs_hospital_old.obj": [
+-9.0,
+0.0,
+-9.0,
+9.0,
+0.0,
+9.0
+],
+"objects/masts/antenna_mast_34m.obj": [
+-1.41,
+0.0,
+-0.55,
+1.41,
+34.5,
+0.55
+],
+"objects/masts/approach_light_horizon_30m.obj": [
+-15.22,
+-0.25,
+-0.22,
+15.22,
+1.31,
+0.22
+],
+"objects/masts/approach_light_horizon_30m_lit.obj": [
+-15.22,
+-0.25,
+-0.22,
+15.22,
+1.31,
+0.22
+],
+"objects/masts/approach_light_single.obj": [
+-0.22,
+-0.25,
+-0.22,
+0.22,
+0.91,
+0.22
+],
+"objects/masts/approach_light_single_lit.obj": [
+-0.22,
+-0.25,
+-0.22,
+0.22,
+0.91,
+0.22
+],
+"objects/masts/approach_mast_12m.obj": [
+-2.12,
+-0.25,
+-0.55,
+2.12,
+12.57,
+0.55
+],
+"objects/masts/approach_mast_12m_lit.obj": [
+-2.12,
+-0.25,
+-0.55,
+2.12,
+12.57,
+0.55
+],
+"objects/masts/approach_mast_3m.obj": [
+-2.12,
+-0.25,
+-0.4,
+2.12,
+3.59,
+0.4
+],
+"objects/masts/approach_mast_3m_lit.obj": [
+-2.12,
+-0.25,
+-0.4,
+2.12,
+3.59,
+0.4
+],
+"objects/masts/approach_mast_6m.obj": [
+-2.12,
+-0.25,
+-0.55,
+2.12,
+6.57,
+0.55
+],
+"objects/masts/approach_mast_6m_lit.obj": [
+-2.12,
+-0.25,
+-0.55,
+2.12,
+6.57,
+0.55
+],
+"objects/masts/apron_mast_22m.obj": [
+-1.95,
+-0.3,
+-1.35,
+1.95,
+23.5,
+1.28
+],
+"objects/masts/apron_mast_30m.obj": [
+-1.45,
+-0.3,
+-1.45,
+1.91,
+31.5,
+1.45
+],
+"objects/masts/flagpole_bare_11m.obj": [
+-0.24,
+-0.1,
+-0.24,
+0.24,
+10.96,
+0.24
+],
+"objects/masts/flagpole_tsou_7m.obj": [
+-0.2,
+0.0,
+-0.24,
+1.81,
+7.1,
+0.2
+],
+"objects/masts/floodlight_mast_10m.obj": [
+-0.8,
+-0.3,
+-0.45,
+0.8,
+10.95,
+0.34
+],
+"objects/masts/floodlight_tower_lattice_19m.obj": [
+-1.6,
+-0.3,
+-1.6,
+2.33,
+19.2,
+1.92
+],
+"objects/masts/flush_light_green.obj": [
+-0.2,
+-0.05,
+-0.2,
+0.2,
+0.04,
+0.2
+],
+"objects/masts/flush_light_red.obj": [
+-0.2,
+-0.05,
+-0.2,
+0.2,
+0.04,
+0.2
+],
+"objects/masts/flush_light_white.obj": [
+-0.2,
+-0.05,
+-0.2,
+0.2,
+0.04,
+0.2
+],
+"objects/masts/portable_floodlight.obj": [
+-0.48,
+0.0,
+-0.59,
+0.59,
+1.52,
+0.55
+],
+"objects/masts/portable_floodlight_lit.obj": [
+-0.48,
+0.0,
+-0.59,
+0.59,
+1.52,
+0.55
+],
+"objects/masts/portable_light_green.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/portable_light_green_lit.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/portable_light_red.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/portable_light_red_lit.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/portable_light_white.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/portable_light_white_lit.obj": [
+-0.29,
+0.0,
+-0.18,
+0.29,
+1.0,
+0.33
+],
+"objects/masts/projector_light_green.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/projector_light_green_lit.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/projector_light_red.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/projector_light_red_lit.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/projector_light_white.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/projector_light_white_lit.obj": [
+-0.26,
+-0.12,
+-0.36,
+0.26,
+0.5,
+0.26
+],
+"objects/masts/runway_end_light_red.obj": [
+-0.31,
+-0.12,
+-0.3,
+0.31,
+0.56,
+0.3
+],
+"objects/masts/runway_light_stepped_white.obj": [
+-0.31,
+-0.12,
+-0.3,
+0.31,
+0.56,
+0.3
+],
+"objects/masts/runway_light_white.obj": [
+-0.21,
+-0.05,
+-0.53,
+0.21,
+0.46,
+0.21
+],
+"objects/masts/runway_light_yellow.obj": [
+-0.21,
+-0.05,
+-0.53,
+0.21,
+0.46,
+0.21
+],
+"objects/masts/taxi_light_blue.obj": [
+-0.31,
+-0.12,
+-0.3,
+0.31,
+0.56,
+0.3
+],
+"objects/masts/threshold_light_green.obj": [
+-0.31,
+-0.12,
+-0.3,
+0.31,
+0.56,
+0.3
+],
+"objects/masts/wire_antenna_dipole_40m.obj": [
+-27.22,
+-0.4,
+-5.1,
+27.22,
+12.05,
+5.1
+],
+"objects/masts/wire_antenna_inverted_v.obj": [
+-18.92,
+-0.4,
+-3.84,
+18.92,
+12.1,
+3.84
+],
+"objects/masts/wooden_pole_8m.obj": [
+-0.12,
+0.0,
+-0.14,
+0.12,
+7.8,
+0.12
+],
+"objects/monuments/l39_pylon.obj": [
+-4.74,
+-0.25,
+-11.26,
+4.74,
+7.29,
+4.3
+],
+"objects/monuments/mig21_pylon.obj": [
+-3.58,
+-0.25,
+-10.72,
+3.58,
+10.04,
+4.3
+],
+"objects/monuments/su17_pylon.obj": [
+-5.27,
+-0.25,
+-12.79,
+5.28,
+11.0,
+5.48
+],
+"objects/navaids/ils_cabin.obj": [
+-3.35,
+-0.35,
+-1.95,
+3.35,
+3.42,
+3.02
+],
+"objects/navaids/ils_glideslope_sp80.obj": [
+-6.65,
+-0.4,
+-6.65,
+7.56,
+17.56,
+6.65
+],
+"objects/navaids/ils_localizer_sp80.obj": [
+-18.94,
+-0.25,
+-3.1,
+18.94,
+4.91,
+1.75
+],
+"objects/navaids/marker_beacon_mast.obj": [
+-2.11,
+-0.15,
+-2.42,
+2.11,
+4.86,
+1.27
+],
+"objects/navaids/ndb_antenna_20m.obj": [
+-47.55,
+-0.1,
+-10.05,
+47.55,
+20.22,
+10.05
+],
+"objects/navaids/ndb_antenna_5m.obj": [
+-31.05,
+-0.1,
+-3.55,
+31.05,
+5.0,
+3.55
+],
+"objects/navaids/ndb_cabin.obj": [
+-3.03,
+-0.15,
+-1.23,
+3.03,
+3.24,
+1.82
+],
+"objects/navaids/radar_dome_large.obj": [
+-9.45,
+-0.15,
+-9.45,
+9.45,
+33.26,
+9.45
+],
+"objects/navaids/radar_drl7.obj": [
+-3.43,
+-0.02,
+-3.22,
+5.01,
+8.31,
+3.38
+],
+"objects/navaids/radar_drl7_rot.obj": [
+-4.41,
+-0.02,
+-2.52,
+4.15,
+8.31,
+3.38
+],
+"objects/navaids/radar_orl.obj": [
+-4.18,
+-0.02,
+-5.0,
+2.76,
+9.15,
+3.03
+],
+"objects/navaids/radar_orl_rot.obj": [
+-4.11,
+-0.02,
+-3.07,
+3.79,
+9.15,
+3.03
+],
+"objects/navaids/radar_orl_tower.obj": [
+-4.18,
+-0.02,
+-5.0,
+3.65,
+14.49,
+4.11
+],
+"objects/navaids/radar_orl_tower_rot.obj": [
+-4.11,
+-0.02,
+-4.11,
+3.79,
+14.49,
+4.11
+],
+"objects/navaids/radar_weather.obj": [
+-2.85,
+-0.15,
+-2.85,
+3.57,
+17.6,
+2.85
+],
+"objects/navaids/rsbn4n_green.obj": [
+-3.48,
+-0.06,
+-5.21,
+4.71,
+8.75,
+3.95
+],
+"objects/navaids/rsbn4n_khaki.obj": [
+-3.48,
+-0.06,
+-5.21,
+4.71,
+8.75,
+3.95
+],
+"objects/navaids/rsbn_monitor_mast_green.obj": [
+-2.13,
+-0.1,
+-1.61,
+2.46,
+5.9,
+2.65
+],
+"objects/navaids/rsbn_monitor_mast_khaki.obj": [
+-2.13,
+-0.1,
+-1.61,
+2.46,
+5.9,
+2.65
+],
+"objects/navaids/vdf_antenna.obj": [
+-2.21,
+-0.15,
+-2.21,
+2.21,
+9.65,
+2.21
+],
+"objects/navaids/vdf_shelter.obj": [
+-1.42,
+-0.15,
+-1.95,
+1.29,
+3.69,
+2.94
+],
+"objects/obstacle_course/broken_bridge.obj": [
+-2.6,
+-0.1,
+-13.4,
+2.9,
+2.02,
+1.4
+],
+"objects/obstacle_course/broken_stairs.obj": [
+-1.9,
+-0.1,
+-6.8,
+1.9,
+1.8,
+1.4
+],
+"objects/obstacle_course/course_80m.obj": [
+-3.4,
+-0.12,
+-40.1,
+5.0,
+2.06,
+39.0
+],
+"objects/obstacle_course/ditch_2m.obj": [
+-2.4,
+-0.12,
+-4.0,
+2.41,
+0.34,
+2.0
+],
+"objects/obstacle_course/fence_with_plank.obj": [
+-2.0,
+-0.1,
+-4.0,
+2.0,
+2.06,
+2.0
+],
+"objects/obstacle_course/labyrinth.obj": [
+-1.9,
+-0.1,
+-7.2,
+1.9,
+1.12,
+1.2
+],
+"objects/obstacle_course/trench_and_foxhole.obj": [
+-3.4,
+-0.12,
+-10.6,
+5.0,
+0.72,
+2.4
+],
+"objects/obstacle_course/wall_two_breaches.obj": [
+-2.3,
+-0.1,
+-2.6,
+2.3,
+1.14,
+1.8
+],
+"objects/obstacles/fbs_12_6_6.obj": [
+-0.59,
+0.0,
+-0.3,
+0.59,
+0.58,
+0.3
+],
+"objects/obstacles/fbs_12_6_6_old.obj": [
+-0.59,
+0.0,
+-0.3,
+0.59,
+0.58,
+0.3
+],
+"objects/obstacles/fbs_24_4_6.obj": [
+-1.19,
+0.0,
+-0.2,
+1.19,
+0.58,
+0.2
+],
+"objects/obstacles/fbs_24_5_6.obj": [
+-1.19,
+0.0,
+-0.25,
+1.19,
+0.58,
+0.25
+],
+"objects/obstacles/fbs_24_6_6.obj": [
+-1.19,
+0.0,
+-0.3,
+1.19,
+0.58,
+0.3
+],
+"objects/obstacles/fbs_24_6_6_old.obj": [
+-1.19,
+0.0,
+-0.3,
+1.19,
+0.58,
+0.3
+],
+"objects/obstacles/fbs_9_6_6.obj": [
+-0.44,
+0.0,
+-0.3,
+0.44,
+0.58,
+0.3
+],
+"objects/obstacles/gabion_1x1x1.obj": [
+-0.5,
+-0.0,
+-0.5,
+0.5,
+1.0,
+0.5
+],
+"objects/obstacles/gabion_2x1x1.obj": [
+-1.0,
+-0.0,
+-0.5,
+1.0,
+1.0,
+0.5
+],
+"objects/obstacles/gabion_wall_6x1m.obj": [
+-3.0,
+-0.0,
+-0.5,
+3.0,
+1.0,
+0.5
+],
+"objects/obstacles/gabion_wall_6x2m.obj": [
+-3.0,
+-0.0,
+-0.5,
+3.0,
+2.0,
+0.5
+],
+"objects/obstacles/hedgehog_angle.obj": [
+-0.81,
+-0.02,
+-0.88,
+0.81,
+1.3,
+0.87
+],
+"objects/obstacles/hedgehog_rail.obj": [
+-0.76,
+-0.02,
+-0.87,
+0.76,
+1.3,
+0.87
+],
+"objects/ordnance/drop_tank_cradle.obj": [
+-0.4,
+0.0,
+-2.4,
+0.4,
+0.95,
+2.42
+],
+"objects/ordnance/ofab250_on_timber.obj": [
+-1.12,
+0.0,
+-0.78,
+1.12,
+0.5,
+0.73
+],
+"objects/ordnance/ordnance_crates.obj": [
+-0.6,
+0.0,
+-0.84,
+1.77,
+0.84,
+0.83
+],
+"objects/ordnance/rocket_pods_ub32.obj": [
+-0.58,
+0.0,
+-1.1,
+0.58,
+0.61,
+1.04
+],
+"objects/ordnance/trolley_fab500.obj": [
+-0.38,
+0.0,
+-2.02,
+0.38,
+0.67,
+1.34
+],
+"objects/ordnance/trolley_kmgu.obj": [
+-0.41,
+0.0,
+-2.7,
+0.41,
+0.73,
+1.47
+],
+"objects/ordnance/trolley_ofab250.obj": [
+-0.38,
+0.0,
+-1.92,
+0.38,
+0.59,
+0.69
+],
+"objects/ordnance/trolley_r27.obj": [
+-0.38,
+0.0,
+-2.29,
+0.38,
+0.91,
+2.12
+],
+"objects/ordnance/trolley_r73_pair.obj": [
+-0.51,
+0.0,
+-2.14,
+0.51,
+0.6,
+1.46
+],
+"objects/parachute_training/exit_platform.obj": [
+-1.5,
+0.0,
+-0.38,
+0.95,
+2.07,
+0.38
+],
+"objects/parachute_training/harness_frame_double.obj": [
+-4.12,
+0.0,
+-0.22,
+4.12,
+3.65,
+0.22
+],
+"objects/parachute_training/harness_rack.obj": [
+-1.5,
+0.0,
+-1.71,
+1.5,
+2.78,
+0.4
+],
+"objects/parachute_training/harness_trainer.obj": [
+-0.87,
+0.0,
+-0.87,
+0.87,
+3.08,
+0.87
+],
+"objects/parachute_training/landing_practice_steps.obj": [
+-1.77,
+-0.01,
+-0.62,
+1.88,
+2.77,
+1.16
+],
+"objects/parachute_training/rotating_wheel_trainer.obj": [
+-1.0,
+-0.02,
+-1.42,
+1.0,
+2.97,
+1.42
+],
+"objects/pavement/joint_shrub.obj": [
+-0.87,
+-0.03,
+-0.83,
+1.16,
+1.0,
+0.89
+],
+"objects/pavement/joint_weeds_2m.obj": [
+-0.27,
+-0.03,
+-1.1,
+0.21,
+0.35,
+0.82
+],
+"objects/pavement/joint_weeds_6m.obj": [
+-0.25,
+-0.03,
+-2.95,
+0.25,
+0.36,
+3.04
+],
+"objects/pavement/k1d_steel_planking.pol": null,
+"objects/pavement/pag_slabs_new.pol": null,
+"objects/pavement/pag_slabs_old.pol": null,
+"objects/pavement/pavers_grey.pol": null,
+"objects/pavement/pavers_mixed.pol": null,
+"objects/pavement/pavers_red.pol": null,
+"objects/pavement/slab_broken_6x2m.obj": [
+-1.05,
+-0.17,
+-2.99,
+1.02,
+0.41,
+2.97
+],
+"objects/pavement/slab_rubble.obj": [
+-1.82,
+-0.14,
+-1.94,
+1.74,
+0.8,
+1.82
+],
+"objects/power/cable_marker.obj": [
+-0.09,
+-0.2,
+-0.07,
+0.09,
+0.95,
+0.08
+],
+"objects/power/cable_pit_double.obj": [
+-0.95,
+-0.3,
+-0.7,
+0.95,
+0.29,
+0.7
+],
+"objects/power/cable_pit_round.obj": [
+-0.5,
+-0.3,
+-0.5,
+0.5,
+0.19,
+0.5
+],
+"objects/power/cable_trench_6m.obj": [
+-0.44,
+-0.2,
+-3.0,
+0.44,
+0.14,
+3.0
+],
+"objects/power/diesel_house.obj": [
+-4.0,
+-0.5,
+-2.73,
+2.95,
+4.53,
+3.7
+],
+"objects/power/feeder_booth_brick.obj": [
+-1.46,
+-0.4,
+-1.26,
+1.49,
+2.64,
+1.31
+],
+"objects/power/feeder_booth_checker.obj": [
+-1.46,
+-0.4,
+-1.26,
+1.49,
+2.64,
+1.31
+],
+"objects/power/heat_pipe_6m.obj": [
+-0.62,
+-0.1,
+-3.0,
+0.62,
+0.94,
+3.0
+],
+"objects/power/heat_pipe_corner.obj": [
+-0.62,
+-0.1,
+-0.62,
+3.0,
+0.94,
+3.0
+],
+"objects/power/heat_pipe_end.obj": [
+-0.93,
+-0.15,
+-0.67,
+0.93,
+0.94,
+3.0
+],
+"objects/power/heat_pipe_gate.obj": [
+-0.8,
+-0.1,
+-6.0,
+0.8,
+5.19,
+6.0
+],
+"objects/power/heat_pipe_valve.obj": [
+-0.62,
+-0.1,
+-1.5,
+0.62,
+1.41,
+1.5
+],
+"objects/power/pole_10kv.obj": [
+-0.98,
+-0.5,
+-0.14,
+0.98,
+9.29,
+0.2
+],
+"objects/power/pole_10kv_strut.obj": [
+-0.98,
+-0.5,
+-3.19,
+0.98,
+9.29,
+0.2
+],
+"objects/power/pole_10kv_strut_wires_60m.obj": [
+-0.98,
+-0.5,
+-59.88,
+0.98,
+9.29,
+0.2
+],
+"objects/power/pole_10kv_wires_60m.obj": [
+-0.98,
+-0.5,
+-59.88,
+0.98,
+9.29,
+0.2
+],
+"objects/power/pole_lv.obj": [
+-0.72,
+-0.5,
+-0.13,
+0.72,
+7.6,
+0.16
+],
+"objects/power/pole_lv_lamp.obj": [
+-0.72,
+-0.5,
+-0.13,
+1.8,
+7.6,
+0.16
+],
+"objects/power/pole_lv_lamp_wires_40m.obj": [
+-0.72,
+-0.5,
+-39.88,
+1.8,
+7.6,
+0.16
+],
+"objects/power/pole_lv_strut.obj": [
+-0.72,
+-0.5,
+-2.69,
+0.72,
+7.6,
+0.16
+],
+"objects/power/pole_lv_strut_wires_40m.obj": [
+-0.72,
+-0.5,
+-39.88,
+0.72,
+7.6,
+0.16
+],
+"objects/power/pole_lv_wires_40m.obj": [
+-0.72,
+-0.5,
+-39.88,
+0.72,
+7.6,
+0.16
+],
+"objects/power/switch_cabinet.obj": [
+-0.56,
+-0.4,
+-0.28,
+0.56,
+2.0,
+0.33
+],
+"objects/power/transformer_kiosk.obj": [
+-2.22,
+-0.4,
+-1.16,
+2.23,
+4.28,
+1.54
+],
+"objects/recreation/barbecue.obj": [
+-0.46,
+0.0,
+-0.2,
+0.45,
+1.21,
+0.17
+],
+"objects/recreation/bench_blue_long.obj": [
+-1.8,
+-0.05,
+-0.12,
+1.8,
+0.43,
+0.12
+],
+"objects/recreation/bench_blue_short.obj": [
+-1.2,
+-0.05,
+-0.12,
+1.2,
+0.43,
+0.12
+],
+"objects/recreation/bench_concrete.obj": [
+-0.9,
+0.0,
+-0.36,
+0.9,
+0.86,
+0.21
+],
+"objects/recreation/bench_pallet_white.obj": [
+-0.6,
+0.0,
+-0.44,
+0.6,
+1.1,
+0.4
+],
+"objects/recreation/bench_pallet_wood.obj": [
+-0.6,
+0.0,
+-0.44,
+0.6,
+1.24,
+0.4
+],
+"objects/recreation/corner_flag.obj": [
+-0.02,
+-0.08,
+-0.02,
+0.03,
+1.52,
+0.44
+],
+"objects/recreation/football_goal.obj": [
+-1.01,
+0.0,
+-1.61,
+0.04,
+2.08,
+1.61
+],
+"objects/recreation/gazebo_wooden.obj": [
+-1.44,
+-0.01,
+-1.32,
+1.44,
+2.73,
+1.32
+],
+"objects/recreation/litter_bin_blue.obj": [
+-0.18,
+0.0,
+-0.17,
+0.18,
+0.48,
+0.17
+],
+"objects/recreation/smoking_area.obj": [
+-1.99,
+-0.15,
+-1.99,
+1.99,
+0.89,
+1.29
+],
+"objects/recreation/star_shade_tent.obj": [
+-4.43,
+-0.1,
+-5.11,
+4.43,
+4.66,
+5.11
+],
+"objects/recreation/swing_bench_canopy.obj": [
+-1.07,
+-0.0,
+-0.75,
+1.07,
+2.17,
+0.75
+],
+"objects/recreation/swing_double.obj": [
+-1.25,
+-0.01,
+-0.74,
+1.25,
+2.34,
+0.74
+],
+"objects/recreation/trampoline.obj": [
+-1.88,
+0.0,
+-1.88,
+1.88,
+2.65,
+1.88
+],
+"objects/recreation/tyre_border_5m.obj": [
+-2.48,
+-0.07,
+-0.11,
+2.48,
+0.37,
+0.11
+],
+"objects/recreation/tyre_border_6m.obj": [
+-3.0,
+-0.06,
+-0.11,
+3.0,
+0.34,
+0.11
+],
+"objects/recreation/volleyball_court_lines.obj": [
+-4.5,
+0.0,
+-9.0,
+4.5,
+0.0,
+9.0
+],
+"objects/recreation/volleyball_net.obj": [
+-5.04,
+0.0,
+-0.05,
+5.04,
+2.55,
+0.17
+],
+"objects/signs/aircraft_under_guard.obj": [
+-0.15,
+0.0,
+-0.05,
+0.15,
+0.72,
+-0.0
+],
+"objects/signs/aircraft_under_guard_large.obj": [
+-0.37,
+-0.0,
+-0.43,
+0.37,
+1.26,
+0.19
+],
+"objects/signs/airfield_plan_board.obj": [
+-1.16,
+-0.3,
+-0.84,
+1.16,
+2.37,
+0.09
+],
+"objects/signs/arrow_red.obj": [
+-0.42,
+-0.25,
+-0.05,
+0.42,
+0.61,
+0.02
+],
+"objects/signs/no_entry.obj": [
+-0.2,
+0.0,
+-0.08,
+0.2,
+1.75,
+0.09
+],
+"objects/signs/notice_board_roofed.obj": [
+-1.29,
+-0.3,
+-0.54,
+1.29,
+2.61,
+0.54
+],
+"objects/signs/restricted_area_fence.obj": [
+-0.28,
+0.9,
+0.06,
+0.28,
+1.18,
+0.09
+],
+"objects/signs/restricted_area_ground.obj": [
+-0.28,
+0.0,
+-0.02,
+0.28,
+0.4,
+0.03
+],
+"objects/signs/restricted_area_large_fence.obj": [
+-0.6,
+1.0,
+-0.01,
+0.6,
+1.8,
+0.07
+],
+"objects/signs/restricted_area_large_post.obj": [
+-0.6,
+-0.05,
+-0.13,
+0.6,
+2.14,
+0.13
+],
+"objects/signs/restricted_area_post.obj": [
+-0.28,
+0.0,
+-0.07,
+0.28,
+1.75,
+0.07
+],
+"objects/signs/runway_crossing_warning.obj": [
+-0.58,
+-0.17,
+-0.08,
+0.64,
+1.4,
+0.0
+],
+"objects/signs/runway_edge_marker.obj": [
+-0.6,
+-0.03,
+-0.31,
+0.6,
+0.62,
+0.31
+],
+"objects/signs/runway_end_marker.obj": [
+-1.2,
+-0.03,
+-0.31,
+1.2,
+0.62,
+0.31
+],
+"objects/signs/taxiway_1_aframe.obj": [
+-0.47,
+-0.03,
+-0.21,
+0.47,
+0.42,
+0.21
+],
+"objects/signs/taxiway_1_board.obj": [
+-0.29,
+0.0,
+-0.02,
+0.29,
+1.06,
+0.02
+],
+"objects/signs/taxiway_2_board.obj": [
+-0.29,
+0.0,
+-0.02,
+0.29,
+1.06,
+0.02
+],
+"objects/signs/taxiway_3_board.obj": [
+-0.29,
+0.0,
+-0.02,
+0.29,
+1.06,
+0.02
+],
+"objects/signs/taxiway_4_board.obj": [
+-0.29,
+0.0,
+-0.02,
+0.29,
+1.06,
+0.02
+],
+"objects/stand_numbers/board_01.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_02.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_03.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_04.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_05.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_06.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_07.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_08.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_09.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_10.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_11.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_12.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_13.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_14.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_15.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_16.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_17.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_18.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_19.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_20.obj": [
+-0.11,
+-0.05,
+-0.02,
+0.15,
+0.97,
+0.05
+],
+"objects/stand_numbers/board_large_01.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_02.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_03.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_04.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_05.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_06.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_07.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_08.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_09.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_10.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_11.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_12.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_13.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_14.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_15.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_16.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_17.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_18.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_19.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/board_large_20.obj": [
+-0.31,
+0.0,
+-0.12,
+0.31,
+1.25,
+0.12
+],
+"objects/stand_numbers/painted_01.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_02.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_03.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_04.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_05.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_06.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_07.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_08.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_09.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_10.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_11.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_12.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_13.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_14.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_15.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_16.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_17.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_18.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_19.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_20.obj": [
+-0.8,
+0.0,
+-0.4,
+0.8,
+0.0,
+0.4
+],
+"objects/stand_numbers/painted_large_01.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_02.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_03.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_04.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_05.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_06.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_07.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_08.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_09.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_10.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_11.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_12.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_13.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_14.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_15.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_16.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_17.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_18.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_19.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/stand_numbers/painted_large_20.obj": [
+-1.2,
+0.0,
+-1.5,
+1.2,
+0.0,
+1.5
+],
+"objects/vehicles/aa60_red.obj": [
+-1.72,
+0.0,
+-8.03,
+1.72,
+3.6,
+6.92
+],
+"objects/vehicles/aa8_red.obj": [
+-1.5,
+0.0,
+-4.4,
+1.5,
+3.6,
+4.43
+],
+"objects/vehicles/ac40_khaki.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.91,
+0.3
+],
+"objects/vehicles/ac40_red.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.91,
+0.3
+],
+"objects/vehicles/ac40_ural_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+3.32,
+0.62
+],
+"objects/vehicles/ac40_ural_red.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+3.32,
+0.62
+],
+"objects/vehicles/akzs75_blue.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/akzs75_khaki.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/ambulift_loading.obj": [
+-1.62,
+-0.0,
+-3.05,
+1.62,
+3.82,
+5.41
+],
+"objects/vehicles/ambulift_raised.obj": [
+-1.62,
+-0.0,
+-3.05,
+1.62,
+5.17,
+3.76
+],
+"objects/vehicles/ambulift_travel.obj": [
+-1.28,
+-0.0,
+-3.05,
+1.28,
+3.82,
+3.76
+],
+"objects/vehicles/apa5d_green.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+3.16,
+0.11
+],
+"objects/vehicles/apa5d_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+3.16,
+0.11
+],
+"objects/vehicles/apa80_khaki.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/apa80_yellow.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/apm90_khaki.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.5,
+-0.9
+],
+"objects/vehicles/apm90_khaki_lit.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.5,
+-0.9
+],
+"objects/vehicles/apm90_orange.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.5,
+-0.9
+],
+"objects/vehicles/apm90_orange_lit.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.5,
+-0.9
+],
+"objects/vehicles/appa4_white.obj": [
+-1.27,
+0.0,
+-6.13,
+1.27,
+2.82,
+6.72
+],
+"objects/vehicles/appa4_yellow.obj": [
+-1.27,
+0.0,
+-6.13,
+1.27,
+2.82,
+6.72
+],
+"objects/vehicles/as157_green.obj": [
+-1.29,
+0.0,
+-7.58,
+1.27,
+3.52,
+-0.86
+],
+"objects/vehicles/as157_yellow.obj": [
+-1.29,
+0.0,
+-7.58,
+1.27,
+3.52,
+-0.86
+],
+"objects/vehicles/atmz5_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+2.87,
+0.14
+],
+"objects/vehicles/atmz5_orange.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+2.87,
+0.14
+],
+"objects/vehicles/atz_civil.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.55,
+0.07
+],
+"objects/vehicles/atz_khaki.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.55,
+0.07
+],
+"objects/vehicles/autolift_blue_down.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.57,
+-0.12
+],
+"objects/vehicles/autolift_blue_up.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+4.91,
+-0.12
+],
+"objects/vehicles/autolift_yellow_down.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+3.57,
+-0.12
+],
+"objects/vehicles/autolift_yellow_up.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+4.91,
+-0.12
+],
+"objects/vehicles/belaz7421_yellow.obj": [
+-1.9,
+0.0,
+-4.24,
+1.9,
+2.58,
+4.24
+],
+"objects/vehicles/brdm2_khaki.obj": [
+-1.19,
+-0.0,
+-2.79,
+1.19,
+2.35,
+2.78
+],
+"objects/vehicles/btr70_khaki.obj": [
+-1.44,
+-0.0,
+-3.74,
+1.44,
+2.85,
+3.74
+],
+"objects/vehicles/de226_orange.obj": [
+-1.39,
+-0.0,
+-9.26,
+1.39,
+2.97,
+0.91
+],
+"objects/vehicles/de226_yellow.obj": [
+-1.39,
+-0.0,
+-9.26,
+1.39,
+2.97,
+0.91
+],
+"objects/vehicles/dt75_red.obj": [
+-1.31,
+-0.03,
+-3.1,
+1.31,
+2.73,
+3.1
+],
+"objects/vehicles/dt75_yellow.obj": [
+-1.31,
+-0.03,
+-3.1,
+1.31,
+2.73,
+3.1
+],
+"objects/vehicles/ep006_orange.obj": [
+-0.66,
+-0.01,
+-1.7,
+0.68,
+1.5,
+1.8
+],
+"objects/vehicles/ep006_orange_loaded.obj": [
+-0.66,
+-0.01,
+-1.7,
+0.68,
+1.5,
+1.8
+],
+"objects/vehicles/ep006_yellow.obj": [
+-0.66,
+-0.01,
+-1.7,
+0.68,
+1.5,
+1.8
+],
+"objects/vehicles/ep006_yellow_loaded.obj": [
+-0.66,
+-0.01,
+-1.7,
+0.68,
+1.5,
+1.8
+],
+"objects/vehicles/forklift_lviv_blue.obj": [
+-1.13,
+-0.01,
+-2.78,
+1.13,
+2.7,
+2.19
+],
+"objects/vehicles/forklift_lviv_orange.obj": [
+-1.13,
+-0.01,
+-2.78,
+1.13,
+2.7,
+2.19
+],
+"objects/vehicles/forklift_lviv_yellow.obj": [
+-1.13,
+-0.01,
+-2.78,
+1.13,
+2.7,
+2.19
+],
+"objects/vehicles/gaz51_khaki.obj": [
+-1.15,
+0.0,
+-2.89,
+1.15,
+2.13,
+2.89
+],
+"objects/vehicles/gaz53_blue.obj": [
+-1.21,
+0.0,
+-3.19,
+1.21,
+2.25,
+3.2
+],
+"objects/vehicles/gaz53_khaki.obj": [
+-1.21,
+0.0,
+-3.19,
+1.21,
+2.25,
+3.2
+],
+"objects/vehicles/gaz63_kung_khaki.obj": [
+-1.11,
+-0.01,
+-3.09,
+1.12,
+3.24,
+2.55
+],
+"objects/vehicles/gaz66_kung_grey.obj": [
+-1.14,
+0.0,
+-2.88,
+1.14,
+2.85,
+2.88
+],
+"objects/vehicles/gaz66_kung_khaki.obj": [
+-1.14,
+0.0,
+-2.88,
+1.14,
+2.85,
+2.88
+],
+"objects/vehicles/gaz66_tent_khaki.obj": [
+-1.2,
+0.0,
+-2.77,
+1.2,
+2.83,
+2.8
+],
+"objects/vehicles/gaz66_truck_khaki.obj": [
+-1.17,
+0.0,
+-2.75,
+1.17,
+2.4,
+2.75
+],
+"objects/vehicles/gaz66_truck_orange.obj": [
+-1.17,
+0.0,
+-2.75,
+1.17,
+2.4,
+2.75
+],
+"objects/vehicles/gaz67_tent_sand.obj": [
+-0.88,
+0.0,
+-1.79,
+0.88,
+1.72,
+1.8
+],
+"objects/vehicles/gaz69_tent_green.obj": [
+-1.04,
+0.0,
+-2.01,
+1.04,
+2.03,
+2.01
+],
+"objects/vehicles/gaz69_tent_khaki.obj": [
+-1.04,
+0.0,
+-2.01,
+1.04,
+2.03,
+2.01
+],
+"objects/vehicles/gaz69_tent_white.obj": [
+-1.04,
+0.0,
+-2.01,
+1.04,
+2.03,
+2.01
+],
+"objects/vehicles/glider_winch_blue.obj": [
+-1.41,
+-0.0,
+-7.05,
+1.42,
+3.97,
+5.49
+],
+"objects/vehicles/glider_winch_yellow.obj": [
+-1.41,
+-0.0,
+-7.05,
+1.42,
+3.97,
+5.49
+],
+"objects/vehicles/kamaz5320_tent_khaki.obj": [
+-1.5,
+0.0,
+-3.82,
+1.5,
+3.36,
+3.81
+],
+"objects/vehicles/kamaz5320_tent_orange.obj": [
+-1.5,
+0.0,
+-3.82,
+1.5,
+3.36,
+3.81
+],
+"objects/vehicles/kraz_tug_khaki.obj": [
+-1.35,
+-0.0,
+-3.83,
+1.35,
+2.73,
+4.13
+],
+"objects/vehicles/kraz_tug_yellow.obj": [
+-1.35,
+-0.0,
+-3.83,
+1.35,
+2.73,
+4.13
+],
+"objects/vehicles/kung_box_khaki.obj": [
+-1.17,
+0.0,
+-2.21,
+1.17,
+2.11,
+2.23
+],
+"objects/vehicles/kung_ground_grey.obj": [
+-1.35,
+0.0,
+-4.96,
+1.35,
+3.26,
+0.85
+],
+"objects/vehicles/kung_ground_khaki.obj": [
+-1.35,
+0.0,
+-4.96,
+1.35,
+3.26,
+0.85
+],
+"objects/vehicles/kung_truck_grey.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+4.06,
+0.57
+],
+"objects/vehicles/kung_truck_khaki.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+4.06,
+0.57
+],
+"objects/vehicles/laz42021_orange.obj": [
+-1.57,
+0.0,
+-4.9,
+1.57,
+3.02,
+4.92
+],
+"objects/vehicles/laz42021_white.obj": [
+-1.57,
+0.0,
+-4.9,
+1.57,
+3.02,
+4.92
+],
+"objects/vehicles/laz695_blue.obj": [
+-1.35,
+-0.02,
+-4.6,
+1.35,
+2.95,
+4.59
+],
+"objects/vehicles/laz695_red.obj": [
+-1.35,
+-0.02,
+-4.6,
+1.35,
+2.95,
+4.59
+],
+"objects/vehicles/laz695_yellow.obj": [
+-1.35,
+-0.02,
+-4.6,
+1.35,
+2.95,
+4.59
+],
+"objects/vehicles/liaz677_apron.obj": [
+-1.54,
+-0.03,
+-5.34,
+1.54,
+3.08,
+5.34
+],
+"objects/vehicles/liaz677_red.obj": [
+-1.54,
+-0.03,
+-5.34,
+1.54,
+3.08,
+5.34
+],
+"objects/vehicles/liaz677_yellow.obj": [
+-1.54,
+-0.03,
+-5.34,
+1.54,
+3.08,
+5.34
+],
+"objects/vehicles/maz537_green.obj": [
+-1.48,
+0.0,
+-5.06,
+1.48,
+3.23,
+4.36
+],
+"objects/vehicles/maz537_khaki.obj": [
+-1.48,
+0.0,
+-5.06,
+1.48,
+3.23,
+4.36
+],
+"objects/vehicles/moskvich_beige.obj": [
+-0.82,
+-0.0,
+-2.13,
+0.82,
+1.49,
+2.13
+],
+"objects/vehicles/moskvich_cherry.obj": [
+-0.82,
+-0.0,
+-2.13,
+0.82,
+1.49,
+2.13
+],
+"objects/vehicles/moskvich_green.obj": [
+-0.82,
+-0.0,
+-2.13,
+0.82,
+1.49,
+2.13
+],
+"objects/vehicles/mtz80_blue.obj": [
+-0.99,
+0.0,
+-1.95,
+0.99,
+2.71,
+1.94
+],
+"objects/vehicles/mtz80_red.obj": [
+-0.99,
+0.0,
+-1.95,
+0.99,
+2.71,
+1.94
+],
+"objects/vehicles/mz66_khaki.obj": [
+-1.14,
+0.0,
+-2.82,
+1.14,
+2.4,
+2.83
+],
+"objects/vehicles/mz66_orange.obj": [
+-1.14,
+0.0,
+-2.82,
+1.14,
+2.4,
+2.83
+],
+"objects/vehicles/p15_khaki.obj": [
+-2.15,
+-0.0,
+-3.41,
+2.44,
+6.7,
+3.41
+],
+"objects/vehicles/p15_rot_khaki.obj": [
+-2.75,
+-0.0,
+-3.41,
+2.44,
+6.7,
+3.41
+],
+"objects/vehicles/p15_travel_khaki.obj": [
+-0.81,
+-0.0,
+-3.41,
+2.44,
+3.83,
+3.5
+],
+"objects/vehicles/p18_antenna_green.obj": [
+-6.04,
+-0.0,
+-7.33,
+5.85,
+7.61,
+2.37
+],
+"objects/vehicles/p18_antenna_khaki.obj": [
+-6.04,
+-0.0,
+-7.33,
+5.85,
+7.61,
+2.37
+],
+"objects/vehicles/p18_antenna_rot_green.obj": [
+-6.69,
+-0.0,
+-7.33,
+6.69,
+7.61,
+0.92
+],
+"objects/vehicles/p18_antenna_rot_khaki.obj": [
+-6.69,
+-0.0,
+-7.33,
+6.69,
+7.61,
+0.92
+],
+"objects/vehicles/p18_van_green.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+5.6,
+0.55
+],
+"objects/vehicles/p18_van_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+5.6,
+0.55
+],
+"objects/vehicles/p19_green.obj": [
+-1.44,
+-0.0,
+-7.05,
+3.5,
+7.88,
+0.07
+],
+"objects/vehicles/p19_khaki.obj": [
+-1.44,
+-0.0,
+-7.05,
+3.5,
+7.88,
+0.07
+],
+"objects/vehicles/p19_rot_green.obj": [
+-2.77,
+-0.0,
+-7.05,
+3.08,
+7.88,
+0.36
+],
+"objects/vehicles/p19_rot_khaki.obj": [
+-2.77,
+-0.0,
+-7.05,
+3.08,
+7.88,
+0.36
+],
+"objects/vehicles/p37_green.obj": [
+-4.68,
+-0.01,
+-6.87,
+6.74,
+6.62,
+3.65
+],
+"objects/vehicles/p37_khaki.obj": [
+-4.68,
+-0.01,
+-6.87,
+6.74,
+6.62,
+3.65
+],
+"objects/vehicles/p37_rot_green.obj": [
+-4.87,
+-0.01,
+-5.6,
+5.07,
+6.62,
+3.65
+],
+"objects/vehicles/p37_rot_khaki.obj": [
+-4.87,
+-0.01,
+-5.6,
+5.07,
+6.62,
+3.65
+],
+"objects/vehicles/paz3205_blue.obj": [
+-1.56,
+0.0,
+-3.51,
+1.56,
+2.94,
+3.53
+],
+"objects/vehicles/paz3205_green.obj": [
+-1.56,
+0.0,
+-3.51,
+1.56,
+2.94,
+3.53
+],
+"objects/vehicles/pm130_blue.obj": [
+-1.27,
+0.0,
+-7.75,
+1.27,
+2.49,
+-0.9
+],
+"objects/vehicles/pm130_yellow.obj": [
+-1.27,
+0.0,
+-7.75,
+1.27,
+2.49,
+-0.9
+],
+"objects/vehicles/pr11_empty_khaki.obj": [
+-1.21,
+-0.02,
+-7.17,
+1.21,
+2.44,
+7.15
+],
+"objects/vehicles/pr11_loaded_khaki.obj": [
+-1.21,
+-0.02,
+-7.17,
+1.21,
+2.75,
+7.15
+],
+"objects/vehicles/prv13_green.obj": [
+-1.72,
+-0.01,
+-5.74,
+2.85,
+11.33,
+3.08
+],
+"objects/vehicles/prv13_khaki.obj": [
+-1.72,
+-0.01,
+-5.74,
+2.85,
+11.33,
+3.08
+],
+"objects/vehicles/prv13_nod_green.obj": [
+-1.72,
+-4.72,
+-4.3,
+2.85,
+6.58,
+3.08
+],
+"objects/vehicles/prv13_nod_khaki.obj": [
+-1.72,
+-4.72,
+-4.3,
+2.85,
+6.58,
+3.08
+],
+"objects/vehicles/r140_green.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.55,
+3.66,
+1.05
+],
+"objects/vehicles/r140_khaki.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.55,
+3.66,
+1.05
+],
+"objects/vehicles/r409_deployed_green.obj": [
+-2.69,
+-0.0,
+-7.05,
+2.19,
+11.51,
+1.92
+],
+"objects/vehicles/r409_deployed_khaki.obj": [
+-2.69,
+-0.0,
+-7.05,
+2.19,
+11.51,
+1.92
+],
+"objects/vehicles/r409_green.obj": [
+-1.69,
+-0.0,
+-7.05,
+1.69,
+3.59,
+1.05
+],
+"objects/vehicles/r409_khaki.obj": [
+-1.69,
+-0.0,
+-7.05,
+1.69,
+3.59,
+1.05
+],
+"objects/vehicles/rsp10_green.obj": [
+-1.78,
+-0.0,
+-7.05,
+1.78,
+5.6,
+1.05
+],
+"objects/vehicles/rsp10_khaki.obj": [
+-1.78,
+-0.0,
+-7.05,
+1.78,
+5.6,
+1.05
+],
+"objects/vehicles/rsp6_camo.obj": [
+-1.76,
+-0.01,
+-4.46,
+2.48,
+7.63,
+7.85
+],
+"objects/vehicles/rsp6_checker.obj": [
+-1.76,
+-0.01,
+-4.46,
+2.48,
+7.63,
+7.85
+],
+"objects/vehicles/rsp6_comms_camo.obj": [
+-4.3,
+-0.06,
+-6.75,
+1.35,
+6.78,
+6.5
+],
+"objects/vehicles/rsp6_comms_checker.obj": [
+-4.3,
+-0.06,
+-6.75,
+1.35,
+6.78,
+6.5
+],
+"objects/vehicles/rsp6_comms_khaki.obj": [
+-4.3,
+-0.06,
+-6.75,
+1.35,
+6.78,
+6.5
+],
+"objects/vehicles/rsp6_khaki.obj": [
+-1.76,
+-0.01,
+-4.46,
+2.48,
+7.63,
+7.85
+],
+"objects/vehicles/rsp6_rot_camo.obj": [
+-4.47,
+-0.01,
+-4.46,
+4.47,
+7.63,
+7.0
+],
+"objects/vehicles/rsp6_rot_checker.obj": [
+-4.47,
+-0.01,
+-4.46,
+4.47,
+7.63,
+7.0
+],
+"objects/vehicles/rsp6_rot_khaki.obj": [
+-4.47,
+-0.01,
+-4.46,
+4.47,
+7.63,
+7.0
+],
+"objects/vehicles/s125_launcher_empty.obj": [
+-2.55,
+0.0,
+-3.8,
+2.55,
+2.63,
+3.37
+],
+"objects/vehicles/s125_launcher_loaded.obj": [
+-2.9,
+0.0,
+-4.82,
+2.9,
+4.69,
+3.37
+],
+"objects/vehicles/s75_launcher_empty.obj": [
+-3.04,
+0.0,
+-2.67,
+3.04,
+4.61,
+5.76
+],
+"objects/vehicles/s75_launcher_loaded.obj": [
+-3.04,
+0.0,
+-5.76,
+3.04,
+6.5,
+5.76
+],
+"objects/vehicles/skp11_checker.obj": [
+-1.81,
+0.0,
+-7.58,
+1.92,
+9.2,
+0.57
+],
+"objects/vehicles/skp11_stripes.obj": [
+-1.81,
+0.0,
+-7.58,
+1.92,
+9.2,
+0.57
+],
+"objects/vehicles/snr125_green.obj": [
+-3.02,
+-0.01,
+-3.75,
+3.02,
+7.68,
+2.38
+],
+"objects/vehicles/snr125_khaki.obj": [
+-3.02,
+-0.01,
+-3.75,
+3.02,
+7.68,
+2.38
+],
+"objects/vehicles/spt114_blue_45.obj": [
+-1.18,
+-0.01,
+-4.96,
+1.18,
+5.74,
+3.22
+],
+"objects/vehicles/spt114_blue_54.obj": [
+-1.18,
+-0.01,
+-4.31,
+1.18,
+6.64,
+3.22
+],
+"objects/vehicles/spt114_white_45.obj": [
+-1.18,
+-0.01,
+-4.96,
+1.18,
+5.74,
+3.22
+],
+"objects/vehicles/spt114_white_54.obj": [
+-1.18,
+-0.01,
+-4.31,
+1.18,
+6.64,
+3.22
+],
+"objects/vehicles/spt154_blue_26.obj": [
+-1.18,
+-0.01,
+-3.37,
+1.18,
+3.84,
+3.22
+],
+"objects/vehicles/spt154_blue_33.obj": [
+-1.18,
+-0.01,
+-3.18,
+1.18,
+4.54,
+3.22
+],
+"objects/vehicles/spt154_white_26.obj": [
+-1.18,
+-0.01,
+-3.37,
+1.18,
+3.84,
+3.22
+],
+"objects/vehicles/spt154_white_33.obj": [
+-1.18,
+-0.01,
+-3.18,
+1.18,
+4.54,
+3.22
+],
+"objects/vehicles/t16_blue.obj": [
+-0.87,
+0.0,
+-1.95,
+0.87,
+2.45,
+2.03
+],
+"objects/vehicles/t16_red.obj": [
+-0.87,
+0.0,
+-1.95,
+0.87,
+2.45,
+2.03
+],
+"objects/vehicles/tavria_blue.obj": [
+-0.82,
+0.0,
+-1.85,
+0.82,
+1.43,
+1.85
+],
+"objects/vehicles/tavria_red.obj": [
+-0.82,
+0.0,
+-1.85,
+0.82,
+1.43,
+1.85
+],
+"objects/vehicles/tavria_white.obj": [
+-0.82,
+0.0,
+-1.85,
+0.82,
+1.43,
+1.85
+],
+"objects/vehicles/thermal_truck_khaki.obj": [
+-1.33,
+-0.0,
+-7.51,
+1.33,
+2.84,
+5.0
+],
+"objects/vehicles/thermal_truck_orange.obj": [
+-1.33,
+-0.0,
+-7.51,
+1.33,
+2.84,
+5.0
+],
+"objects/vehicles/tms65_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+3.51,
+0.97
+],
+"objects/vehicles/tz22_khaki.obj": [
+-1.45,
+-0.0,
+-15.22,
+1.5,
+3.33,
+0.16
+],
+"objects/vehicles/tz22_yellow.obj": [
+-1.45,
+-0.0,
+-15.22,
+1.5,
+3.33,
+0.16
+],
+"objects/vehicles/tz5_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+2.8,
+0.17
+],
+"objects/vehicles/tz5_yellow.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.39,
+2.8,
+0.17
+],
+"objects/vehicles/tz60_khaki.obj": [
+-1.62,
+0.0,
+-5.06,
+1.62,
+3.96,
+18.64
+],
+"objects/vehicles/tz60_orange.obj": [
+-1.62,
+0.0,
+-5.06,
+1.62,
+3.96,
+18.64
+],
+"objects/vehicles/uaz452_airstair.obj": [
+-1.14,
+-0.05,
+-2.55,
+1.13,
+3.79,
+3.29
+],
+"objects/vehicles/uaz452_blue.obj": [
+-1.14,
+0.0,
+-2.27,
+1.13,
+2.13,
+2.27
+],
+"objects/vehicles/uaz452_follow_me.obj": [
+-1.14,
+0.0,
+-2.27,
+1.13,
+2.58,
+2.27
+],
+"objects/vehicles/uaz452_green.obj": [
+-1.14,
+0.0,
+-2.27,
+1.13,
+2.13,
+2.27
+],
+"objects/vehicles/uaz469_green.obj": [
+-0.98,
+0.0,
+-2.07,
+0.98,
+1.98,
+2.09
+],
+"objects/vehicles/uaz469_grey.obj": [
+-0.98,
+0.0,
+-2.07,
+0.98,
+1.98,
+2.09
+],
+"objects/vehicles/ump350_hoses_khaki.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.2
+],
+"objects/vehicles/ump350_hoses_yellow.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.2
+],
+"objects/vehicles/ump350_khaki.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/ump350_yellow.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+2.65,
+0.07
+],
+"objects/vehicles/upg300_khaki.obj": [
+-1.28,
+-0.0,
+-7.05,
+1.28,
+2.55,
+0.61
+],
+"objects/vehicles/upg300_yellow.obj": [
+-1.28,
+-0.0,
+-7.05,
+1.28,
+2.55,
+0.61
+],
+"objects/vehicles/ural_command_post_deployed_green.obj": [
+-4.16,
+-0.18,
+-7.33,
+6.31,
+10.91,
+5.78
+],
+"objects/vehicles/ural_command_post_deployed_khaki.obj": [
+-4.16,
+-0.18,
+-7.33,
+6.31,
+10.91,
+5.78
+],
+"objects/vehicles/ural_command_post_green.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.53,
+4.63,
+0.76
+],
+"objects/vehicles/ural_command_post_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.53,
+4.63,
+0.76
+],
+"objects/vehicles/ural_kung_green.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.53,
+3.57,
+0.76
+],
+"objects/vehicles/ural_kung_khaki.obj": [
+-1.39,
+-0.0,
+-7.33,
+1.53,
+3.57,
+0.76
+],
+"objects/vehicles/vaz2101_blue.obj": [
+-0.83,
+0.0,
+-2.03,
+0.85,
+1.34,
+2.03
+],
+"objects/vehicles/vaz2101_red.obj": [
+-0.83,
+0.0,
+-2.03,
+0.85,
+1.34,
+2.03
+],
+"objects/vehicles/vaz2101_white.obj": [
+-0.83,
+0.0,
+-2.03,
+0.85,
+1.34,
+2.03
+],
+"objects/vehicles/volga_black.obj": [
+-1.04,
+-0.02,
+-2.37,
+1.04,
+1.48,
+2.36
+],
+"objects/vehicles/volga_grey.obj": [
+-1.04,
+-0.02,
+-2.37,
+1.04,
+1.48,
+2.36
+],
+"objects/vehicles/volga_white.obj": [
+-1.04,
+-0.02,
+-2.37,
+1.04,
+1.48,
+2.36
+],
+"objects/vehicles/vz20_khaki.obj": [
+-1.27,
+-0.0,
+-7.05,
+1.27,
+2.54,
+0.07
+],
+"objects/vehicles/wind_machine_khaki.obj": [
+-1.43,
+-0.0,
+-4.72,
+1.33,
+2.82,
+4.88
+],
+"objects/vehicles/wind_machine_yellow.obj": [
+-1.43,
+-0.0,
+-4.72,
+1.33,
+2.82,
+4.88
+],
+"objects/vehicles/wreck_gaz51_cab_green.obj": [
+-1.11,
+0.0,
+-2.86,
+1.11,
+1.86,
+2.86
+],
+"objects/vehicles/wreck_gaz69_rust.obj": [
+-0.88,
+0.0,
+-1.9,
+0.88,
+1.52,
+1.9
+],
+"objects/vehicles/wreck_laz695_red.obj": [
+-1.3,
+0.0,
+-4.59,
+1.39,
+2.74,
+4.6
+],
+"objects/vehicles/wreck_luaz967_khaki.obj": [
+-0.86,
+-0.0,
+-1.95,
+0.86,
+0.89,
+1.94
+],
+"objects/vehicles/wreck_raf2203_white.obj": [
+-1.21,
+-0.0,
+-2.54,
+1.21,
+1.79,
+2.54
+],
+"objects/vehicles/wreck_zaz968_blue.obj": [
+-0.75,
+0.0,
+-1.87,
+0.79,
+1.34,
+1.88
+],
+"objects/vehicles/wreck_zil157_khaki.obj": [
+-1.19,
+0.0,
+-3.43,
+1.12,
+2.82,
+3.39
+],
+"objects/vehicles/zaz968_beige.obj": [
+-0.78,
+0.0,
+-1.87,
+0.77,
+1.46,
+1.88
+],
+"objects/vehicles/zaz968_blue.obj": [
+-0.78,
+0.0,
+-1.87,
+0.77,
+1.46,
+1.88
+],
+"objects/vehicles/zaz968_orange.obj": [
+-0.78,
+0.0,
+-1.87,
+0.77,
+1.46,
+1.88
+],
+"objects/vehicles/zil130_semitrailer_blue.obj": [
+-1.27,
+0.0,
+-4.27,
+1.27,
+2.41,
+4.38
+],
+"objects/vehicles/zil130_tug_blue.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+2.58,
+-0.64
+],
+"objects/vehicles/zil130_tug_yellow.obj": [
+-1.27,
+0.0,
+-7.58,
+1.27,
+2.58,
+-0.64
+],
+"objects/vehicles/zil131_kung_green.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+3.49,
+1.05
+],
+"objects/vehicles/zil131_kung_khaki.obj": [
+-1.29,
+-0.0,
+-7.05,
+1.27,
+3.49,
+1.05
+],
+"objects/vehicles/zil157_blue.obj": [
+-1.21,
+0.0,
+-3.42,
+1.21,
+2.94,
+3.41
+],
+"objects/vehicles/zil157_khaki.obj": [
+-1.21,
+0.0,
+-3.42,
+1.21,
+2.94,
+3.41
+],
+"objects/vehicles/zil157_tent_khaki.obj": [
+-1.21,
+0.0,
+-3.42,
+1.21,
+2.98,
+3.41
+],
+"objects/vehicles/zis5_khaki.obj": [
+-1.08,
+-0.01,
+-2.98,
+1.08,
+2.18,
+2.98
+],
+"objects/vehicles/zu23_khaki.obj": [
+-1.59,
+0.0,
+-2.5,
+1.6,
+1.65,
+2.5
+],
+"objects/weather_station/icing_stand.obj": [
+-0.56,
+-0.05,
+-0.59,
+0.59,
+2.33,
+1.04
+],
+"objects/weather_station/instrument_shelter.obj": [
+-0.54,
+-0.05,
+-1.38,
+0.54,
+2.46,
+0.46
+],
+"objects/weather_station/observer_steps.obj": [
+-0.27,
+-0.01,
+-0.92,
+0.28,
+1.54,
+-0.01
+],
+"objects/weather_station/plot_22x19m.obj": [
+-11.08,
+-0.05,
+-9.58,
+11.08,
+13.18,
+9.58
+],
+"objects/weather_station/plot_26x26m.obj": [
+-13.08,
+-0.05,
+-13.08,
+13.08,
+13.18,
+13.08
+],
+"objects/weather_station/plot_fence_22x19m.obj": [
+-11.08,
+-0.05,
+-9.58,
+11.08,
+1.44,
+9.58
+],
+"objects/weather_station/plot_fence_26x26m.obj": [
+-13.08,
+-0.05,
+-13.08,
+13.08,
+1.44,
+13.08
+],
+"objects/weather_station/pluviograph.obj": [
+-0.27,
+-0.05,
+-1.09,
+0.27,
+2.0,
+0.18
+],
+"objects/weather_station/rain_gauge.obj": [
+-0.39,
+-0.05,
+-1.38,
+0.39,
+2.0,
+0.39
+],
+"objects/weather_station/snow_stake.obj": [
+-0.05,
+-0.05,
+-0.06,
+0.05,
+2.0,
+0.01
+],
+"objects/weather_station/sunshine_recorder.obj": [
+-0.16,
+-0.05,
+-0.16,
+0.16,
+2.0,
+0.16
+],
+"objects/weather_station/wind_mast_12m.obj": [
+-4.06,
+-0.05,
+-4.66,
+4.06,
+13.18,
+2.41
+]
+},
+"paths": {
+"ua_af/buildings/cabin_siding.obj": "objects/buildings/cabin_siding.obj",
+"ua_af/fences/fence_12m.obj": "objects/fences/chainlink_yellow_12m.obj",
+"ua_af/fences/fence_3m.obj": "objects/fences/chainlink_yellow_3m.obj",
+"ua_af/fences/fence_concrete_rabitz.fac": "objects/fences/chainlink_concrete_posts.fac",
+"ua_af/fences/fence_mesh_barbed.fac": "objects/fences/chainlink_barbed_wire.fac",
+"ua_af/fences/fence_mesh_red.fac": "objects/fences/chainlink_red_white.fac",
+"ua_af/fences/fence_mesh_yellow.fac": "objects/fences/chainlink_yellow.fac",
+"ua_af/fences/fence_po2_white.fac": "objects/fences/concrete_panel_po2_white.fac",
+"ua_af/fences/fence_po2_yellow.fac": "objects/fences/concrete_panel_po2_yellow.fac",
+"ua_af/fences/fence_post.obj": "objects/fences/chainlink_yellow_post.obj",
+"ua_af/fences/fence_rw_12m.obj": "objects/fences/chainlink_red_white_12m.obj",
+"ua_af/fences/fence_rw_3m.obj": "objects/fences/chainlink_red_white_3m.obj",
+"ua_af/fences/fence_stone_pillar.obj": "objects/fences/framed_mesh_stone_posts_post.obj",
+"ua_af/fences/fence_stone_yellow.fac": "objects/fences/framed_mesh_stone_posts.fac",
+"ua_af/fences/fence_stone_yellow_seg.obj": "objects/fences/framed_mesh_stone_posts_segment.obj",
+"ua_af/fire/fire_board.obj": "objects/fire_safety/fire_board.obj",
+"ua_af/fire/fire_stand_box.obj": "objects/fire_safety/fire_equipment_box.obj",
+"ua_af/fire/sand_bin.obj": "objects/fire_safety/sand_bin.obj",
+"ua_af/fire/sand_bin_open.obj": "objects/fire_safety/sand_bin_open.obj",
+"ua_af/fire/sand_box.obj": "objects/fire_safety/sand_box.obj",
+"ua_af/fire/sand_box_post.obj": "objects/fire_safety/sand_box_framed.obj",
+"ua_af/fire/sand_box_post_ext.obj": "objects/fire_safety/sand_box_framed_extinguisher.obj",
+"ua_af/fire/sand_hopper.obj": "objects/fire_safety/sand_bin_on_skids.obj",
+"ua_af/ground/pavers_grey.pol": "objects/pavement/pavers_grey.pol",
+"ua_af/ground/pavers_mix.pol": "objects/pavement/pavers_mixed.pol",
+"ua_af/ground/pavers_red.pol": "objects/pavement/pavers_red.pol",
+"ua_af/gse/an2_service_ladder.obj": "objects/ground_equipment/an2_service_stairs.obj",
+"ua_af/gse/an2_towbar.obj": "objects/ground_equipment/an2_towbar.obj",
+"ua_af/gse/barrel_lying.obj": "objects/ground_equipment/steel_drum_lying.obj",
+"ua_af/gse/chock.obj": "objects/ground_equipment/wheel_chock_striped.obj",
+"ua_af/gse/chock_red.obj": "objects/ground_equipment/wheel_chock_red.obj",
+"ua_af/gse/chocks.obj": "objects/ground_equipment/wheel_chocks_pair_striped.obj",
+"ua_af/gse/chocks_red.obj": "objects/ground_equipment/wheel_chocks_pair_red.obj",
+"ua_af/gse/engine_heater_cart.obj": "objects/ground_equipment/engine_heater_cart.obj",
+"ua_af/gse/gas_cylinder_cradle.obj": "objects/ground_equipment/gas_cylinder_cradle.obj",
+"ua_af/gse/ladder_rolling.obj": "objects/ground_equipment/rolling_ladder_red.obj",
+"ua_af/gse/ladder_trestle.obj": "objects/ground_equipment/trestle_ladder_red.obj",
+"ua_af/gse/red_box_tarp.obj": "objects/ground_equipment/storage_box_tarp.obj",
+"ua_af/gse/red_cabinet.obj": "objects/ground_equipment/storage_cabinet_red.obj",
+"ua_af/gse/service_cart.obj": "objects/ground_equipment/gas_charging_cart.obj",
+"ua_af/gse/step_ladder.obj": "objects/ground_equipment/service_stairs_yellow.obj",
+"ua_af/gse/tail_jack.obj": "objects/ground_equipment/tail_jack.obj",
+"ua_af/gse/tyres_row.obj": "objects/recreation/tyre_border_6m.obj",
+"ua_af/gse/wing_jack.obj": "objects/ground_equipment/wing_jack.obj",
+"ua_af/gse/yellow_step.obj": "objects/ground_equipment/step_box_yellow.obj",
+"ua_af/meteo/met_fence_22x19.obj": "objects/weather_station/plot_fence_22x19m.obj",
+"ua_af/meteo/met_fence_26m.obj": "objects/weather_station/plot_fence_26x26m.obj",
+"ua_af/meteo/met_heliograph.obj": "objects/weather_station/sunshine_recorder.obj",
+"ua_af/meteo/met_ice_stand.obj": "objects/weather_station/icing_stand.obj",
+"ua_af/meteo/met_plot_22x19.obj": "objects/weather_station/plot_22x19m.obj",
+"ua_af/meteo/met_plot_26m.obj": "objects/weather_station/plot_26x26m.obj",
+"ua_af/meteo/met_rain_gauge.obj": "objects/weather_station/rain_gauge.obj",
+"ua_af/meteo/met_screen.obj": "objects/weather_station/instrument_shelter.obj",
+"ua_af/meteo/met_snow_stake.obj": "objects/weather_station/snow_stake.obj",
+"ua_af/meteo/met_wind_mast_12m.obj": "objects/weather_station/wind_mast_12m.obj",
+"ua_af/poles/light_mast.obj": "objects/masts/floodlight_mast_10m.obj",
+"ua_af/poles/pole_bare.obj": "objects/masts/wooden_pole_8m.obj",
+"ua_af/props/an2_stand_enclosure.obj": "objects/apron/an2_stand_barrier.obj",
+"ua_af/props/bbq.obj": "objects/recreation/barbecue.obj",
+"ua_af/props/bench_pallet_raw.obj": "objects/recreation/bench_pallet_wood.obj",
+"ua_af/props/bench_pallet_white.obj": "objects/recreation/bench_pallet_white.obj",
+"ua_af/props/bench_stumps_long.obj": "objects/recreation/bench_blue_long.obj",
+"ua_af/props/bench_stumps_short.obj": "objects/recreation/bench_blue_short.obj",
+"ua_af/props/marker_pole.obj": "objects/apron/marker_pole_striped.obj",
+"ua_af/props/rw_post.obj": "objects/apron/barrier_post.obj",
+"ua_af/props/rw_post_lean.obj": "objects/apron/barrier_post_leaning.obj",
+"ua_af/props/rw_posts_stack.obj": "objects/apron/barrier_posts_stacked.obj",
+"ua_af/props/tiedown_mat.obj": "objects/apron/tiedown_mat.obj",
+"ua_af/signs/runway_edge_marker.obj": "objects/signs/runway_edge_marker.obj",
+"ua_af/signs/runway_end_marker.obj": "objects/signs/runway_end_marker.obj",
+"ua_af/signs/sign_arrow_red.obj": "objects/signs/arrow_red.obj",
+"ua_af/signs/sign_guarded.obj": "objects/signs/aircraft_under_guard.obj",
+"ua_af/signs/sign_noentry.obj": "objects/signs/no_entry.obj",
+"ua_af/signs/sign_rd1.obj": "objects/signs/taxiway_1_aframe.obj",
+"ua_af/signs/sign_rd1_flag.obj": "objects/signs/taxiway_1_board.obj",
+"ua_af/signs/sign_rd2_flag.obj": "objects/signs/taxiway_2_board.obj",
+"ua_af/signs/sign_rd3_flag.obj": "objects/signs/taxiway_3_board.obj",
+"ua_af/signs/sign_rd4_flag.obj": "objects/signs/taxiway_4_board.obj",
+"ua_af/signs/sign_restricted.obj": "objects/signs/restricted_area_post.obj",
+"ua_af/signs/sign_restricted_fence.obj": "objects/signs/restricted_area_fence.obj",
+"ua_af/signs/sign_restricted_ground.obj": "objects/signs/restricted_area_ground.obj",
+"ua_af/signs/sign_runway.obj": "objects/signs/runway_crossing_warning.obj",
+"ua_af/sport/football_goal.obj": "objects/recreation/football_goal.obj",
+"ua_af/sport/para_frame_big.obj": "objects/parachute_training/harness_frame_double.obj",
+"ua_af/sport/para_hang_trainer.obj": "objects/parachute_training/harness_trainer.obj",
+"ua_af/sport/para_jump_steps.obj": "objects/parachute_training/landing_practice_steps.obj",
+"ua_af/sport/para_pedestal.obj": "objects/parachute_training/exit_platform.obj",
+"ua_af/sport/star_tent.obj": "objects/recreation/star_shade_tent.obj",
+"ua_af/sport/swing_aframe.obj": "objects/recreation/swing_double.obj",
+"ua_af/sport/swing_canopy.obj": "objects/recreation/swing_bench_canopy.obj",
+"ua_af/sport/tire_row.obj": "objects/recreation/tyre_border_5m.obj",
+"ua_af/sport/trampoline.obj": "objects/recreation/trampoline.obj",
+"ua_af/sport/volleyball_court_lines.obj": "objects/recreation/volleyball_court_lines.obj",
+"ua_af/sport/volleyball_net.obj": "objects/recreation/volleyball_net.obj",
+"ua_af/sport/wheel_trainer.obj": "objects/parachute_training/rotating_wheel_trainer.obj",
+"ua_af/stands/stand_01.obj": "objects/stand_numbers/board_01.obj",
+"ua_af/stands/stand_02.obj": "objects/stand_numbers/board_02.obj",
+"ua_af/stands/stand_03.obj": "objects/stand_numbers/board_03.obj",
+"ua_af/stands/stand_04.obj": "objects/stand_numbers/board_04.obj",
+"ua_af/stands/stand_05.obj": "objects/stand_numbers/board_05.obj",
+"ua_af/stands/stand_06.obj": "objects/stand_numbers/board_06.obj",
+"ua_af/stands/stand_07.obj": "objects/stand_numbers/board_07.obj",
+"ua_af/stands/stand_08.obj": "objects/stand_numbers/board_08.obj",
+"ua_af/stands/stand_09.obj": "objects/stand_numbers/board_09.obj",
+"ua_af/stands/stand_10.obj": "objects/stand_numbers/board_10.obj",
+"ua_af/stands/stand_11.obj": "objects/stand_numbers/board_11.obj",
+"ua_af/stands/stand_12.obj": "objects/stand_numbers/board_12.obj",
+"ua_af/stands/stand_13.obj": "objects/stand_numbers/board_13.obj",
+"ua_af/stands/stand_14.obj": "objects/stand_numbers/board_14.obj",
+"ua_af/stands/stand_15.obj": "objects/stand_numbers/board_15.obj",
+"ua_af/stands/stand_16.obj": "objects/stand_numbers/board_16.obj",
+"ua_af/stands/stand_17.obj": "objects/stand_numbers/board_17.obj",
+"ua_af/stands/stand_18.obj": "objects/stand_numbers/board_18.obj",
+"ua_af/stands/stand_19.obj": "objects/stand_numbers/board_19.obj",
+"ua_af/stands/stand_20.obj": "objects/stand_numbers/board_20.obj",
+"ua_af/stands/stand_paint_01.obj": "objects/stand_numbers/painted_01.obj",
+"ua_af/stands/stand_paint_02.obj": "objects/stand_numbers/painted_02.obj",
+"ua_af/stands/stand_paint_03.obj": "objects/stand_numbers/painted_03.obj",
+"ua_af/stands/stand_paint_04.obj": "objects/stand_numbers/painted_04.obj",
+"ua_af/stands/stand_paint_05.obj": "objects/stand_numbers/painted_05.obj",
+"ua_af/stands/stand_paint_06.obj": "objects/stand_numbers/painted_06.obj",
+"ua_af/stands/stand_paint_07.obj": "objects/stand_numbers/painted_07.obj",
+"ua_af/stands/stand_paint_08.obj": "objects/stand_numbers/painted_08.obj",
+"ua_af/stands/stand_paint_09.obj": "objects/stand_numbers/painted_09.obj",
+"ua_af/stands/stand_paint_10.obj": "objects/stand_numbers/painted_10.obj",
+"ua_af/stands/stand_paint_11.obj": "objects/stand_numbers/painted_11.obj",
+"ua_af/stands/stand_paint_12.obj": "objects/stand_numbers/painted_12.obj",
+"ua_af/stands/stand_paint_13.obj": "objects/stand_numbers/painted_13.obj",
+"ua_af/stands/stand_paint_14.obj": "objects/stand_numbers/painted_14.obj",
+"ua_af/stands/stand_paint_15.obj": "objects/stand_numbers/painted_15.obj",
+"ua_af/stands/stand_paint_16.obj": "objects/stand_numbers/painted_16.obj",
+"ua_af/stands/stand_paint_17.obj": "objects/stand_numbers/painted_17.obj",
+"ua_af/stands/stand_paint_18.obj": "objects/stand_numbers/painted_18.obj",
+"ua_af/stands/stand_paint_19.obj": "objects/stand_numbers/painted_19.obj",
+"ua_af/stands/stand_paint_20.obj": "objects/stand_numbers/painted_20.obj",
+"ua_airfields/aircraft/aeroclub/a22_white.obj": "objects/aircraft/a22_white.obj",
+"ua_airfields/aircraft/aeroclub/a22_yellow.obj": "objects/aircraft/a22_yellow.obj",
+"ua_airfields/aircraft/aeroclub/an2_parked.obj": "objects/aircraft/an2_parked.obj",
+"ua_airfields/aircraft/aeroclub/blanik_silver.obj": "objects/aircraft/blanik_silver.obj",
+"ua_airfields/aircraft/aeroclub/blanik_white.obj": "objects/aircraft/blanik_white.obj",
+"ua_airfields/aircraft/aeroclub/glider_trailer.obj": "objects/aircraft/glider_trailer.obj",
+"ua_airfields/aircraft/aeroclub/pzl101_gawron.obj": "objects/aircraft/pzl101_gawron.obj",
+"ua_airfields/aircraft/aeroclub/trike_blue.obj": "objects/aircraft/trike_blue.obj",
+"ua_airfields/aircraft/aeroclub/trike_red.obj": "objects/aircraft/trike_red.obj",
+"ua_airfields/aircraft/aeroclub/wilga_red.obj": "objects/aircraft/wilga_red.obj",
+"ua_airfields/aircraft/aeroclub/wilga_yellow.obj": "objects/aircraft/wilga_yellow.obj",
+"ua_airfields/aircraft/aeroclub/yak12a.obj": "objects/aircraft/yak12a.obj",
+"ua_airfields/aircraft/aeroclub/yak18t_blue.obj": "objects/aircraft/yak18t_blue.obj",
+"ua_airfields/aircraft/aeroclub/yak18t_red.obj": "objects/aircraft/yak18t_red.obj",
+"ua_airfields/aircraft/aeroclub/yak52_blue.obj": "objects/aircraft/yak52_blue.obj",
+"ua_airfields/aircraft/aeroclub/yak52_red.obj": "objects/aircraft/yak52_red.obj",
+"ua_airfields/aircraft/airliners/an140_blue.obj": "objects/aircraft/an140_blue.obj",
+"ua_airfields/aircraft/airliners/an140_red.obj": "objects/aircraft/an140_red.obj",
+"ua_airfields/aircraft/airliners/an148_blue.obj": "objects/aircraft/an148_blue.obj",
+"ua_airfields/aircraft/airliners/an148_ua.obj": "objects/aircraft/an148_ua.obj",
+"ua_airfields/aircraft/airliners/an24_stripes.obj": "objects/aircraft/an24_stripes.obj",
+"ua_airfields/aircraft/airliners/an24_white.obj": "objects/aircraft/an24_white.obj",
+"ua_airfields/aircraft/airliners/an28_blue.obj": "objects/aircraft/an28_blue.obj",
+"ua_airfields/aircraft/airliners/an28_ua.obj": "objects/aircraft/an28_ua.obj",
+"ua_airfields/aircraft/airliners/an74_antonov.obj": "objects/aircraft/an74_antonov.obj",
+"ua_airfields/aircraft/airliners/an74_ua.obj": "objects/aircraft/an74_ua.obj",
+"ua_airfields/aircraft/airliners/il18_blue.obj": "objects/aircraft/il18_blue.obj",
+"ua_airfields/aircraft/airliners/il18_white.obj": "objects/aircraft/il18_white.obj",
+"ua_airfields/aircraft/airliners/il62_blue.obj": "objects/aircraft/il62_blue.obj",
+"ua_airfields/aircraft/airliners/il62_ua.obj": "objects/aircraft/il62_ua.obj",
+"ua_airfields/aircraft/airliners/l410_blue.obj": "objects/aircraft/l410_blue.obj",
+"ua_airfields/aircraft/airliners/l410_red.obj": "objects/aircraft/l410_red.obj",
+"ua_airfields/aircraft/airliners/li2_metal.obj": "objects/aircraft/li2_metal.obj",
+"ua_airfields/aircraft/airliners/tu134_navy.obj": "objects/aircraft/tu134_navy.obj",
+"ua_airfields/aircraft/airliners/tu134_white.obj": "objects/aircraft/tu134_white.obj",
+"ua_airfields/aircraft/airliners/tu154_blue.obj": "objects/aircraft/tu154_blue.obj",
+"ua_airfields/aircraft/airliners/tu154_ua.obj": "objects/aircraft/tu154_ua.obj",
+"ua_airfields/aircraft/airliners/yak40_blue.obj": "objects/aircraft/yak40_blue.obj",
+"ua_airfields/aircraft/airliners/yak40_navy.obj": "objects/aircraft/yak40_navy.obj",
+"ua_airfields/aircraft/airliners/yak42_lviv.obj": "objects/aircraft/yak42_lviv.obj",
+"ua_airfields/aircraft/an12_blue.obj": "objects/aircraft/an12_blue.obj",
+"ua_airfields/aircraft/an12_grey.obj": "objects/aircraft/an12_grey.obj",
+"ua_airfields/aircraft/an12_grey_26.obj": "objects/aircraft/an12_grey_26.obj",
+"ua_airfields/aircraft/an12_red.obj": "objects/aircraft/an12_red.obj",
+"ua_airfields/aircraft/an140_blue.obj": "objects/aircraft/an140_blue.obj",
+"ua_airfields/aircraft/an140_red.obj": "objects/aircraft/an140_red.obj",
+"ua_airfields/aircraft/an148_blue.obj": "objects/aircraft/an148_blue.obj",
+"ua_airfields/aircraft/an148_ua.obj": "objects/aircraft/an148_ua.obj",
+"ua_airfields/aircraft/an24_stripes.obj": "objects/aircraft/an24_stripes.obj",
+"ua_airfields/aircraft/an24_ua_blue.obj": "objects/aircraft/an24_ua_blue.obj",
+"ua_airfields/aircraft/an24_ua_grey.obj": "objects/aircraft/an24_ua_grey.obj",
+"ua_airfields/aircraft/an24_ua_stripe.obj": "objects/aircraft/an24_ua_stripe.obj",
+"ua_airfields/aircraft/an24_white.obj": "objects/aircraft/an24_white.obj",
+"ua_airfields/aircraft/an26_grey.obj": "objects/aircraft/an26_grey.obj",
+"ua_airfields/aircraft/an26_white.obj": "objects/aircraft/an26_white.obj",
+"ua_airfields/aircraft/an28_blue.obj": "objects/aircraft/an28_blue.obj",
+"ua_airfields/aircraft/an28_ua.obj": "objects/aircraft/an28_ua.obj",
+"ua_airfields/aircraft/an2_parked.obj": "objects/aircraft/an2_parked.obj",
+"ua_airfields/aircraft/an30_grey.obj": "objects/aircraft/an30_grey.obj",
+"ua_airfields/aircraft/an30_white.obj": "objects/aircraft/an30_white.obj",
+"ua_airfields/aircraft/an74_antonov.obj": "objects/aircraft/an74_antonov.obj",
+"ua_airfields/aircraft/an74_ua.obj": "objects/aircraft/an74_ua.obj",
+"ua_airfields/aircraft/be12_stored.obj": "objects/aircraft/be12_stored.obj",
+"ua_airfields/aircraft/be12_ua.obj": "objects/aircraft/be12_ua.obj",
+"ua_airfields/aircraft/blanik_silver.obj": "objects/aircraft/blanik_silver.obj",
+"ua_airfields/aircraft/blanik_white.obj": "objects/aircraft/blanik_white.obj",
+"ua_airfields/aircraft/bombers/il28_grey.obj": "objects/aircraft/il28_grey.obj",
+"ua_airfields/aircraft/bombers/il28_silver.obj": "objects/aircraft/il28_silver.obj",
+"ua_airfields/aircraft/bombers/tu160_stored.obj": "objects/aircraft/tu160_stored.obj",
+"ua_airfields/aircraft/bombers/tu160_ua.obj": "objects/aircraft/tu160_ua.obj",
+"ua_airfields/aircraft/bombers/tu16_silver.obj": "objects/aircraft/tu16_silver.obj",
+"ua_airfields/aircraft/bombers/tu16k_white.obj": "objects/aircraft/tu16k_white.obj",
+"ua_airfields/aircraft/bombers/tu22_metal.obj": "objects/aircraft/tu22_metal.obj",
+"ua_airfields/aircraft/bombers/tu22m3_stored.obj": "objects/aircraft/tu22m3_stored.obj",
+"ua_airfields/aircraft/bombers/tu22m3_ua.obj": "objects/aircraft/tu22m3_ua.obj",
+"ua_airfields/aircraft/bombers/tu95_grey.obj": "objects/aircraft/tu95_grey.obj",
+"ua_airfields/aircraft/decoy_mig21_green.obj": "objects/aircraft/decoy_mig21_green.obj",
+"ua_airfields/aircraft/decoy_mig21_grey.obj": "objects/aircraft/decoy_mig21_grey.obj",
+"ua_airfields/aircraft/decoys/decoy_mig21_green.obj": "objects/aircraft/decoy_mig21_green.obj",
+"ua_airfields/aircraft/decoys/decoy_mig21_grey.obj": "objects/aircraft/decoy_mig21_grey.obj",
+"ua_airfields/aircraft/fighters/mig15bis_metal.obj": "objects/aircraft/mig15bis_metal.obj",
+"ua_airfields/aircraft/fighters/mig15bis_monument.obj": "objects/aircraft/mig15bis_monument.obj",
+"ua_airfields/aircraft/fighters/mig17f_metal.obj": "objects/aircraft/mig17f_metal.obj",
+"ua_airfields/aircraft/fighters/mig17f_monument.obj": "objects/aircraft/mig17f_monument.obj",
+"ua_airfields/aircraft/fighters/mig21_camo.obj": "objects/aircraft/mig21_camo.obj",
+"ua_airfields/aircraft/fighters/mig21_metal.obj": "objects/aircraft/mig21_metal.obj",
+"ua_airfields/aircraft/fighters/mig23ml_camo.obj": "objects/aircraft/mig23ml_camo.obj",
+"ua_airfields/aircraft/fighters/mig23ml_grey.obj": "objects/aircraft/mig23ml_grey.obj",
+"ua_airfields/aircraft/fighters/mig23mld_brown.obj": "objects/aircraft/mig23mld_brown.obj",
+"ua_airfields/aircraft/fighters/mig23mld_green.obj": "objects/aircraft/mig23mld_green.obj",
+"ua_airfields/aircraft/fighters/mig23ub_camo.obj": "objects/aircraft/mig23ub_camo.obj",
+"ua_airfields/aircraft/fighters/mig23ub_stored.obj": "objects/aircraft/mig23ub_stored.obj",
+"ua_airfields/aircraft/fighters/mig25pd_ua.obj": "objects/aircraft/mig25pd_ua.obj",
+"ua_airfields/aircraft/fighters/mig29_grey.obj": "objects/aircraft/mig29_grey.obj",
+"ua_airfields/aircraft/fighters/mig29_pixel.obj": "objects/aircraft/mig29_pixel.obj",
+"ua_airfields/aircraft/fighters/su15_metal.obj": "objects/aircraft/su15_metal.obj",
+"ua_airfields/aircraft/fighters/su15_stored.obj": "objects/aircraft/su15_stored.obj",
+"ua_airfields/aircraft/fighters/su27_blue.obj": "objects/aircraft/su27_blue.obj",
+"ua_airfields/aircraft/fighters/su27_pixel.obj": "objects/aircraft/su27_pixel.obj",
+"ua_airfields/aircraft/fighters/su9_k5.obj": "objects/aircraft/su9_k5.obj",
+"ua_airfields/aircraft/fighters/su9_metal.obj": "objects/aircraft/su9_metal.obj",
+"ua_airfields/aircraft/glider_trailer.obj": "objects/aircraft/glider_trailer.obj",
+"ua_airfields/aircraft/helicopters/ka25_pl.obj": "objects/aircraft/ka25_pl.obj",
+"ua_airfields/aircraft/helicopters/ka25_stored.obj": "objects/aircraft/ka25_stored.obj",
+"ua_airfields/aircraft/helicopters/ka26_agro.obj": "objects/aircraft/ka26_agro.obj",
+"ua_airfields/aircraft/helicopters/ka26_blue.obj": "objects/aircraft/ka26_blue.obj",
+"ua_airfields/aircraft/helicopters/ka26_red.obj": "objects/aircraft/ka26_red.obj",
+"ua_airfields/aircraft/helicopters/ka27_pl.obj": "objects/aircraft/ka27_pl.obj",
+"ua_airfields/aircraft/helicopters/ka27_ps.obj": "objects/aircraft/ka27_ps.obj",
+"ua_airfields/aircraft/helicopters/ka29.obj": "objects/aircraft/ka29.obj",
+"ua_airfields/aircraft/helicopters/mi14_bt.obj": "objects/aircraft/mi14_bt.obj",
+"ua_airfields/aircraft/helicopters/mi14_pl.obj": "objects/aircraft/mi14_pl.obj",
+"ua_airfields/aircraft/helicopters/mi24_green.obj": "objects/aircraft/mi24_green.obj",
+"ua_airfields/aircraft/helicopters/mi24_grey.obj": "objects/aircraft/mi24_grey.obj",
+"ua_airfields/aircraft/helicopters/mi26_camo.obj": "objects/aircraft/mi26_camo.obj",
+"ua_airfields/aircraft/helicopters/mi26_white.obj": "objects/aircraft/mi26_white.obj",
+"ua_airfields/aircraft/helicopters/mi2_canvas_cover.obj": "objects/aircraft/mi2_canvas_cover.obj",
+"ua_airfields/aircraft/helicopters/mi2_crimson.obj": "objects/aircraft/mi2_crimson.obj",
+"ua_airfields/aircraft/helicopters/mi2_white.obj": "objects/aircraft/mi2_white.obj",
+"ua_airfields/aircraft/helicopters/mi2_yellow.obj": "objects/aircraft/mi2_yellow.obj",
+"ua_airfields/aircraft/helicopters/mi6.obj": "objects/aircraft/mi6.obj",
+"ua_airfields/aircraft/helicopters/mi6_stored.obj": "objects/aircraft/mi6_stored.obj",
+"ua_airfields/aircraft/helicopters/mi8_blue.obj": "objects/aircraft/mi8_blue.obj",
+"ua_airfields/aircraft/helicopters/mi8_camo.obj": "objects/aircraft/mi8_camo.obj",
+"ua_airfields/aircraft/helicopters/mi8_rescue.obj": "objects/aircraft/mi8_rescue.obj",
+"ua_airfields/aircraft/helicopters/mi8_white.obj": "objects/aircraft/mi8_white.obj",
+"ua_airfields/aircraft/il18_blue.obj": "objects/aircraft/il18_blue.obj",
+"ua_airfields/aircraft/il18_white.obj": "objects/aircraft/il18_white.obj",
+"ua_airfields/aircraft/il28_grey.obj": "objects/aircraft/il28_grey.obj",
+"ua_airfields/aircraft/il28_silver.obj": "objects/aircraft/il28_silver.obj",
+"ua_airfields/aircraft/il38_stored.obj": "objects/aircraft/il38_stored.obj",
+"ua_airfields/aircraft/il38_ua.obj": "objects/aircraft/il38_ua.obj",
+"ua_airfields/aircraft/il62_blue.obj": "objects/aircraft/il62_blue.obj",
+"ua_airfields/aircraft/il62_ua.obj": "objects/aircraft/il62_ua.obj",
+"ua_airfields/aircraft/il76_blue.obj": "objects/aircraft/il76_blue.obj",
+"ua_airfields/aircraft/il76_white.obj": "objects/aircraft/il76_white.obj",
+"ua_airfields/aircraft/il76_yellow.obj": "objects/aircraft/il76_yellow.obj",
+"ua_airfields/aircraft/il78_blue.obj": "objects/aircraft/il78_blue.obj",
+"ua_airfields/aircraft/ka25_pl.obj": "objects/aircraft/ka25_pl.obj",
+"ua_airfields/aircraft/ka25_stored.obj": "objects/aircraft/ka25_stored.obj",
+"ua_airfields/aircraft/ka26_agro.obj": "objects/aircraft/ka26_agro.obj",
+"ua_airfields/aircraft/ka26_blue.obj": "objects/aircraft/ka26_blue.obj",
+"ua_airfields/aircraft/ka26_red.obj": "objects/aircraft/ka26_red.obj",
+"ua_airfields/aircraft/ka27_pl.obj": "objects/aircraft/ka27_pl.obj",
+"ua_airfields/aircraft/ka27_ps.obj": "objects/aircraft/ka27_ps.obj",
+"ua_airfields/aircraft/ka29.obj": "objects/aircraft/ka29.obj",
+"ua_airfields/aircraft/l39_camo.obj": "objects/aircraft/l39_camo.obj",
+"ua_airfields/aircraft/l39_grey.obj": "objects/aircraft/l39_grey.obj",
+"ua_airfields/aircraft/l410_blue.obj": "objects/aircraft/l410_blue.obj",
+"ua_airfields/aircraft/l410_red.obj": "objects/aircraft/l410_red.obj",
+"ua_airfields/aircraft/li2_green.obj": "objects/aircraft/li2_green.obj",
+"ua_airfields/aircraft/li2_metal.obj": "objects/aircraft/li2_metal.obj",
+"ua_airfields/aircraft/maritime/be12_stored.obj": "objects/aircraft/be12_stored.obj",
+"ua_airfields/aircraft/maritime/be12_ua.obj": "objects/aircraft/be12_ua.obj",
+"ua_airfields/aircraft/maritime/il38_stored.obj": "objects/aircraft/il38_stored.obj",
+"ua_airfields/aircraft/maritime/il38_ua.obj": "objects/aircraft/il38_ua.obj",
+"ua_airfields/aircraft/maritime/tu142_stored.obj": "objects/aircraft/tu142_stored.obj",
+"ua_airfields/aircraft/maritime/tu142_ua.obj": "objects/aircraft/tu142_ua.obj",
+"ua_airfields/aircraft/mi14_bt.obj": "objects/aircraft/mi14_bt.obj",
+"ua_airfields/aircraft/mi14_pl.obj": "objects/aircraft/mi14_pl.obj",
+"ua_airfields/aircraft/mi24_green.obj": "objects/aircraft/mi24_green.obj",
+"ua_airfields/aircraft/mi24_grey.obj": "objects/aircraft/mi24_grey.obj",
+"ua_airfields/aircraft/mi2_canvas_cover.obj": "objects/aircraft/mi2_canvas_cover.obj",
+"ua_airfields/aircraft/mi2_crimson.obj": "objects/aircraft/mi2_crimson.obj",
+"ua_airfields/aircraft/mi2_white.obj": "objects/aircraft/mi2_white.obj",
+"ua_airfields/aircraft/mi2_yellow.obj": "objects/aircraft/mi2_yellow.obj",
+"ua_airfields/aircraft/mi6.obj": "objects/aircraft/mi6.obj",
+"ua_airfields/aircraft/mi6_stored.obj": "objects/aircraft/mi6_stored.obj",
+"ua_airfields/aircraft/mi8_blue.obj": "objects/aircraft/mi8_blue.obj",
+"ua_airfields/aircraft/mi8_camo.obj": "objects/aircraft/mi8_camo.obj",
+"ua_airfields/aircraft/mi8_rescue.obj": "objects/aircraft/mi8_rescue.obj",
+"ua_airfields/aircraft/mi8_white.obj": "objects/aircraft/mi8_white.obj",
+"ua_airfields/aircraft/mig15bis_metal.obj": "objects/aircraft/mig15bis_metal.obj",
+"ua_airfields/aircraft/mig15bis_monument.obj": "objects/aircraft/mig15bis_monument.obj",
+"ua_airfields/aircraft/mig17f_metal.obj": "objects/aircraft/mig17f_metal.obj",
+"ua_airfields/aircraft/mig17f_monument.obj": "objects/aircraft/mig17f_monument.obj",
+"ua_airfields/aircraft/mig21_camo.obj": "objects/aircraft/mig21_camo.obj",
+"ua_airfields/aircraft/mig21_metal.obj": "objects/aircraft/mig21_metal.obj",
+"ua_airfields/aircraft/mig23ml_camo.obj": "objects/aircraft/mig23ml_camo.obj",
+"ua_airfields/aircraft/mig23ml_grey.obj": "objects/aircraft/mig23ml_grey.obj",
+"ua_airfields/aircraft/mig23mld_brown.obj": "objects/aircraft/mig23mld_brown.obj",
+"ua_airfields/aircraft/mig23mld_green.obj": "objects/aircraft/mig23mld_green.obj",
+"ua_airfields/aircraft/mig23ub_camo.obj": "objects/aircraft/mig23ub_camo.obj",
+"ua_airfields/aircraft/mig23ub_stored.obj": "objects/aircraft/mig23ub_stored.obj",
+"ua_airfields/aircraft/mig25pd_ua.obj": "objects/aircraft/mig25pd_ua.obj",
+"ua_airfields/aircraft/mig25rb_stored.obj": "objects/aircraft/mig25rb_stored.obj",
+"ua_airfields/aircraft/mig25rb_ua.obj": "objects/aircraft/mig25rb_ua.obj",
+"ua_airfields/aircraft/mig29_grey.obj": "objects/aircraft/mig29_grey.obj",
+"ua_airfields/aircraft/mig29_pixel.obj": "objects/aircraft/mig29_pixel.obj",
+"ua_airfields/aircraft/pzl101_gawron.obj": "objects/aircraft/pzl101_gawron.obj",
+"ua_airfields/aircraft/reconnaissance/an30_grey.obj": "objects/aircraft/an30_grey.obj",
+"ua_airfields/aircraft/reconnaissance/an30_white.obj": "objects/aircraft/an30_white.obj",
+"ua_airfields/aircraft/reconnaissance/mig25rb_stored.obj": "objects/aircraft/mig25rb_stored.obj",
+"ua_airfields/aircraft/reconnaissance/mig25rb_ua.obj": "objects/aircraft/mig25rb_ua.obj",
+"ua_airfields/aircraft/reconnaissance/su17m4r_camo.obj": "objects/aircraft/su17m4r_camo.obj",
+"ua_airfields/aircraft/reconnaissance/su17m4r_faded.obj": "objects/aircraft/su17m4r_faded.obj",
+"ua_airfields/aircraft/reconnaissance/su24mr_grey.obj": "objects/aircraft/su24mr_grey.obj",
+"ua_airfields/aircraft/reconnaissance/su24mr_pixel.obj": "objects/aircraft/su24mr_pixel.obj",
+"ua_airfields/aircraft/reconnaissance/yak28pp_camo.obj": "objects/aircraft/yak28pp_camo.obj",
+"ua_airfields/aircraft/reconnaissance/yak28pp_stored.obj": "objects/aircraft/yak28pp_stored.obj",
+"ua_airfields/aircraft/strike/su17_camo.obj": "objects/aircraft/su17_camo.obj",
+"ua_airfields/aircraft/strike/su17_faded.obj": "objects/aircraft/su17_faded.obj",
+"ua_airfields/aircraft/strike/su22m4_grey.obj": "objects/aircraft/su22m4_grey.obj",
+"ua_airfields/aircraft/strike/su22m4_nato.obj": "objects/aircraft/su22m4_nato.obj",
+"ua_airfields/aircraft/strike/su24m_grey.obj": "objects/aircraft/su24m_grey.obj",
+"ua_airfields/aircraft/strike/su24m_pixel.obj": "objects/aircraft/su24m_pixel.obj",
+"ua_airfields/aircraft/strike/su25_camo.obj": "objects/aircraft/su25_camo.obj",
+"ua_airfields/aircraft/strike/su25_pixel.obj": "objects/aircraft/su25_pixel.obj",
+"ua_airfields/aircraft/strike/su7b_camo.obj": "objects/aircraft/su7b_camo.obj",
+"ua_airfields/aircraft/strike/su7b_metal.obj": "objects/aircraft/su7b_metal.obj",
+"ua_airfields/aircraft/su15_metal.obj": "objects/aircraft/su15_metal.obj",
+"ua_airfields/aircraft/su15_stored.obj": "objects/aircraft/su15_stored.obj",
+"ua_airfields/aircraft/su17_camo.obj": "objects/aircraft/su17_camo.obj",
+"ua_airfields/aircraft/su17_faded.obj": "objects/aircraft/su17_faded.obj",
+"ua_airfields/aircraft/su22m4_grey.obj": "objects/aircraft/su22m4_grey.obj",
+"ua_airfields/aircraft/su22m4_nato.obj": "objects/aircraft/su22m4_nato.obj",
+"ua_airfields/aircraft/su24m_grey.obj": "objects/aircraft/su24m_grey.obj",
+"ua_airfields/aircraft/su24m_pixel.obj": "objects/aircraft/su24m_pixel.obj",
+"ua_airfields/aircraft/su24mr_grey.obj": "objects/aircraft/su24mr_grey.obj",
+"ua_airfields/aircraft/su24mr_pixel.obj": "objects/aircraft/su24mr_pixel.obj",
+"ua_airfields/aircraft/su25_camo.obj": "objects/aircraft/su25_camo.obj",
+"ua_airfields/aircraft/su25_pixel.obj": "objects/aircraft/su25_pixel.obj",
+"ua_airfields/aircraft/su27_blue.obj": "objects/aircraft/su27_blue.obj",
+"ua_airfields/aircraft/su27_pixel.obj": "objects/aircraft/su27_pixel.obj",
+"ua_airfields/aircraft/su7b_camo.obj": "objects/aircraft/su7b_camo.obj",
+"ua_airfields/aircraft/su7b_metal.obj": "objects/aircraft/su7b_metal.obj",
+"ua_airfields/aircraft/su9_k5.obj": "objects/aircraft/su9_k5.obj",
+"ua_airfields/aircraft/su9_metal.obj": "objects/aircraft/su9_metal.obj",
+"ua_airfields/aircraft/trainers/l29_silver.obj": "objects/aircraft/l29_silver.obj",
+"ua_airfields/aircraft/trainers/l29_white.obj": "objects/aircraft/l29_white.obj",
+"ua_airfields/aircraft/trainers/l39_camo.obj": "objects/aircraft/l39_camo.obj",
+"ua_airfields/aircraft/trainers/l39_grey.obj": "objects/aircraft/l39_grey.obj",
+"ua_airfields/aircraft/trainers/mig21um_camo.obj": "objects/aircraft/mig21um_camo.obj",
+"ua_airfields/aircraft/trainers/mig21um_metal.obj": "objects/aircraft/mig21um_metal.obj",
+"ua_airfields/aircraft/trainers/su17um3_camo.obj": "objects/aircraft/su17um3_camo.obj",
+"ua_airfields/aircraft/trainers/su17um3_faded.obj": "objects/aircraft/su17um3_faded.obj",
+"ua_airfields/aircraft/trainers/su25ub_camo.obj": "objects/aircraft/su25ub_camo.obj",
+"ua_airfields/aircraft/trainers/su25ub_pixel.obj": "objects/aircraft/su25ub_pixel.obj",
+"ua_airfields/aircraft/trainers/su27ub_blue.obj": "objects/aircraft/su27ub_blue.obj",
+"ua_airfields/aircraft/trainers/su27ub_pixel.obj": "objects/aircraft/su27ub_pixel.obj",
+"ua_airfields/aircraft/trainers/tu134ubl_blue.obj": "objects/aircraft/tu134ubl_blue.obj",
+"ua_airfields/aircraft/trainers/tu134ubl_stored.obj": "objects/aircraft/tu134ubl_stored.obj",
+"ua_airfields/aircraft/transport/an124_blue.obj": "objects/aircraft/an124_blue.obj",
+"ua_airfields/aircraft/transport/an124_white.obj": "objects/aircraft/an124_white.obj",
+"ua_airfields/aircraft/transport/an12_blue.obj": "objects/aircraft/an12_blue.obj",
+"ua_airfields/aircraft/transport/an12_grey.obj": "objects/aircraft/an12_grey.obj",
+"ua_airfields/aircraft/transport/an12_grey_26.obj": "objects/aircraft/an12_grey_26.obj",
+"ua_airfields/aircraft/transport/an12_red.obj": "objects/aircraft/an12_red.obj",
+"ua_airfields/aircraft/transport/an22_stored.obj": "objects/aircraft/an22_stored.obj",
+"ua_airfields/aircraft/transport/an22_white.obj": "objects/aircraft/an22_white.obj",
+"ua_airfields/aircraft/transport/an24_ua_blue.obj": "objects/aircraft/an24_ua_blue.obj",
+"ua_airfields/aircraft/transport/an24_ua_grey.obj": "objects/aircraft/an24_ua_grey.obj",
+"ua_airfields/aircraft/transport/an24_ua_stripe.obj": "objects/aircraft/an24_ua_stripe.obj",
+"ua_airfields/aircraft/transport/an26_grey.obj": "objects/aircraft/an26_grey.obj",
+"ua_airfields/aircraft/transport/an26_white.obj": "objects/aircraft/an26_white.obj",
+"ua_airfields/aircraft/transport/an32_white.obj": "objects/aircraft/an32_white.obj",
+"ua_airfields/aircraft/transport/an32p_red.obj": "objects/aircraft/an32p_red.obj",
+"ua_airfields/aircraft/transport/an72_stored.obj": "objects/aircraft/an72_stored.obj",
+"ua_airfields/aircraft/transport/an72_ua.obj": "objects/aircraft/an72_ua.obj",
+"ua_airfields/aircraft/transport/il76_blue.obj": "objects/aircraft/il76_blue.obj",
+"ua_airfields/aircraft/transport/il76_white.obj": "objects/aircraft/il76_white.obj",
+"ua_airfields/aircraft/transport/il76_yellow.obj": "objects/aircraft/il76_yellow.obj",
+"ua_airfields/aircraft/transport/il78_blue.obj": "objects/aircraft/il78_blue.obj",
+"ua_airfields/aircraft/transport/li2_green.obj": "objects/aircraft/li2_green.obj",
+"ua_airfields/aircraft/tu134_navy.obj": "objects/aircraft/tu134_navy.obj",
+"ua_airfields/aircraft/tu134_white.obj": "objects/aircraft/tu134_white.obj",
+"ua_airfields/aircraft/tu134ubl_blue.obj": "objects/aircraft/tu134ubl_blue.obj",
+"ua_airfields/aircraft/tu134ubl_stored.obj": "objects/aircraft/tu134ubl_stored.obj",
+"ua_airfields/aircraft/tu142_stored.obj": "objects/aircraft/tu142_stored.obj",
+"ua_airfields/aircraft/tu142_ua.obj": "objects/aircraft/tu142_ua.obj",
+"ua_airfields/aircraft/tu154_blue.obj": "objects/aircraft/tu154_blue.obj",
+"ua_airfields/aircraft/tu154_ua.obj": "objects/aircraft/tu154_ua.obj",
+"ua_airfields/aircraft/tu160_stored.obj": "objects/aircraft/tu160_stored.obj",
+"ua_airfields/aircraft/tu160_ua.obj": "objects/aircraft/tu160_ua.obj",
+"ua_airfields/aircraft/tu16_silver.obj": "objects/aircraft/tu16_silver.obj",
+"ua_airfields/aircraft/tu16k_white.obj": "objects/aircraft/tu16k_white.obj",
+"ua_airfields/aircraft/tu22_metal.obj": "objects/aircraft/tu22_metal.obj",
+"ua_airfields/aircraft/tu22m3_stored.obj": "objects/aircraft/tu22m3_stored.obj",
+"ua_airfields/aircraft/tu22m3_ua.obj": "objects/aircraft/tu22m3_ua.obj",
+"ua_airfields/aircraft/tu95_grey.obj": "objects/aircraft/tu95_grey.obj",
+"ua_airfields/aircraft/wilga_red.obj": "objects/aircraft/wilga_red.obj",
+"ua_airfields/aircraft/wilga_yellow.obj": "objects/aircraft/wilga_yellow.obj",
+"ua_airfields/aircraft/wreck_an24_white.obj": "objects/aircraft/wreck_an24_white.obj",
+"ua_airfields/aircraft/wreck_an2_hull.obj": "objects/aircraft/wreck_an2_hull.obj",
+"ua_airfields/aircraft/wreck_an2_torn.obj": "objects/aircraft/wreck_an2_torn.obj",
+"ua_airfields/aircraft/wreck_mi8_blue.obj": "objects/aircraft/wreck_mi8_blue.obj",
+"ua_airfields/aircraft/wrecks/wreck_an24_white.obj": "objects/aircraft/wreck_an24_white.obj",
+"ua_airfields/aircraft/wrecks/wreck_an2_hull.obj": "objects/aircraft/wreck_an2_hull.obj",
+"ua_airfields/aircraft/wrecks/wreck_an2_torn.obj": "objects/aircraft/wreck_an2_torn.obj",
+"ua_airfields/aircraft/wrecks/wreck_mi8_blue.obj": "objects/aircraft/wreck_mi8_blue.obj",
+"ua_airfields/aircraft/yak12a.obj": "objects/aircraft/yak12a.obj",
+"ua_airfields/aircraft/yak28pp_camo.obj": "objects/aircraft/yak28pp_camo.obj",
+"ua_airfields/aircraft/yak28pp_stored.obj": "objects/aircraft/yak28pp_stored.obj",
+"ua_airfields/aircraft/yak40_blue.obj": "objects/aircraft/yak40_blue.obj",
+"ua_airfields/aircraft/yak40_navy.obj": "objects/aircraft/yak40_navy.obj",
+"ua_airfields/aircraft/yak42_lviv.obj": "objects/aircraft/yak42_lviv.obj",
+"ua_airfields/aircraft/yak52_blue.obj": "objects/aircraft/yak52_blue.obj",
+"ua_airfields/aircraft/yak52_red.obj": "objects/aircraft/yak52_red.obj",
+"ua_airfields/ammo_storage/lightning_mast_18m.obj": "objects/ammo_storage/lightning_mast_18m.obj",
+"ua_airfields/ammo_storage/magazine_closed.obj": "objects/ammo_storage/magazine_closed.obj",
+"ua_airfields/ammo_storage/magazine_open.obj": "objects/ammo_storage/magazine_open.obj",
+"ua_airfields/ammo_storage/magazine_small.obj": "objects/ammo_storage/magazine_small.obj",
+"ua_airfields/apron/an2_stand_barrier.obj": "objects/apron/an2_stand_barrier.obj",
+"ua_airfields/apron/barrier_post.obj": "objects/apron/barrier_post.obj",
+"ua_airfields/apron/barrier_post_leaning.obj": "objects/apron/barrier_post_leaning.obj",
+"ua_airfields/apron/barrier_posts_stacked.obj": "objects/apron/barrier_posts_stacked.obj",
+"ua_airfields/apron/blast_deflector_concrete_12m.obj": "objects/apron/blast_deflector_concrete_12m.obj",
+"ua_airfields/apron/blast_deflector_concrete_6m.obj": "objects/apron/blast_deflector_concrete_6m.obj",
+"ua_airfields/apron/blast_deflector_lattice_12m.obj": "objects/apron/blast_deflector_lattice_12m.obj",
+"ua_airfields/apron/blast_deflector_lattice_6m.obj": "objects/apron/blast_deflector_lattice_6m.obj",
+"ua_airfields/apron/fuel_hose_coil.obj": "objects/apron/fuel_hose_coil.obj",
+"ua_airfields/apron/fuel_hose_curve_90.obj": "objects/apron/fuel_hose_curve_90.obj",
+"ua_airfields/apron/fuel_hose_nozzle.obj": "objects/apron/fuel_hose_nozzle.obj",
+"ua_airfields/apron/fuel_hose_straight_6m.obj": "objects/apron/fuel_hose_straight_6m.obj",
+"ua_airfields/apron/fuel_hydrant_closed.obj": "objects/apron/fuel_hydrant_closed.obj",
+"ua_airfields/apron/fuel_hydrant_open.obj": "objects/apron/fuel_hydrant_open.obj",
+"ua_airfields/apron/fuel_pump_old.obj": "objects/apron/fuel_pump_old.obj",
+"ua_airfields/apron/fuel_pump_red.obj": "objects/apron/fuel_pump_red.obj",
+"ua_airfields/apron/marker_pole_striped.obj": "objects/apron/marker_pole_striped.obj",
+"ua_airfields/apron/runup_pad_fighter.obj": "objects/apron/runup_pad_fighter.obj",
+"ua_airfields/apron/stand_block_01.obj": "objects/apron/stand_block_01.obj",
+"ua_airfields/apron/stand_block_02.obj": "objects/apron/stand_block_02.obj",
+"ua_airfields/apron/stand_block_03.obj": "objects/apron/stand_block_03.obj",
+"ua_airfields/apron/stand_block_04.obj": "objects/apron/stand_block_04.obj",
+"ua_airfields/apron/stand_block_05.obj": "objects/apron/stand_block_05.obj",
+"ua_airfields/apron/stand_block_06.obj": "objects/apron/stand_block_06.obj",
+"ua_airfields/apron/stand_block_07.obj": "objects/apron/stand_block_07.obj",
+"ua_airfields/apron/stand_block_08.obj": "objects/apron/stand_block_08.obj",
+"ua_airfields/apron/stand_block_09.obj": "objects/apron/stand_block_09.obj",
+"ua_airfields/apron/stand_block_10.obj": "objects/apron/stand_block_10.obj",
+"ua_airfields/apron/stand_block_11.obj": "objects/apron/stand_block_11.obj",
+"ua_airfields/apron/stand_block_12.obj": "objects/apron/stand_block_12.obj",
+"ua_airfields/apron/stand_block_blank.obj": "objects/apron/stand_block_blank.obj",
+"ua_airfields/apron/tiedown_mat.obj": "objects/apron/tiedown_mat.obj",
+"ua_airfields/buildings/bus_stop_blue.obj": "objects/buildings/bus_stop_blue.obj",
+"ua_airfields/buildings/bus_stop_white.obj": "objects/buildings/bus_stop_white.obj",
+"ua_airfields/buildings/cabin_siding.obj": "objects/buildings/cabin_siding.obj",
+"ua_airfields/buildings/checkpoint_kpp.obj": "objects/buildings/checkpoint_kpp.obj",
+"ua_airfields/buildings/command_post_mound.obj": "objects/buildings/command_post_mound.obj",
+"ua_airfields/buildings/command_post_mound_b.obj": "objects/buildings/command_post_mound_b.obj",
+"ua_airfields/buildings/container_20ft_checker.obj": "objects/buildings/container_20ft_checker.obj",
+"ua_airfields/buildings/container_20ft_flag_stripe.obj": "objects/buildings/container_20ft_flag_stripe.obj",
+"ua_airfields/buildings/guard_tower_steel.obj": "objects/buildings/guard_tower_steel.obj",
+"ua_airfields/buildings/guard_tower_wood.obj": "objects/buildings/guard_tower_wood.obj",
+"ua_airfields/buildings/hangar_polygonal_roof_20x30m.obj": "objects/buildings/hangar_polygonal_roof_20x30m.obj",
+"ua_airfields/buildings/hut_plank.obj": "objects/buildings/hut_plank.obj",
+"ua_airfields/buildings/phone_booth.obj": "objects/buildings/phone_booth.obj",
+"ua_airfields/buildings/phone_booth_pair.obj": "objects/buildings/phone_booth_pair.obj",
+"ua_airfields/buildings/stand_shed_01.obj": "objects/buildings/stand_shed_01.obj",
+"ua_airfields/buildings/stand_shed_02.obj": "objects/buildings/stand_shed_02.obj",
+"ua_airfields/buildings/stand_shed_03.obj": "objects/buildings/stand_shed_03.obj",
+"ua_airfields/buildings/stand_shed_04.obj": "objects/buildings/stand_shed_04.obj",
+"ua_airfields/buildings/stand_shed_05.obj": "objects/buildings/stand_shed_05.obj",
+"ua_airfields/buildings/stand_shed_06.obj": "objects/buildings/stand_shed_06.obj",
+"ua_airfields/buildings/stand_shed_07.obj": "objects/buildings/stand_shed_07.obj",
+"ua_airfields/buildings/stand_shed_08.obj": "objects/buildings/stand_shed_08.obj",
+"ua_airfields/buildings/stand_shed_09.obj": "objects/buildings/stand_shed_09.obj",
+"ua_airfields/buildings/stand_shed_10.obj": "objects/buildings/stand_shed_10.obj",
+"ua_airfields/buildings/stand_shed_11.obj": "objects/buildings/stand_shed_11.obj",
+"ua_airfields/buildings/stand_shed_12.obj": "objects/buildings/stand_shed_12.obj",
+"ua_airfields/buildings/stand_shed_blank.obj": "objects/buildings/stand_shed_blank.obj",
+"ua_airfields/buildings/tech_hangar_abandoned.obj": "objects/buildings/tech_hangar_abandoned.obj",
+"ua_airfields/buildings/tech_hangar_closed.obj": "objects/buildings/tech_hangar_closed.obj",
+"ua_airfields/buildings/tech_hangar_open.obj": "objects/buildings/tech_hangar_open.obj",
+"ua_airfields/buildings/water_tower_rozhnovsky_15m3.obj": "objects/buildings/water_tower_rozhnovsky_15m3.obj",
+"ua_airfields/buildings/water_tower_rozhnovsky_25m3.obj": "objects/buildings/water_tower_rozhnovsky_25m3.obj",
+"ua_airfields/buildings/woodshed_open.obj": "objects/buildings/woodshed_open.obj",
+"ua_airfields/earthworks/aircraft_shelter_au11_closed.obj": "objects/earthworks/aircraft_shelter_au11_closed.obj",
+"ua_airfields/earthworks/aircraft_shelter_au11_no_gates.obj": "objects/earthworks/aircraft_shelter_au11_no_gates.obj",
+"ua_airfields/earthworks/aircraft_shelter_au11_open.obj": "objects/earthworks/aircraft_shelter_au11_open.obj",
+"ua_airfields/earthworks/aircraft_shelter_au13_closed.obj": "objects/earthworks/aircraft_shelter_au13_closed.obj",
+"ua_airfields/earthworks/aircraft_shelter_au13_no_gates.obj": "objects/earthworks/aircraft_shelter_au13_no_gates.obj",
+"ua_airfields/earthworks/aircraft_shelter_au13_open.obj": "objects/earthworks/aircraft_shelter_au13_open.obj",
+"ua_airfields/earthworks/earth_bank_straight_20m.obj": "objects/earthworks/earth_bank_straight_20m.obj",
+"ua_airfields/earthworks/gun_range_bank.obj": "objects/earthworks/gun_range_bank.obj",
+"ua_airfields/earthworks/gun_range_stand.obj": "objects/earthworks/gun_range_stand.obj",
+"ua_airfields/earthworks/revetment_u_18x20m.obj": "objects/earthworks/revetment_u_18x20m.obj",
+"ua_airfields/earthworks/revetment_u_30x32m.obj": "objects/earthworks/revetment_u_30x32m.obj",
+"ua_airfields/earthworks/sam_revetment_ring.obj": "objects/earthworks/sam_revetment_ring.obj",
+"ua_airfields/fences/barbed_wire_concrete_posts.fac": "objects/fences/barbed_wire_concrete_posts.fac",
+"ua_airfields/fences/barrier_arm_down.obj": "objects/fences/barrier_arm_down.obj",
+"ua_airfields/fences/barrier_arm_up.obj": "objects/fences/barrier_arm_up.obj",
+"ua_airfields/fences/chainlink_barbed_wire.fac": "objects/fences/chainlink_barbed_wire.fac",
+"ua_airfields/fences/chainlink_concrete_posts.fac": "objects/fences/chainlink_concrete_posts.fac",
+"ua_airfields/fences/chainlink_red_white.fac": "objects/fences/chainlink_red_white.fac",
+"ua_airfields/fences/chainlink_red_white_12m.obj": "objects/fences/chainlink_red_white_12m.obj",
+"ua_airfields/fences/chainlink_red_white_3m.obj": "objects/fences/chainlink_red_white_3m.obj",
+"ua_airfields/fences/chainlink_yellow.fac": "objects/fences/chainlink_yellow.fac",
+"ua_airfields/fences/chainlink_yellow_12m.obj": "objects/fences/chainlink_yellow_12m.obj",
+"ua_airfields/fences/chainlink_yellow_3m.obj": "objects/fences/chainlink_yellow_3m.obj",
+"ua_airfields/fences/chainlink_yellow_post.obj": "objects/fences/chainlink_yellow_post.obj",
+"ua_airfields/fences/concrete_panel_po2_white.fac": "objects/fences/concrete_panel_po2_white.fac",
+"ua_airfields/fences/concrete_panel_po2_yellow.fac": "objects/fences/concrete_panel_po2_yellow.fac",
+"ua_airfields/fences/framed_mesh_stone_posts.fac": "objects/fences/framed_mesh_stone_posts.fac",
+"ua_airfields/fences/framed_mesh_stone_posts_post.obj": "objects/fences/framed_mesh_stone_posts_post.obj",
+"ua_airfields/fences/framed_mesh_stone_posts_segment.obj": "objects/fences/framed_mesh_stone_posts_segment.obj",
+"ua_airfields/fences/gate_steel_6m_closed.obj": "objects/fences/gate_steel_6m_closed.obj",
+"ua_airfields/fences/gate_steel_6m_open.obj": "objects/fences/gate_steel_6m_open.obj",
+"ua_airfields/fences/pipe_fence_3m.obj": "objects/fences/pipe_fence_3m.obj",
+"ua_airfields/field_camp/camo_net_aircraft.obj": "objects/field_camp/camo_net_aircraft.obj",
+"ua_airfields/field_camp/camo_net_vehicle.obj": "objects/field_camp/camo_net_vehicle.obj",
+"ua_airfields/field_camp/camo_screen_10m.obj": "objects/field_camp/camo_screen_10m.obj",
+"ua_airfields/field_camp/dining_awning.obj": "objects/field_camp/dining_awning.obj",
+"ua_airfields/field_camp/firewood.obj": "objects/field_camp/firewood.obj",
+"ua_airfields/field_camp/generator_trailer.obj": "objects/field_camp/generator_trailer.obj",
+"ua_airfields/field_camp/kitchen_kp125.obj": "objects/field_camp/kitchen_kp125.obj",
+"ua_airfields/field_camp/tent_large_beige.obj": "objects/field_camp/tent_large_beige.obj",
+"ua_airfields/field_camp/tent_large_green.obj": "objects/field_camp/tent_large_green.obj",
+"ua_airfields/field_camp/tent_small_beige.obj": "objects/field_camp/tent_small_beige.obj",
+"ua_airfields/field_camp/tent_small_green.obj": "objects/field_camp/tent_small_green.obj",
+"ua_airfields/field_camp/washstand.obj": "objects/field_camp/washstand.obj",
+"ua_airfields/field_camp/water_trailer.obj": "objects/field_camp/water_trailer.obj",
+"ua_airfields/fire_safety/fire_board.obj": "objects/fire_safety/fire_board.obj",
+"ua_airfields/fire_safety/fire_equipment_box.obj": "objects/fire_safety/fire_equipment_box.obj",
+"ua_airfields/fire_safety/fire_pond_12x18m.obj": "objects/fire_safety/fire_pond_12x18m.obj",
+"ua_airfields/fire_safety/fire_pond_12x18m_overgrown.obj": "objects/fire_safety/fire_pond_12x18m_overgrown.obj",
+"ua_airfields/fire_safety/sand_bin.obj": "objects/fire_safety/sand_bin.obj",
+"ua_airfields/fire_safety/sand_bin_on_skids.obj": "objects/fire_safety/sand_bin_on_skids.obj",
+"ua_airfields/fire_safety/sand_bin_open.obj": "objects/fire_safety/sand_bin_open.obj",
+"ua_airfields/fire_safety/sand_box.obj": "objects/fire_safety/sand_box.obj",
+"ua_airfields/fire_safety/sand_box_framed.obj": "objects/fire_safety/sand_box_framed.obj",
+"ua_airfields/fire_safety/sand_box_framed_extinguisher.obj": "objects/fire_safety/sand_box_framed_extinguisher.obj",
+"ua_airfields/flying_start/boundary_flag_large_red.obj": "objects/flying_start/boundary_flag_large_red.obj",
+"ua_airfields/flying_start/boundary_flag_large_white.obj": "objects/flying_start/boundary_flag_large_white.obj",
+"ua_airfields/flying_start/boundary_flag_red.obj": "objects/flying_start/boundary_flag_red.obj",
+"ua_airfields/flying_start/boundary_flag_white.obj": "objects/flying_start/boundary_flag_white.obj",
+"ua_airfields/flying_start/landing_t_red.obj": "objects/flying_start/landing_t_red.obj",
+"ua_airfields/flying_start/landing_t_white.obj": "objects/flying_start/landing_t_white.obj",
+"ua_airfields/flying_start/sign_day_landmark.obj": "objects/flying_start/sign_day_landmark.obj",
+"ua_airfields/flying_start/sign_day_landmark_old.obj": "objects/flying_start/sign_day_landmark_old.obj",
+"ua_airfields/flying_start/sign_hazard_prism.obj": "objects/flying_start/sign_hazard_prism.obj",
+"ua_airfields/flying_start/sign_hazard_prism_old.obj": "objects/flying_start/sign_hazard_prism_old.obj",
+"ua_airfields/flying_start/sign_runway_centre.obj": "objects/flying_start/sign_runway_centre.obj",
+"ua_airfields/flying_start/sign_runway_centre_old.obj": "objects/flying_start/sign_runway_centre_old.obj",
+"ua_airfields/flying_start/sign_strip_axis_triangle.obj": "objects/flying_start/sign_strip_axis_triangle.obj",
+"ua_airfields/flying_start/sign_strip_edge_board.obj": "objects/flying_start/sign_strip_edge_board.obj",
+"ua_airfields/flying_start/sign_strip_edge_board_old.obj": "objects/flying_start/sign_strip_edge_board_old.obj",
+"ua_airfields/flying_start/sign_strip_edge_prism.obj": "objects/flying_start/sign_strip_edge_prism.obj",
+"ua_airfields/flying_start/sign_strip_edge_prism_old.obj": "objects/flying_start/sign_strip_edge_prism_old.obj",
+"ua_airfields/flying_start/sign_threshold_prism.obj": "objects/flying_start/sign_threshold_prism.obj",
+"ua_airfields/flying_start/sign_threshold_prism_old.obj": "objects/flying_start/sign_threshold_prism_old.obj",
+"ua_airfields/flying_start/sign_touchdown_prism.obj": "objects/flying_start/sign_touchdown_prism.obj",
+"ua_airfields/flying_start/sign_touchdown_prism_old.obj": "objects/flying_start/sign_touchdown_prism_old.obj",
+"ua_airfields/flying_start/table_under_canopy.obj": "objects/flying_start/table_under_canopy.obj",
+"ua_airfields/flying_start/table_with_benches.obj": "objects/flying_start/table_with_benches.obj",
+"ua_airfields/flying_start/wind_flag_red.obj": "objects/flying_start/wind_flag_red.obj",
+"ua_airfields/flying_start/wind_flag_white.obj": "objects/flying_start/wind_flag_white.obj",
+"ua_airfields/flying_start/windsock_pole_5m.obj": "objects/flying_start/windsock_pole_5m.obj",
+"ua_airfields/fuel_storage/bund_14x12m.obj": "objects/fuel_storage/bund_14x12m.obj",
+"ua_airfields/fuel_storage/bund_18x18m.obj": "objects/fuel_storage/bund_18x18m.obj",
+"ua_airfields/fuel_storage/bund_ramp.obj": "objects/fuel_storage/bund_ramp.obj",
+"ua_airfields/fuel_storage/tank_buried_50m3.obj": "objects/fuel_storage/tank_buried_50m3.obj",
+"ua_airfields/fuel_storage/tank_horizontal_25m3.obj": "objects/fuel_storage/tank_horizontal_25m3.obj",
+"ua_airfields/fuel_storage/tank_horizontal_50m3.obj": "objects/fuel_storage/tank_horizontal_50m3.obj",
+"ua_airfields/fuel_storage/tank_vertical_200m3.obj": "objects/fuel_storage/tank_vertical_200m3.obj",
+"ua_airfields/fuel_storage/tanks_buried_3x50m3.obj": "objects/fuel_storage/tanks_buried_3x50m3.obj",
+"ua_airfields/ground_equipment/agricultural/big_bag.obj": "objects/ground_equipment/big_bag.obj",
+"ua_airfields/ground_equipment/agricultural/big_bags_6.obj": "objects/ground_equipment/big_bags_6.obj",
+"ua_airfields/ground_equipment/agricultural/chemical_drum.obj": "objects/ground_equipment/chemical_drum.obj",
+"ua_airfields/ground_equipment/agricultural/chemical_drums_12.obj": "objects/ground_equipment/chemical_drums_12.obj",
+"ua_airfields/ground_equipment/agricultural/fertilizer_loader_blue.obj": "objects/ground_equipment/fertilizer_loader_blue.obj",
+"ua_airfields/ground_equipment/agricultural/fertilizer_loader_red.obj": "objects/ground_equipment/fertilizer_loader_red.obj",
+"ua_airfields/ground_equipment/agricultural/fertilizer_pile.obj": "objects/ground_equipment/fertilizer_pile.obj",
+"ua_airfields/ground_equipment/an2_service_stairs.obj": "objects/ground_equipment/an2_service_stairs.obj",
+"ua_airfields/ground_equipment/an2_towbar.obj": "objects/ground_equipment/an2_towbar.obj",
+"ua_airfields/ground_equipment/arresting_gear/arresting_net_lowered.obj": "objects/ground_equipment/arresting_net_lowered.obj",
+"ua_airfields/ground_equipment/arresting_gear/arresting_net_raised.obj": "objects/ground_equipment/arresting_net_raised.obj",
+"ua_airfields/ground_equipment/arresting_net_lowered.obj": "objects/ground_equipment/arresting_net_lowered.obj",
+"ua_airfields/ground_equipment/arresting_net_raised.obj": "objects/ground_equipment/arresting_net_raised.obj",
+"ua_airfields/ground_equipment/baggage_cargo/baggage_trolley_empty.obj": "objects/ground_equipment/baggage_trolley_empty.obj",
+"ua_airfields/ground_equipment/baggage_cargo/baggage_trolley_loaded.obj": "objects/ground_equipment/baggage_trolley_loaded.obj",
+"ua_airfields/ground_equipment/baggage_cargo/baggage_trolley_loaded_2.obj": "objects/ground_equipment/baggage_trolley_loaded_2.obj",
+"ua_airfields/ground_equipment/baggage_cargo/pallet_stack.obj": "objects/ground_equipment/pallet_stack.obj",
+"ua_airfields/ground_equipment/baggage_cargo/pallet_wood.obj": "objects/ground_equipment/pallet_wood.obj",
+"ua_airfields/ground_equipment/baggage_trolley_empty.obj": "objects/ground_equipment/baggage_trolley_empty.obj",
+"ua_airfields/ground_equipment/baggage_trolley_loaded.obj": "objects/ground_equipment/baggage_trolley_loaded.obj",
+"ua_airfields/ground_equipment/baggage_trolley_loaded_2.obj": "objects/ground_equipment/baggage_trolley_loaded_2.obj",
+"ua_airfields/ground_equipment/big_bag.obj": "objects/ground_equipment/big_bag.obj",
+"ua_airfields/ground_equipment/big_bags_6.obj": "objects/ground_equipment/big_bags_6.obj",
+"ua_airfields/ground_equipment/chemical_drum.obj": "objects/ground_equipment/chemical_drum.obj",
+"ua_airfields/ground_equipment/chemical_drums_12.obj": "objects/ground_equipment/chemical_drums_12.obj",
+"ua_airfields/ground_equipment/cockpit_ladder_mig29.obj": "objects/ground_equipment/cockpit_ladder_mig29.obj",
+"ua_airfields/ground_equipment/cockpit_ladder_su24.obj": "objects/ground_equipment/cockpit_ladder_su24.obj",
+"ua_airfields/ground_equipment/drum_rusty.obj": "objects/ground_equipment/drum_rusty.obj",
+"ua_airfields/ground_equipment/drum_rusty_lying.obj": "objects/ground_equipment/drum_rusty_lying.obj",
+"ua_airfields/ground_equipment/drums_rusty_5.obj": "objects/ground_equipment/drums_rusty_5.obj",
+"ua_airfields/ground_equipment/drums_waste/drum_rusty.obj": "objects/ground_equipment/drum_rusty.obj",
+"ua_airfields/ground_equipment/drums_waste/drum_rusty_lying.obj": "objects/ground_equipment/drum_rusty_lying.obj",
+"ua_airfields/ground_equipment/drums_waste/drums_rusty_5.obj": "objects/ground_equipment/drums_rusty_5.obj",
+"ua_airfields/ground_equipment/drums_waste/steel_drum_lying.obj": "objects/ground_equipment/steel_drum_lying.obj",
+"ua_airfields/ground_equipment/drums_waste/waste_container_green.obj": "objects/ground_equipment/waste_container_green.obj",
+"ua_airfields/ground_equipment/drums_waste/waste_container_rusty.obj": "objects/ground_equipment/waste_container_rusty.obj",
+"ua_airfields/ground_equipment/drums_waste/waste_yard.obj": "objects/ground_equipment/waste_yard.obj",
+"ua_airfields/ground_equipment/engine_heater_cart.obj": "objects/ground_equipment/engine_heater_cart.obj",
+"ua_airfields/ground_equipment/fertilizer_loader_blue.obj": "objects/ground_equipment/fertilizer_loader_blue.obj",
+"ua_airfields/ground_equipment/fertilizer_loader_red.obj": "objects/ground_equipment/fertilizer_loader_red.obj",
+"ua_airfields/ground_equipment/fertilizer_pile.obj": "objects/ground_equipment/fertilizer_pile.obj",
+"ua_airfields/ground_equipment/gas_charging_cart.obj": "objects/ground_equipment/gas_charging_cart.obj",
+"ua_airfields/ground_equipment/gas_cylinder_cradle.obj": "objects/ground_equipment/gas_cylinder_cradle.obj",
+"ua_airfields/ground_equipment/gas_cylinder_rack.obj": "objects/ground_equipment/gas_cylinder_rack.obj",
+"ua_airfields/ground_equipment/ladders_platforms/an2_service_stairs.obj": "objects/ground_equipment/an2_service_stairs.obj",
+"ua_airfields/ground_equipment/ladders_platforms/cockpit_ladder_mig29.obj": "objects/ground_equipment/cockpit_ladder_mig29.obj",
+"ua_airfields/ground_equipment/ladders_platforms/cockpit_ladder_su24.obj": "objects/ground_equipment/cockpit_ladder_su24.obj",
+"ua_airfields/ground_equipment/ladders_platforms/rolling_ladder_red.obj": "objects/ground_equipment/rolling_ladder_red.obj",
+"ua_airfields/ground_equipment/ladders_platforms/scissor_lift_lowered.obj": "objects/ground_equipment/scissor_lift_lowered.obj",
+"ua_airfields/ground_equipment/ladders_platforms/scissor_lift_raised.obj": "objects/ground_equipment/scissor_lift_raised.obj",
+"ua_airfields/ground_equipment/ladders_platforms/service_platform_orange.obj": "objects/ground_equipment/service_platform_orange.obj",
+"ua_airfields/ground_equipment/ladders_platforms/service_stairs_yellow.obj": "objects/ground_equipment/service_stairs_yellow.obj",
+"ua_airfields/ground_equipment/ladders_platforms/step_box_yellow.obj": "objects/ground_equipment/step_box_yellow.obj",
+"ua_airfields/ground_equipment/ladders_platforms/tall_ladder_3m5.obj": "objects/ground_equipment/tall_ladder_3m5.obj",
+"ua_airfields/ground_equipment/ladders_platforms/tall_ladder_4m5.obj": "objects/ground_equipment/tall_ladder_4m5.obj",
+"ua_airfields/ground_equipment/ladders_platforms/trestle_ladder_red.obj": "objects/ground_equipment/trestle_ladder_red.obj",
+"ua_airfields/ground_equipment/pallet_stack.obj": "objects/ground_equipment/pallet_stack.obj",
+"ua_airfields/ground_equipment/pallet_wood.obj": "objects/ground_equipment/pallet_wood.obj",
+"ua_airfields/ground_equipment/rolling_ladder_red.obj": "objects/ground_equipment/rolling_ladder_red.obj",
+"ua_airfields/ground_equipment/service_platform_orange.obj": "objects/ground_equipment/service_platform_orange.obj",
+"ua_airfields/ground_equipment/service_stairs_yellow.obj": "objects/ground_equipment/service_stairs_yellow.obj",
+"ua_airfields/ground_equipment/servicing/engine_heater_cart.obj": "objects/ground_equipment/engine_heater_cart.obj",
+"ua_airfields/ground_equipment/servicing/gas_charging_cart.obj": "objects/ground_equipment/gas_charging_cart.obj",
+"ua_airfields/ground_equipment/servicing/gas_cylinder_cradle.obj": "objects/ground_equipment/gas_cylinder_cradle.obj",
+"ua_airfields/ground_equipment/servicing/gas_cylinder_rack.obj": "objects/ground_equipment/gas_cylinder_rack.obj",
+"ua_airfields/ground_equipment/servicing/storage_box_tarp.obj": "objects/ground_equipment/storage_box_tarp.obj",
+"ua_airfields/ground_equipment/servicing/storage_cabinet_red.obj": "objects/ground_equipment/storage_cabinet_red.obj",
+"ua_airfields/ground_equipment/servicing/tail_jack.obj": "objects/ground_equipment/tail_jack.obj",
+"ua_airfields/ground_equipment/servicing/wing_jack.obj": "objects/ground_equipment/wing_jack.obj",
+"ua_airfields/ground_equipment/steel_drum_lying.obj": "objects/ground_equipment/steel_drum_lying.obj",
+"ua_airfields/ground_equipment/step_box_yellow.obj": "objects/ground_equipment/step_box_yellow.obj",
+"ua_airfields/ground_equipment/storage_box_tarp.obj": "objects/ground_equipment/storage_box_tarp.obj",
+"ua_airfields/ground_equipment/storage_cabinet_red.obj": "objects/ground_equipment/storage_cabinet_red.obj",
+"ua_airfields/ground_equipment/tail_jack.obj": "objects/ground_equipment/tail_jack.obj",
+"ua_airfields/ground_equipment/tall_ladder_3m5.obj": "objects/ground_equipment/tall_ladder_3m5.obj",
+"ua_airfields/ground_equipment/tall_ladder_4m5.obj": "objects/ground_equipment/tall_ladder_4m5.obj",
+"ua_airfields/ground_equipment/towbar_an24_hitched_red.obj": "objects/ground_equipment/towbar_an24_hitched_red.obj",
+"ua_airfields/ground_equipment/towbar_an24_hitched_yellow.obj": "objects/ground_equipment/towbar_an24_hitched_yellow.obj",
+"ua_airfields/ground_equipment/towbar_an24_red.obj": "objects/ground_equipment/towbar_an24_red.obj",
+"ua_airfields/ground_equipment/towbar_an24_yellow.obj": "objects/ground_equipment/towbar_an24_yellow.obj",
+"ua_airfields/ground_equipment/towbar_fighter_red.obj": "objects/ground_equipment/towbar_fighter_red.obj",
+"ua_airfields/ground_equipment/towbar_fighter_yellow.obj": "objects/ground_equipment/towbar_fighter_yellow.obj",
+"ua_airfields/ground_equipment/towbar_tu154_hitched_red.obj": "objects/ground_equipment/towbar_tu154_hitched_red.obj",
+"ua_airfields/ground_equipment/towbar_tu154_hitched_yellow.obj": "objects/ground_equipment/towbar_tu154_hitched_yellow.obj",
+"ua_airfields/ground_equipment/towbar_tu154_red.obj": "objects/ground_equipment/towbar_tu154_red.obj",
+"ua_airfields/ground_equipment/towbar_tu154_yellow.obj": "objects/ground_equipment/towbar_tu154_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/an2_towbar.obj": "objects/ground_equipment/an2_towbar.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_an24_hitched_red.obj": "objects/ground_equipment/towbar_an24_hitched_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_an24_hitched_yellow.obj": "objects/ground_equipment/towbar_an24_hitched_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_an24_red.obj": "objects/ground_equipment/towbar_an24_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_an24_yellow.obj": "objects/ground_equipment/towbar_an24_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_fighter_red.obj": "objects/ground_equipment/towbar_fighter_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_fighter_yellow.obj": "objects/ground_equipment/towbar_fighter_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_tu154_hitched_red.obj": "objects/ground_equipment/towbar_tu154_hitched_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_tu154_hitched_yellow.obj": "objects/ground_equipment/towbar_tu154_hitched_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_tu154_red.obj": "objects/ground_equipment/towbar_tu154_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/towbar_tu154_yellow.obj": "objects/ground_equipment/towbar_tu154_yellow.obj",
+"ua_airfields/ground_equipment/towbars_chocks/wheel_chock_red.obj": "objects/ground_equipment/wheel_chock_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/wheel_chock_striped.obj": "objects/ground_equipment/wheel_chock_striped.obj",
+"ua_airfields/ground_equipment/towbars_chocks/wheel_chocks_pair_red.obj": "objects/ground_equipment/wheel_chocks_pair_red.obj",
+"ua_airfields/ground_equipment/towbars_chocks/wheel_chocks_pair_striped.obj": "objects/ground_equipment/wheel_chocks_pair_striped.obj",
+"ua_airfields/ground_equipment/trestle_ladder_red.obj": "objects/ground_equipment/trestle_ladder_red.obj",
+"ua_airfields/ground_equipment/waste_container_green.obj": "objects/ground_equipment/waste_container_green.obj",
+"ua_airfields/ground_equipment/waste_container_rusty.obj": "objects/ground_equipment/waste_container_rusty.obj",
+"ua_airfields/ground_equipment/waste_yard.obj": "objects/ground_equipment/waste_yard.obj",
+"ua_airfields/ground_equipment/wheel_chock_red.obj": "objects/ground_equipment/wheel_chock_red.obj",
+"ua_airfields/ground_equipment/wheel_chock_striped.obj": "objects/ground_equipment/wheel_chock_striped.obj",
+"ua_airfields/ground_equipment/wheel_chocks_pair_red.obj": "objects/ground_equipment/wheel_chocks_pair_red.obj",
+"ua_airfields/ground_equipment/wheel_chocks_pair_striped.obj": "objects/ground_equipment/wheel_chocks_pair_striped.obj",
+"ua_airfields/ground_equipment/wing_jack.obj": "objects/ground_equipment/wing_jack.obj",
+"ua_airfields/helipad/light_green.obj": "objects/helipad/light_green.obj",
+"ua_airfields/helipad/light_yellow.obj": "objects/helipad/light_yellow.obj",
+"ua_airfields/helipad/roof_deck_h.obj": "objects/helipad/roof_deck_h.obj",
+"ua_airfields/helipad/roof_deck_hospital.obj": "objects/helipad/roof_deck_hospital.obj",
+"ua_airfields/helipad/safety_net_3m.obj": "objects/helipad/safety_net_3m.obj",
+"ua_airfields/helipad/safety_net_corner.obj": "objects/helipad/safety_net_corner.obj",
+"ua_airfields/helipad/slabs_h_new.obj": "objects/helipad/slabs_h_new.obj",
+"ua_airfields/helipad/slabs_h_old.obj": "objects/helipad/slabs_h_old.obj",
+"ua_airfields/helipad/slabs_hospital_new.obj": "objects/helipad/slabs_hospital_new.obj",
+"ua_airfields/helipad/slabs_hospital_old.obj": "objects/helipad/slabs_hospital_old.obj",
+"ua_airfields/masts/antenna_mast_34m.obj": "objects/masts/antenna_mast_34m.obj",
+"ua_airfields/masts/approach_light_horizon_30m.obj": "objects/masts/approach_light_horizon_30m.obj",
+"ua_airfields/masts/approach_light_horizon_30m_lit.obj": "objects/masts/approach_light_horizon_30m_lit.obj",
+"ua_airfields/masts/approach_light_single.obj": "objects/masts/approach_light_single.obj",
+"ua_airfields/masts/approach_light_single_lit.obj": "objects/masts/approach_light_single_lit.obj",
+"ua_airfields/masts/approach_mast_12m.obj": "objects/masts/approach_mast_12m.obj",
+"ua_airfields/masts/approach_mast_12m_lit.obj": "objects/masts/approach_mast_12m_lit.obj",
+"ua_airfields/masts/approach_mast_3m.obj": "objects/masts/approach_mast_3m.obj",
+"ua_airfields/masts/approach_mast_3m_lit.obj": "objects/masts/approach_mast_3m_lit.obj",
+"ua_airfields/masts/approach_mast_6m.obj": "objects/masts/approach_mast_6m.obj",
+"ua_airfields/masts/approach_mast_6m_lit.obj": "objects/masts/approach_mast_6m_lit.obj",
+"ua_airfields/masts/apron_mast_22m.obj": "objects/masts/apron_mast_22m.obj",
+"ua_airfields/masts/apron_mast_30m.obj": "objects/masts/apron_mast_30m.obj",
+"ua_airfields/masts/flagpole_bare_11m.obj": "objects/masts/flagpole_bare_11m.obj",
+"ua_airfields/masts/flagpole_tsou_7m.obj": "objects/masts/flagpole_tsou_7m.obj",
+"ua_airfields/masts/floodlight_mast_10m.obj": "objects/masts/floodlight_mast_10m.obj",
+"ua_airfields/masts/floodlight_tower_lattice_19m.obj": "objects/masts/floodlight_tower_lattice_19m.obj",
+"ua_airfields/masts/flush_light_green.obj": "objects/masts/flush_light_green.obj",
+"ua_airfields/masts/flush_light_red.obj": "objects/masts/flush_light_red.obj",
+"ua_airfields/masts/flush_light_white.obj": "objects/masts/flush_light_white.obj",
+"ua_airfields/masts/portable_floodlight.obj": "objects/masts/portable_floodlight.obj",
+"ua_airfields/masts/portable_floodlight_lit.obj": "objects/masts/portable_floodlight_lit.obj",
+"ua_airfields/masts/portable_light_green.obj": "objects/masts/portable_light_green.obj",
+"ua_airfields/masts/portable_light_green_lit.obj": "objects/masts/portable_light_green_lit.obj",
+"ua_airfields/masts/portable_light_red.obj": "objects/masts/portable_light_red.obj",
+"ua_airfields/masts/portable_light_red_lit.obj": "objects/masts/portable_light_red_lit.obj",
+"ua_airfields/masts/portable_light_white.obj": "objects/masts/portable_light_white.obj",
+"ua_airfields/masts/portable_light_white_lit.obj": "objects/masts/portable_light_white_lit.obj",
+"ua_airfields/masts/projector_light_green.obj": "objects/masts/projector_light_green.obj",
+"ua_airfields/masts/projector_light_green_lit.obj": "objects/masts/projector_light_green_lit.obj",
+"ua_airfields/masts/projector_light_red.obj": "objects/masts/projector_light_red.obj",
+"ua_airfields/masts/projector_light_red_lit.obj": "objects/masts/projector_light_red_lit.obj",
+"ua_airfields/masts/projector_light_white.obj": "objects/masts/projector_light_white.obj",
+"ua_airfields/masts/projector_light_white_lit.obj": "objects/masts/projector_light_white_lit.obj",
+"ua_airfields/masts/runway_end_light_red.obj": "objects/masts/runway_end_light_red.obj",
+"ua_airfields/masts/runway_light_stepped_white.obj": "objects/masts/runway_light_stepped_white.obj",
+"ua_airfields/masts/runway_light_white.obj": "objects/masts/runway_light_white.obj",
+"ua_airfields/masts/runway_light_yellow.obj": "objects/masts/runway_light_yellow.obj",
+"ua_airfields/masts/taxi_light_blue.obj": "objects/masts/taxi_light_blue.obj",
+"ua_airfields/masts/threshold_light_green.obj": "objects/masts/threshold_light_green.obj",
+"ua_airfields/masts/wire_antenna_dipole_40m.obj": "objects/masts/wire_antenna_dipole_40m.obj",
+"ua_airfields/masts/wire_antenna_inverted_v.obj": "objects/masts/wire_antenna_inverted_v.obj",
+"ua_airfields/masts/wooden_pole_8m.obj": "objects/masts/wooden_pole_8m.obj",
+"ua_airfields/monuments/l39_pylon.obj": "objects/monuments/l39_pylon.obj",
+"ua_airfields/monuments/mig21_pylon.obj": "objects/monuments/mig21_pylon.obj",
+"ua_airfields/monuments/su17_pylon.obj": "objects/monuments/su17_pylon.obj",
+"ua_airfields/navaids/ils_cabin.obj": "objects/navaids/ils_cabin.obj",
+"ua_airfields/navaids/ils_glideslope_sp80.obj": "objects/navaids/ils_glideslope_sp80.obj",
+"ua_airfields/navaids/ils_localizer_sp80.obj": "objects/navaids/ils_localizer_sp80.obj",
+"ua_airfields/navaids/marker_beacon_mast.obj": "objects/navaids/marker_beacon_mast.obj",
+"ua_airfields/navaids/ndb_antenna_20m.obj": "objects/navaids/ndb_antenna_20m.obj",
+"ua_airfields/navaids/ndb_antenna_5m.obj": "objects/navaids/ndb_antenna_5m.obj",
+"ua_airfields/navaids/ndb_cabin.obj": "objects/navaids/ndb_cabin.obj",
+"ua_airfields/navaids/radar_dome_large.obj": "objects/navaids/radar_dome_large.obj",
+"ua_airfields/navaids/radar_drl7.obj": "objects/navaids/radar_drl7.obj",
+"ua_airfields/navaids/radar_drl7_rot.obj": "objects/navaids/radar_drl7_rot.obj",
+"ua_airfields/navaids/radar_orl.obj": "objects/navaids/radar_orl.obj",
+"ua_airfields/navaids/radar_orl_rot.obj": "objects/navaids/radar_orl_rot.obj",
+"ua_airfields/navaids/radar_orl_tower.obj": "objects/navaids/radar_orl_tower.obj",
+"ua_airfields/navaids/radar_orl_tower_rot.obj": "objects/navaids/radar_orl_tower_rot.obj",
+"ua_airfields/navaids/radar_weather.obj": "objects/navaids/radar_weather.obj",
+"ua_airfields/navaids/rsbn4n_green.obj": "objects/navaids/rsbn4n_green.obj",
+"ua_airfields/navaids/rsbn4n_khaki.obj": "objects/navaids/rsbn4n_khaki.obj",
+"ua_airfields/navaids/rsbn_monitor_mast_green.obj": "objects/navaids/rsbn_monitor_mast_green.obj",
+"ua_airfields/navaids/rsbn_monitor_mast_khaki.obj": "objects/navaids/rsbn_monitor_mast_khaki.obj",
+"ua_airfields/navaids/vdf_antenna.obj": "objects/navaids/vdf_antenna.obj",
+"ua_airfields/navaids/vdf_shelter.obj": "objects/navaids/vdf_shelter.obj",
+"ua_airfields/obstacle_course/broken_bridge.obj": "objects/obstacle_course/broken_bridge.obj",
+"ua_airfields/obstacle_course/broken_stairs.obj": "objects/obstacle_course/broken_stairs.obj",
+"ua_airfields/obstacle_course/course_80m.obj": "objects/obstacle_course/course_80m.obj",
+"ua_airfields/obstacle_course/ditch_2m.obj": "objects/obstacle_course/ditch_2m.obj",
+"ua_airfields/obstacle_course/fence_with_plank.obj": "objects/obstacle_course/fence_with_plank.obj",
+"ua_airfields/obstacle_course/labyrinth.obj": "objects/obstacle_course/labyrinth.obj",
+"ua_airfields/obstacle_course/trench_and_foxhole.obj": "objects/obstacle_course/trench_and_foxhole.obj",
+"ua_airfields/obstacle_course/wall_two_breaches.obj": "objects/obstacle_course/wall_two_breaches.obj",
+"ua_airfields/obstacles/fbs_12_6_6.obj": "objects/obstacles/fbs_12_6_6.obj",
+"ua_airfields/obstacles/fbs_12_6_6_old.obj": "objects/obstacles/fbs_12_6_6_old.obj",
+"ua_airfields/obstacles/fbs_24_4_6.obj": "objects/obstacles/fbs_24_4_6.obj",
+"ua_airfields/obstacles/fbs_24_5_6.obj": "objects/obstacles/fbs_24_5_6.obj",
+"ua_airfields/obstacles/fbs_24_6_6.obj": "objects/obstacles/fbs_24_6_6.obj",
+"ua_airfields/obstacles/fbs_24_6_6_old.obj": "objects/obstacles/fbs_24_6_6_old.obj",
+"ua_airfields/obstacles/fbs_9_6_6.obj": "objects/obstacles/fbs_9_6_6.obj",
+"ua_airfields/obstacles/gabion_1x1x1.obj": "objects/obstacles/gabion_1x1x1.obj",
+"ua_airfields/obstacles/gabion_2x1x1.obj": "objects/obstacles/gabion_2x1x1.obj",
+"ua_airfields/obstacles/gabion_wall_6x1m.obj": "objects/obstacles/gabion_wall_6x1m.obj",
+"ua_airfields/obstacles/gabion_wall_6x2m.obj": "objects/obstacles/gabion_wall_6x2m.obj",
+"ua_airfields/obstacles/hedgehog_angle.obj": "objects/obstacles/hedgehog_angle.obj",
+"ua_airfields/obstacles/hedgehog_rail.obj": "objects/obstacles/hedgehog_rail.obj",
+"ua_airfields/ordnance/drop_tank_cradle.obj": "objects/ordnance/drop_tank_cradle.obj",
+"ua_airfields/ordnance/ofab250_on_timber.obj": "objects/ordnance/ofab250_on_timber.obj",
+"ua_airfields/ordnance/ordnance_crates.obj": "objects/ordnance/ordnance_crates.obj",
+"ua_airfields/ordnance/rocket_pods_ub32.obj": "objects/ordnance/rocket_pods_ub32.obj",
+"ua_airfields/ordnance/trolley_fab500.obj": "objects/ordnance/trolley_fab500.obj",
+"ua_airfields/ordnance/trolley_kmgu.obj": "objects/ordnance/trolley_kmgu.obj",
+"ua_airfields/ordnance/trolley_ofab250.obj": "objects/ordnance/trolley_ofab250.obj",
+"ua_airfields/ordnance/trolley_r27.obj": "objects/ordnance/trolley_r27.obj",
+"ua_airfields/ordnance/trolley_r73_pair.obj": "objects/ordnance/trolley_r73_pair.obj",
+"ua_airfields/parachute_training/exit_platform.obj": "objects/parachute_training/exit_platform.obj",
+"ua_airfields/parachute_training/harness_frame_double.obj": "objects/parachute_training/harness_frame_double.obj",
+"ua_airfields/parachute_training/harness_rack.obj": "objects/parachute_training/harness_rack.obj",
+"ua_airfields/parachute_training/harness_trainer.obj": "objects/parachute_training/harness_trainer.obj",
+"ua_airfields/parachute_training/landing_practice_steps.obj": "objects/parachute_training/landing_practice_steps.obj",
+"ua_airfields/parachute_training/rotating_wheel_trainer.obj": "objects/parachute_training/rotating_wheel_trainer.obj",
+"ua_airfields/pavement/joint_shrub.obj": "objects/pavement/joint_shrub.obj",
+"ua_airfields/pavement/joint_weeds_2m.obj": "objects/pavement/joint_weeds_2m.obj",
+"ua_airfields/pavement/joint_weeds_6m.obj": "objects/pavement/joint_weeds_6m.obj",
+"ua_airfields/pavement/k1d_steel_planking.pol": "objects/pavement/k1d_steel_planking.pol",
+"ua_airfields/pavement/pag_slabs_new.pol": "objects/pavement/pag_slabs_new.pol",
+"ua_airfields/pavement/pag_slabs_old.pol": "objects/pavement/pag_slabs_old.pol",
+"ua_airfields/pavement/pavers_grey.pol": "objects/pavement/pavers_grey.pol",
+"ua_airfields/pavement/pavers_mixed.pol": "objects/pavement/pavers_mixed.pol",
+"ua_airfields/pavement/pavers_red.pol": "objects/pavement/pavers_red.pol",
+"ua_airfields/pavement/slab_broken_6x2m.obj": "objects/pavement/slab_broken_6x2m.obj",
+"ua_airfields/pavement/slab_rubble.obj": "objects/pavement/slab_rubble.obj",
+"ua_airfields/power/cable_marker.obj": "objects/power/cable_marker.obj",
+"ua_airfields/power/cable_pit_double.obj": "objects/power/cable_pit_double.obj",
+"ua_airfields/power/cable_pit_round.obj": "objects/power/cable_pit_round.obj",
+"ua_airfields/power/cable_trench_6m.obj": "objects/power/cable_trench_6m.obj",
+"ua_airfields/power/diesel_house.obj": "objects/power/diesel_house.obj",
+"ua_airfields/power/feeder_booth_brick.obj": "objects/power/feeder_booth_brick.obj",
+"ua_airfields/power/feeder_booth_checker.obj": "objects/power/feeder_booth_checker.obj",
+"ua_airfields/power/heat_pipe_6m.obj": "objects/power/heat_pipe_6m.obj",
+"ua_airfields/power/heat_pipe_corner.obj": "objects/power/heat_pipe_corner.obj",
+"ua_airfields/power/heat_pipe_end.obj": "objects/power/heat_pipe_end.obj",
+"ua_airfields/power/heat_pipe_gate.obj": "objects/power/heat_pipe_gate.obj",
+"ua_airfields/power/heat_pipe_valve.obj": "objects/power/heat_pipe_valve.obj",
+"ua_airfields/power/pole_10kv.obj": "objects/power/pole_10kv.obj",
+"ua_airfields/power/pole_10kv_strut.obj": "objects/power/pole_10kv_strut.obj",
+"ua_airfields/power/pole_10kv_strut_wires_60m.obj": "objects/power/pole_10kv_strut_wires_60m.obj",
+"ua_airfields/power/pole_10kv_wires_60m.obj": "objects/power/pole_10kv_wires_60m.obj",
+"ua_airfields/power/pole_lv.obj": "objects/power/pole_lv.obj",
+"ua_airfields/power/pole_lv_lamp.obj": "objects/power/pole_lv_lamp.obj",
+"ua_airfields/power/pole_lv_lamp_wires_40m.obj": "objects/power/pole_lv_lamp_wires_40m.obj",
+"ua_airfields/power/pole_lv_strut.obj": "objects/power/pole_lv_strut.obj",
+"ua_airfields/power/pole_lv_strut_wires_40m.obj": "objects/power/pole_lv_strut_wires_40m.obj",
+"ua_airfields/power/pole_lv_wires_40m.obj": "objects/power/pole_lv_wires_40m.obj",
+"ua_airfields/power/switch_cabinet.obj": "objects/power/switch_cabinet.obj",
+"ua_airfields/power/transformer_kiosk.obj": "objects/power/transformer_kiosk.obj",
+"ua_airfields/recreation/barbecue.obj": "objects/recreation/barbecue.obj",
+"ua_airfields/recreation/bench_blue_long.obj": "objects/recreation/bench_blue_long.obj",
+"ua_airfields/recreation/bench_blue_short.obj": "objects/recreation/bench_blue_short.obj",
+"ua_airfields/recreation/bench_concrete.obj": "objects/recreation/bench_concrete.obj",
+"ua_airfields/recreation/bench_pallet_white.obj": "objects/recreation/bench_pallet_white.obj",
+"ua_airfields/recreation/bench_pallet_wood.obj": "objects/recreation/bench_pallet_wood.obj",
+"ua_airfields/recreation/corner_flag.obj": "objects/recreation/corner_flag.obj",
+"ua_airfields/recreation/football_goal.obj": "objects/recreation/football_goal.obj",
+"ua_airfields/recreation/gazebo_wooden.obj": "objects/recreation/gazebo_wooden.obj",
+"ua_airfields/recreation/litter_bin_blue.obj": "objects/recreation/litter_bin_blue.obj",
+"ua_airfields/recreation/smoking_area.obj": "objects/recreation/smoking_area.obj",
+"ua_airfields/recreation/star_shade_tent.obj": "objects/recreation/star_shade_tent.obj",
+"ua_airfields/recreation/swing_bench_canopy.obj": "objects/recreation/swing_bench_canopy.obj",
+"ua_airfields/recreation/swing_double.obj": "objects/recreation/swing_double.obj",
+"ua_airfields/recreation/trampoline.obj": "objects/recreation/trampoline.obj",
+"ua_airfields/recreation/tyre_border_5m.obj": "objects/recreation/tyre_border_5m.obj",
+"ua_airfields/recreation/tyre_border_6m.obj": "objects/recreation/tyre_border_6m.obj",
+"ua_airfields/recreation/volleyball_court_lines.obj": "objects/recreation/volleyball_court_lines.obj",
+"ua_airfields/recreation/volleyball_net.obj": "objects/recreation/volleyball_net.obj",
+"ua_airfields/signs/aircraft_under_guard.obj": "objects/signs/aircraft_under_guard.obj",
+"ua_airfields/signs/aircraft_under_guard_large.obj": "objects/signs/aircraft_under_guard_large.obj",
+"ua_airfields/signs/airfield_plan_board.obj": "objects/signs/airfield_plan_board.obj",
+"ua_airfields/signs/arrow_red.obj": "objects/signs/arrow_red.obj",
+"ua_airfields/signs/no_entry.obj": "objects/signs/no_entry.obj",
+"ua_airfields/signs/notice_board_roofed.obj": "objects/signs/notice_board_roofed.obj",
+"ua_airfields/signs/restricted_area_fence.obj": "objects/signs/restricted_area_fence.obj",
+"ua_airfields/signs/restricted_area_ground.obj": "objects/signs/restricted_area_ground.obj",
+"ua_airfields/signs/restricted_area_large_fence.obj": "objects/signs/restricted_area_large_fence.obj",
+"ua_airfields/signs/restricted_area_large_post.obj": "objects/signs/restricted_area_large_post.obj",
+"ua_airfields/signs/restricted_area_post.obj": "objects/signs/restricted_area_post.obj",
+"ua_airfields/signs/runway_crossing_warning.obj": "objects/signs/runway_crossing_warning.obj",
+"ua_airfields/signs/runway_edge_marker.obj": "objects/signs/runway_edge_marker.obj",
+"ua_airfields/signs/runway_end_marker.obj": "objects/signs/runway_end_marker.obj",
+"ua_airfields/signs/taxiway_1_aframe.obj": "objects/signs/taxiway_1_aframe.obj",
+"ua_airfields/signs/taxiway_1_board.obj": "objects/signs/taxiway_1_board.obj",
+"ua_airfields/signs/taxiway_2_board.obj": "objects/signs/taxiway_2_board.obj",
+"ua_airfields/signs/taxiway_3_board.obj": "objects/signs/taxiway_3_board.obj",
+"ua_airfields/signs/taxiway_4_board.obj": "objects/signs/taxiway_4_board.obj",
+"ua_airfields/stand_numbers/board_01.obj": "objects/stand_numbers/board_01.obj",
+"ua_airfields/stand_numbers/board_02.obj": "objects/stand_numbers/board_02.obj",
+"ua_airfields/stand_numbers/board_03.obj": "objects/stand_numbers/board_03.obj",
+"ua_airfields/stand_numbers/board_04.obj": "objects/stand_numbers/board_04.obj",
+"ua_airfields/stand_numbers/board_05.obj": "objects/stand_numbers/board_05.obj",
+"ua_airfields/stand_numbers/board_06.obj": "objects/stand_numbers/board_06.obj",
+"ua_airfields/stand_numbers/board_07.obj": "objects/stand_numbers/board_07.obj",
+"ua_airfields/stand_numbers/board_08.obj": "objects/stand_numbers/board_08.obj",
+"ua_airfields/stand_numbers/board_09.obj": "objects/stand_numbers/board_09.obj",
+"ua_airfields/stand_numbers/board_10.obj": "objects/stand_numbers/board_10.obj",
+"ua_airfields/stand_numbers/board_11.obj": "objects/stand_numbers/board_11.obj",
+"ua_airfields/stand_numbers/board_12.obj": "objects/stand_numbers/board_12.obj",
+"ua_airfields/stand_numbers/board_13.obj": "objects/stand_numbers/board_13.obj",
+"ua_airfields/stand_numbers/board_14.obj": "objects/stand_numbers/board_14.obj",
+"ua_airfields/stand_numbers/board_15.obj": "objects/stand_numbers/board_15.obj",
+"ua_airfields/stand_numbers/board_16.obj": "objects/stand_numbers/board_16.obj",
+"ua_airfields/stand_numbers/board_17.obj": "objects/stand_numbers/board_17.obj",
+"ua_airfields/stand_numbers/board_18.obj": "objects/stand_numbers/board_18.obj",
+"ua_airfields/stand_numbers/board_19.obj": "objects/stand_numbers/board_19.obj",
+"ua_airfields/stand_numbers/board_20.obj": "objects/stand_numbers/board_20.obj",
+"ua_airfields/stand_numbers/board_large_01.obj": "objects/stand_numbers/board_large_01.obj",
+"ua_airfields/stand_numbers/board_large_02.obj": "objects/stand_numbers/board_large_02.obj",
+"ua_airfields/stand_numbers/board_large_03.obj": "objects/stand_numbers/board_large_03.obj",
+"ua_airfields/stand_numbers/board_large_04.obj": "objects/stand_numbers/board_large_04.obj",
+"ua_airfields/stand_numbers/board_large_05.obj": "objects/stand_numbers/board_large_05.obj",
+"ua_airfields/stand_numbers/board_large_06.obj": "objects/stand_numbers/board_large_06.obj",
+"ua_airfields/stand_numbers/board_large_07.obj": "objects/stand_numbers/board_large_07.obj",
+"ua_airfields/stand_numbers/board_large_08.obj": "objects/stand_numbers/board_large_08.obj",
+"ua_airfields/stand_numbers/board_large_09.obj": "objects/stand_numbers/board_large_09.obj",
+"ua_airfields/stand_numbers/board_large_10.obj": "objects/stand_numbers/board_large_10.obj",
+"ua_airfields/stand_numbers/board_large_11.obj": "objects/stand_numbers/board_large_11.obj",
+"ua_airfields/stand_numbers/board_large_12.obj": "objects/stand_numbers/board_large_12.obj",
+"ua_airfields/stand_numbers/board_large_13.obj": "objects/stand_numbers/board_large_13.obj",
+"ua_airfields/stand_numbers/board_large_14.obj": "objects/stand_numbers/board_large_14.obj",
+"ua_airfields/stand_numbers/board_large_15.obj": "objects/stand_numbers/board_large_15.obj",
+"ua_airfields/stand_numbers/board_large_16.obj": "objects/stand_numbers/board_large_16.obj",
+"ua_airfields/stand_numbers/board_large_17.obj": "objects/stand_numbers/board_large_17.obj",
+"ua_airfields/stand_numbers/board_large_18.obj": "objects/stand_numbers/board_large_18.obj",
+"ua_airfields/stand_numbers/board_large_19.obj": "objects/stand_numbers/board_large_19.obj",
+"ua_airfields/stand_numbers/board_large_20.obj": "objects/stand_numbers/board_large_20.obj",
+"ua_airfields/stand_numbers/painted_01.obj": "objects/stand_numbers/painted_01.obj",
+"ua_airfields/stand_numbers/painted_02.obj": "objects/stand_numbers/painted_02.obj",
+"ua_airfields/stand_numbers/painted_03.obj": "objects/stand_numbers/painted_03.obj",
+"ua_airfields/stand_numbers/painted_04.obj": "objects/stand_numbers/painted_04.obj",
+"ua_airfields/stand_numbers/painted_05.obj": "objects/stand_numbers/painted_05.obj",
+"ua_airfields/stand_numbers/painted_06.obj": "objects/stand_numbers/painted_06.obj",
+"ua_airfields/stand_numbers/painted_07.obj": "objects/stand_numbers/painted_07.obj",
+"ua_airfields/stand_numbers/painted_08.obj": "objects/stand_numbers/painted_08.obj",
+"ua_airfields/stand_numbers/painted_09.obj": "objects/stand_numbers/painted_09.obj",
+"ua_airfields/stand_numbers/painted_10.obj": "objects/stand_numbers/painted_10.obj",
+"ua_airfields/stand_numbers/painted_11.obj": "objects/stand_numbers/painted_11.obj",
+"ua_airfields/stand_numbers/painted_12.obj": "objects/stand_numbers/painted_12.obj",
+"ua_airfields/stand_numbers/painted_13.obj": "objects/stand_numbers/painted_13.obj",
+"ua_airfields/stand_numbers/painted_14.obj": "objects/stand_numbers/painted_14.obj",
+"ua_airfields/stand_numbers/painted_15.obj": "objects/stand_numbers/painted_15.obj",
+"ua_airfields/stand_numbers/painted_16.obj": "objects/stand_numbers/painted_16.obj",
+"ua_airfields/stand_numbers/painted_17.obj": "objects/stand_numbers/painted_17.obj",
+"ua_airfields/stand_numbers/painted_18.obj": "objects/stand_numbers/painted_18.obj",
+"ua_airfields/stand_numbers/painted_19.obj": "objects/stand_numbers/painted_19.obj",
+"ua_airfields/stand_numbers/painted_20.obj": "objects/stand_numbers/painted_20.obj",
+"ua_airfields/stand_numbers/painted_large_01.obj": "objects/stand_numbers/painted_large_01.obj",
+"ua_airfields/stand_numbers/painted_large_02.obj": "objects/stand_numbers/painted_large_02.obj",
+"ua_airfields/stand_numbers/painted_large_03.obj": "objects/stand_numbers/painted_large_03.obj",
+"ua_airfields/stand_numbers/painted_large_04.obj": "objects/stand_numbers/painted_large_04.obj",
+"ua_airfields/stand_numbers/painted_large_05.obj": "objects/stand_numbers/painted_large_05.obj",
+"ua_airfields/stand_numbers/painted_large_06.obj": "objects/stand_numbers/painted_large_06.obj",
+"ua_airfields/stand_numbers/painted_large_07.obj": "objects/stand_numbers/painted_large_07.obj",
+"ua_airfields/stand_numbers/painted_large_08.obj": "objects/stand_numbers/painted_large_08.obj",
+"ua_airfields/stand_numbers/painted_large_09.obj": "objects/stand_numbers/painted_large_09.obj",
+"ua_airfields/stand_numbers/painted_large_10.obj": "objects/stand_numbers/painted_large_10.obj",
+"ua_airfields/stand_numbers/painted_large_11.obj": "objects/stand_numbers/painted_large_11.obj",
+"ua_airfields/stand_numbers/painted_large_12.obj": "objects/stand_numbers/painted_large_12.obj",
+"ua_airfields/stand_numbers/painted_large_13.obj": "objects/stand_numbers/painted_large_13.obj",
+"ua_airfields/stand_numbers/painted_large_14.obj": "objects/stand_numbers/painted_large_14.obj",
+"ua_airfields/stand_numbers/painted_large_15.obj": "objects/stand_numbers/painted_large_15.obj",
+"ua_airfields/stand_numbers/painted_large_16.obj": "objects/stand_numbers/painted_large_16.obj",
+"ua_airfields/stand_numbers/painted_large_17.obj": "objects/stand_numbers/painted_large_17.obj",
+"ua_airfields/stand_numbers/painted_large_18.obj": "objects/stand_numbers/painted_large_18.obj",
+"ua_airfields/stand_numbers/painted_large_19.obj": "objects/stand_numbers/painted_large_19.obj",
+"ua_airfields/stand_numbers/painted_large_20.obj": "objects/stand_numbers/painted_large_20.obj",
+"ua_airfields/vehicles/aa60_red.obj": "objects/vehicles/aa60_red.obj",
+"ua_airfields/vehicles/aa8_red.obj": "objects/vehicles/aa8_red.obj",
+"ua_airfields/vehicles/ac40_khaki.obj": "objects/vehicles/ac40_khaki.obj",
+"ua_airfields/vehicles/ac40_red.obj": "objects/vehicles/ac40_red.obj",
+"ua_airfields/vehicles/ac40_ural_khaki.obj": "objects/vehicles/ac40_ural_khaki.obj",
+"ua_airfields/vehicles/ac40_ural_red.obj": "objects/vehicles/ac40_ural_red.obj",
+"ua_airfields/vehicles/air_defence_armour/brdm2_khaki.obj": "objects/vehicles/brdm2_khaki.obj",
+"ua_airfields/vehicles/air_defence_armour/btr70_khaki.obj": "objects/vehicles/btr70_khaki.obj",
+"ua_airfields/vehicles/air_defence_armour/pr11_empty_khaki.obj": "objects/vehicles/pr11_empty_khaki.obj",
+"ua_airfields/vehicles/air_defence_armour/pr11_loaded_khaki.obj": "objects/vehicles/pr11_loaded_khaki.obj",
+"ua_airfields/vehicles/air_defence_armour/s125_launcher_empty.obj": "objects/vehicles/s125_launcher_empty.obj",
+"ua_airfields/vehicles/air_defence_armour/s125_launcher_loaded.obj": "objects/vehicles/s125_launcher_loaded.obj",
+"ua_airfields/vehicles/air_defence_armour/s75_launcher_empty.obj": "objects/vehicles/s75_launcher_empty.obj",
+"ua_airfields/vehicles/air_defence_armour/s75_launcher_loaded.obj": "objects/vehicles/s75_launcher_loaded.obj",
+"ua_airfields/vehicles/air_defence_armour/zu23_khaki.obj": "objects/vehicles/zu23_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/akzs75_blue.obj": "objects/vehicles/akzs75_blue.obj",
+"ua_airfields/vehicles/aircraft_servicing/akzs75_khaki.obj": "objects/vehicles/akzs75_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/apa5d_green.obj": "objects/vehicles/apa5d_green.obj",
+"ua_airfields/vehicles/aircraft_servicing/apa5d_khaki.obj": "objects/vehicles/apa5d_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/apa80_khaki.obj": "objects/vehicles/apa80_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/apa80_yellow.obj": "objects/vehicles/apa80_yellow.obj",
+"ua_airfields/vehicles/aircraft_servicing/as157_green.obj": "objects/vehicles/as157_green.obj",
+"ua_airfields/vehicles/aircraft_servicing/as157_yellow.obj": "objects/vehicles/as157_yellow.obj",
+"ua_airfields/vehicles/aircraft_servicing/autolift_blue_down.obj": "objects/vehicles/autolift_blue_down.obj",
+"ua_airfields/vehicles/aircraft_servicing/autolift_blue_up.obj": "objects/vehicles/autolift_blue_up.obj",
+"ua_airfields/vehicles/aircraft_servicing/autolift_yellow_down.obj": "objects/vehicles/autolift_yellow_down.obj",
+"ua_airfields/vehicles/aircraft_servicing/autolift_yellow_up.obj": "objects/vehicles/autolift_yellow_up.obj",
+"ua_airfields/vehicles/aircraft_servicing/ump350_hoses_khaki.obj": "objects/vehicles/ump350_hoses_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/ump350_hoses_yellow.obj": "objects/vehicles/ump350_hoses_yellow.obj",
+"ua_airfields/vehicles/aircraft_servicing/ump350_khaki.obj": "objects/vehicles/ump350_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/ump350_yellow.obj": "objects/vehicles/ump350_yellow.obj",
+"ua_airfields/vehicles/aircraft_servicing/upg300_khaki.obj": "objects/vehicles/upg300_khaki.obj",
+"ua_airfields/vehicles/aircraft_servicing/upg300_yellow.obj": "objects/vehicles/upg300_yellow.obj",
+"ua_airfields/vehicles/aircraft_servicing/vz20_khaki.obj": "objects/vehicles/vz20_khaki.obj",
+"ua_airfields/vehicles/airfield_maintenance/de226_orange.obj": "objects/vehicles/de226_orange.obj",
+"ua_airfields/vehicles/airfield_maintenance/de226_yellow.obj": "objects/vehicles/de226_yellow.obj",
+"ua_airfields/vehicles/airfield_maintenance/glider_winch_blue.obj": "objects/vehicles/glider_winch_blue.obj",
+"ua_airfields/vehicles/airfield_maintenance/glider_winch_yellow.obj": "objects/vehicles/glider_winch_yellow.obj",
+"ua_airfields/vehicles/airfield_maintenance/pm130_blue.obj": "objects/vehicles/pm130_blue.obj",
+"ua_airfields/vehicles/airfield_maintenance/pm130_yellow.obj": "objects/vehicles/pm130_yellow.obj",
+"ua_airfields/vehicles/airfield_maintenance/thermal_truck_khaki.obj": "objects/vehicles/thermal_truck_khaki.obj",
+"ua_airfields/vehicles/airfield_maintenance/thermal_truck_orange.obj": "objects/vehicles/thermal_truck_orange.obj",
+"ua_airfields/vehicles/airfield_maintenance/tms65_khaki.obj": "objects/vehicles/tms65_khaki.obj",
+"ua_airfields/vehicles/airfield_maintenance/uaz452_follow_me.obj": "objects/vehicles/uaz452_follow_me.obj",
+"ua_airfields/vehicles/airfield_maintenance/wind_machine_khaki.obj": "objects/vehicles/wind_machine_khaki.obj",
+"ua_airfields/vehicles/airfield_maintenance/wind_machine_yellow.obj": "objects/vehicles/wind_machine_yellow.obj",
+"ua_airfields/vehicles/akzs75_blue.obj": "objects/vehicles/akzs75_blue.obj",
+"ua_airfields/vehicles/akzs75_khaki.obj": "objects/vehicles/akzs75_khaki.obj",
+"ua_airfields/vehicles/ambulift_loading.obj": "objects/vehicles/ambulift_loading.obj",
+"ua_airfields/vehicles/ambulift_raised.obj": "objects/vehicles/ambulift_raised.obj",
+"ua_airfields/vehicles/ambulift_travel.obj": "objects/vehicles/ambulift_travel.obj",
+"ua_airfields/vehicles/apa5d_green.obj": "objects/vehicles/apa5d_green.obj",
+"ua_airfields/vehicles/apa5d_khaki.obj": "objects/vehicles/apa5d_khaki.obj",
+"ua_airfields/vehicles/apa80_khaki.obj": "objects/vehicles/apa80_khaki.obj",
+"ua_airfields/vehicles/apa80_yellow.obj": "objects/vehicles/apa80_yellow.obj",
+"ua_airfields/vehicles/apm90_khaki.obj": "objects/vehicles/apm90_khaki.obj",
+"ua_airfields/vehicles/apm90_orange.obj": "objects/vehicles/apm90_orange.obj",
+"ua_airfields/vehicles/appa4_white.obj": "objects/vehicles/appa4_white.obj",
+"ua_airfields/vehicles/appa4_yellow.obj": "objects/vehicles/appa4_yellow.obj",
+"ua_airfields/vehicles/as157_green.obj": "objects/vehicles/as157_green.obj",
+"ua_airfields/vehicles/as157_yellow.obj": "objects/vehicles/as157_yellow.obj",
+"ua_airfields/vehicles/atmz5_khaki.obj": "objects/vehicles/atmz5_khaki.obj",
+"ua_airfields/vehicles/atmz5_orange.obj": "objects/vehicles/atmz5_orange.obj",
+"ua_airfields/vehicles/atz_civil.obj": "objects/vehicles/atz_civil.obj",
+"ua_airfields/vehicles/atz_khaki.obj": "objects/vehicles/atz_khaki.obj",
+"ua_airfields/vehicles/autolift_blue_down.obj": "objects/vehicles/autolift_blue_down.obj",
+"ua_airfields/vehicles/autolift_blue_up.obj": "objects/vehicles/autolift_blue_up.obj",
+"ua_airfields/vehicles/autolift_yellow_down.obj": "objects/vehicles/autolift_yellow_down.obj",
+"ua_airfields/vehicles/autolift_yellow_up.obj": "objects/vehicles/autolift_yellow_up.obj",
+"ua_airfields/vehicles/belaz7421_yellow.obj": "objects/vehicles/belaz7421_yellow.obj",
+"ua_airfields/vehicles/brdm2_khaki.obj": "objects/vehicles/brdm2_khaki.obj",
+"ua_airfields/vehicles/btr70_khaki.obj": "objects/vehicles/btr70_khaki.obj",
+"ua_airfields/vehicles/buses/laz42021_orange.obj": "objects/vehicles/laz42021_orange.obj",
+"ua_airfields/vehicles/buses/laz42021_white.obj": "objects/vehicles/laz42021_white.obj",
+"ua_airfields/vehicles/buses/laz695_blue.obj": "objects/vehicles/laz695_blue.obj",
+"ua_airfields/vehicles/buses/laz695_red.obj": "objects/vehicles/laz695_red.obj",
+"ua_airfields/vehicles/buses/laz695_yellow.obj": "objects/vehicles/laz695_yellow.obj",
+"ua_airfields/vehicles/buses/liaz677_apron.obj": "objects/vehicles/liaz677_apron.obj",
+"ua_airfields/vehicles/buses/liaz677_red.obj": "objects/vehicles/liaz677_red.obj",
+"ua_airfields/vehicles/buses/liaz677_yellow.obj": "objects/vehicles/liaz677_yellow.obj",
+"ua_airfields/vehicles/buses/paz3205_blue.obj": "objects/vehicles/paz3205_blue.obj",
+"ua_airfields/vehicles/buses/paz3205_green.obj": "objects/vehicles/paz3205_green.obj",
+"ua_airfields/vehicles/cars/gaz67_tent_sand.obj": "objects/vehicles/gaz67_tent_sand.obj",
+"ua_airfields/vehicles/cars/gaz69_tent_green.obj": "objects/vehicles/gaz69_tent_green.obj",
+"ua_airfields/vehicles/cars/gaz69_tent_khaki.obj": "objects/vehicles/gaz69_tent_khaki.obj",
+"ua_airfields/vehicles/cars/gaz69_tent_white.obj": "objects/vehicles/gaz69_tent_white.obj",
+"ua_airfields/vehicles/cars/moskvich_beige.obj": "objects/vehicles/moskvich_beige.obj",
+"ua_airfields/vehicles/cars/moskvich_cherry.obj": "objects/vehicles/moskvich_cherry.obj",
+"ua_airfields/vehicles/cars/moskvich_green.obj": "objects/vehicles/moskvich_green.obj",
+"ua_airfields/vehicles/cars/tavria_blue.obj": "objects/vehicles/tavria_blue.obj",
+"ua_airfields/vehicles/cars/tavria_red.obj": "objects/vehicles/tavria_red.obj",
+"ua_airfields/vehicles/cars/tavria_white.obj": "objects/vehicles/tavria_white.obj",
+"ua_airfields/vehicles/cars/uaz452_blue.obj": "objects/vehicles/uaz452_blue.obj",
+"ua_airfields/vehicles/cars/uaz452_green.obj": "objects/vehicles/uaz452_green.obj",
+"ua_airfields/vehicles/cars/uaz469_green.obj": "objects/vehicles/uaz469_green.obj",
+"ua_airfields/vehicles/cars/uaz469_grey.obj": "objects/vehicles/uaz469_grey.obj",
+"ua_airfields/vehicles/cars/vaz2101_blue.obj": "objects/vehicles/vaz2101_blue.obj",
+"ua_airfields/vehicles/cars/vaz2101_red.obj": "objects/vehicles/vaz2101_red.obj",
+"ua_airfields/vehicles/cars/vaz2101_white.obj": "objects/vehicles/vaz2101_white.obj",
+"ua_airfields/vehicles/cars/volga_black.obj": "objects/vehicles/volga_black.obj",
+"ua_airfields/vehicles/cars/volga_grey.obj": "objects/vehicles/volga_grey.obj",
+"ua_airfields/vehicles/cars/volga_white.obj": "objects/vehicles/volga_white.obj",
+"ua_airfields/vehicles/cars/zaz968_beige.obj": "objects/vehicles/zaz968_beige.obj",
+"ua_airfields/vehicles/cars/zaz968_blue.obj": "objects/vehicles/zaz968_blue.obj",
+"ua_airfields/vehicles/cars/zaz968_orange.obj": "objects/vehicles/zaz968_orange.obj",
+"ua_airfields/vehicles/de226_orange.obj": "objects/vehicles/de226_orange.obj",
+"ua_airfields/vehicles/de226_yellow.obj": "objects/vehicles/de226_yellow.obj",
+"ua_airfields/vehicles/dt75_red.obj": "objects/vehicles/dt75_red.obj",
+"ua_airfields/vehicles/dt75_yellow.obj": "objects/vehicles/dt75_yellow.obj",
+"ua_airfields/vehicles/ep006_orange.obj": "objects/vehicles/ep006_orange.obj",
+"ua_airfields/vehicles/ep006_orange_loaded.obj": "objects/vehicles/ep006_orange_loaded.obj",
+"ua_airfields/vehicles/ep006_yellow.obj": "objects/vehicles/ep006_yellow.obj",
+"ua_airfields/vehicles/ep006_yellow_loaded.obj": "objects/vehicles/ep006_yellow_loaded.obj",
+"ua_airfields/vehicles/fire/aa60_red.obj": "objects/vehicles/aa60_red.obj",
+"ua_airfields/vehicles/fire/aa8_red.obj": "objects/vehicles/aa8_red.obj",
+"ua_airfields/vehicles/fire/ac40_khaki.obj": "objects/vehicles/ac40_khaki.obj",
+"ua_airfields/vehicles/fire/ac40_red.obj": "objects/vehicles/ac40_red.obj",
+"ua_airfields/vehicles/fire/ac40_ural_khaki.obj": "objects/vehicles/ac40_ural_khaki.obj",
+"ua_airfields/vehicles/fire/ac40_ural_red.obj": "objects/vehicles/ac40_ural_red.obj",
+"ua_airfields/vehicles/forklift_lviv_blue.obj": "objects/vehicles/forklift_lviv_blue.obj",
+"ua_airfields/vehicles/forklift_lviv_orange.obj": "objects/vehicles/forklift_lviv_orange.obj",
+"ua_airfields/vehicles/forklift_lviv_yellow.obj": "objects/vehicles/forklift_lviv_yellow.obj",
+"ua_airfields/vehicles/fuel/atmz5_khaki.obj": "objects/vehicles/atmz5_khaki.obj",
+"ua_airfields/vehicles/fuel/atmz5_orange.obj": "objects/vehicles/atmz5_orange.obj",
+"ua_airfields/vehicles/fuel/atz_civil.obj": "objects/vehicles/atz_civil.obj",
+"ua_airfields/vehicles/fuel/atz_khaki.obj": "objects/vehicles/atz_khaki.obj",
+"ua_airfields/vehicles/fuel/mz66_khaki.obj": "objects/vehicles/mz66_khaki.obj",
+"ua_airfields/vehicles/fuel/mz66_orange.obj": "objects/vehicles/mz66_orange.obj",
+"ua_airfields/vehicles/fuel/tz22_khaki.obj": "objects/vehicles/tz22_khaki.obj",
+"ua_airfields/vehicles/fuel/tz22_yellow.obj": "objects/vehicles/tz22_yellow.obj",
+"ua_airfields/vehicles/fuel/tz5_khaki.obj": "objects/vehicles/tz5_khaki.obj",
+"ua_airfields/vehicles/fuel/tz5_yellow.obj": "objects/vehicles/tz5_yellow.obj",
+"ua_airfields/vehicles/fuel/tz60_khaki.obj": "objects/vehicles/tz60_khaki.obj",
+"ua_airfields/vehicles/fuel/tz60_orange.obj": "objects/vehicles/tz60_orange.obj",
+"ua_airfields/vehicles/gaz53_blue.obj": "objects/vehicles/gaz53_blue.obj",
+"ua_airfields/vehicles/gaz53_khaki.obj": "objects/vehicles/gaz53_khaki.obj",
+"ua_airfields/vehicles/gaz66_kung_grey.obj": "objects/vehicles/gaz66_kung_grey.obj",
+"ua_airfields/vehicles/gaz66_kung_khaki.obj": "objects/vehicles/gaz66_kung_khaki.obj",
+"ua_airfields/vehicles/gaz66_tent_khaki.obj": "objects/vehicles/gaz66_tent_khaki.obj",
+"ua_airfields/vehicles/gaz66_truck_khaki.obj": "objects/vehicles/gaz66_truck_khaki.obj",
+"ua_airfields/vehicles/gaz66_truck_orange.obj": "objects/vehicles/gaz66_truck_orange.obj",
+"ua_airfields/vehicles/glider_winch_blue.obj": "objects/vehicles/glider_winch_blue.obj",
+"ua_airfields/vehicles/glider_winch_yellow.obj": "objects/vehicles/glider_winch_yellow.obj",
+"ua_airfields/vehicles/kamaz5320_tent_khaki.obj": "objects/vehicles/kamaz5320_tent_khaki.obj",
+"ua_airfields/vehicles/kamaz5320_tent_orange.obj": "objects/vehicles/kamaz5320_tent_orange.obj",
+"ua_airfields/vehicles/kraz_tug_khaki.obj": "objects/vehicles/kraz_tug_khaki.obj",
+"ua_airfields/vehicles/kraz_tug_yellow.obj": "objects/vehicles/kraz_tug_yellow.obj",
+"ua_airfields/vehicles/kung_box_khaki.obj": "objects/vehicles/kung_box_khaki.obj",
+"ua_airfields/vehicles/kung_ground_grey.obj": "objects/vehicles/kung_ground_grey.obj",
+"ua_airfields/vehicles/kung_ground_khaki.obj": "objects/vehicles/kung_ground_khaki.obj",
+"ua_airfields/vehicles/kung_truck_grey.obj": "objects/vehicles/kung_truck_grey.obj",
+"ua_airfields/vehicles/kung_truck_khaki.obj": "objects/vehicles/kung_truck_khaki.obj",
+"ua_airfields/vehicles/laz42021_orange.obj": "objects/vehicles/laz42021_orange.obj",
+"ua_airfields/vehicles/laz42021_white.obj": "objects/vehicles/laz42021_white.obj",
+"ua_airfields/vehicles/laz695_blue.obj": "objects/vehicles/laz695_blue.obj",
+"ua_airfields/vehicles/laz695_red.obj": "objects/vehicles/laz695_red.obj",
+"ua_airfields/vehicles/laz695_yellow.obj": "objects/vehicles/laz695_yellow.obj",
+"ua_airfields/vehicles/liaz677_apron.obj": "objects/vehicles/liaz677_apron.obj",
+"ua_airfields/vehicles/liaz677_red.obj": "objects/vehicles/liaz677_red.obj",
+"ua_airfields/vehicles/liaz677_yellow.obj": "objects/vehicles/liaz677_yellow.obj",
+"ua_airfields/vehicles/maz537_green.obj": "objects/vehicles/maz537_green.obj",
+"ua_airfields/vehicles/maz537_khaki.obj": "objects/vehicles/maz537_khaki.obj",
+"ua_airfields/vehicles/moskvich_beige.obj": "objects/vehicles/moskvich_beige.obj",
+"ua_airfields/vehicles/moskvich_cherry.obj": "objects/vehicles/moskvich_cherry.obj",
+"ua_airfields/vehicles/moskvich_green.obj": "objects/vehicles/moskvich_green.obj",
+"ua_airfields/vehicles/mtz80_blue.obj": "objects/vehicles/mtz80_blue.obj",
+"ua_airfields/vehicles/mtz80_red.obj": "objects/vehicles/mtz80_red.obj",
+"ua_airfields/vehicles/mz66_khaki.obj": "objects/vehicles/mz66_khaki.obj",
+"ua_airfields/vehicles/mz66_orange.obj": "objects/vehicles/mz66_orange.obj",
+"ua_airfields/vehicles/p15_khaki.obj": "objects/vehicles/p15_khaki.obj",
+"ua_airfields/vehicles/p15_rot_khaki.obj": "objects/vehicles/p15_rot_khaki.obj",
+"ua_airfields/vehicles/p15_travel_khaki.obj": "objects/vehicles/p15_travel_khaki.obj",
+"ua_airfields/vehicles/p18_antenna_green.obj": "objects/vehicles/p18_antenna_green.obj",
+"ua_airfields/vehicles/p18_antenna_khaki.obj": "objects/vehicles/p18_antenna_khaki.obj",
+"ua_airfields/vehicles/p18_antenna_rot_green.obj": "objects/vehicles/p18_antenna_rot_green.obj",
+"ua_airfields/vehicles/p18_antenna_rot_khaki.obj": "objects/vehicles/p18_antenna_rot_khaki.obj",
+"ua_airfields/vehicles/p18_van_green.obj": "objects/vehicles/p18_van_green.obj",
+"ua_airfields/vehicles/p18_van_khaki.obj": "objects/vehicles/p18_van_khaki.obj",
+"ua_airfields/vehicles/p19_green.obj": "objects/vehicles/p19_green.obj",
+"ua_airfields/vehicles/p19_khaki.obj": "objects/vehicles/p19_khaki.obj",
+"ua_airfields/vehicles/p19_rot_green.obj": "objects/vehicles/p19_rot_green.obj",
+"ua_airfields/vehicles/p19_rot_khaki.obj": "objects/vehicles/p19_rot_khaki.obj",
+"ua_airfields/vehicles/p37_green.obj": "objects/vehicles/p37_green.obj",
+"ua_airfields/vehicles/p37_khaki.obj": "objects/vehicles/p37_khaki.obj",
+"ua_airfields/vehicles/p37_rot_green.obj": "objects/vehicles/p37_rot_green.obj",
+"ua_airfields/vehicles/p37_rot_khaki.obj": "objects/vehicles/p37_rot_khaki.obj",
+"ua_airfields/vehicles/passenger/ambulift_loading.obj": "objects/vehicles/ambulift_loading.obj",
+"ua_airfields/vehicles/passenger/ambulift_raised.obj": "objects/vehicles/ambulift_raised.obj",
+"ua_airfields/vehicles/passenger/ambulift_travel.obj": "objects/vehicles/ambulift_travel.obj",
+"ua_airfields/vehicles/passenger/appa4_white.obj": "objects/vehicles/appa4_white.obj",
+"ua_airfields/vehicles/passenger/appa4_yellow.obj": "objects/vehicles/appa4_yellow.obj",
+"ua_airfields/vehicles/passenger/spt114_blue_45.obj": "objects/vehicles/spt114_blue_45.obj",
+"ua_airfields/vehicles/passenger/spt114_blue_54.obj": "objects/vehicles/spt114_blue_54.obj",
+"ua_airfields/vehicles/passenger/spt114_white_45.obj": "objects/vehicles/spt114_white_45.obj",
+"ua_airfields/vehicles/passenger/spt114_white_54.obj": "objects/vehicles/spt114_white_54.obj",
+"ua_airfields/vehicles/passenger/spt154_blue_26.obj": "objects/vehicles/spt154_blue_26.obj",
+"ua_airfields/vehicles/passenger/spt154_blue_33.obj": "objects/vehicles/spt154_blue_33.obj",
+"ua_airfields/vehicles/passenger/spt154_white_26.obj": "objects/vehicles/spt154_white_26.obj",
+"ua_airfields/vehicles/passenger/spt154_white_33.obj": "objects/vehicles/spt154_white_33.obj",
+"ua_airfields/vehicles/passenger/uaz452_airstair.obj": "objects/vehicles/uaz452_airstair.obj",
+"ua_airfields/vehicles/paz3205_blue.obj": "objects/vehicles/paz3205_blue.obj",
+"ua_airfields/vehicles/paz3205_green.obj": "objects/vehicles/paz3205_green.obj",
+"ua_airfields/vehicles/pm130_blue.obj": "objects/vehicles/pm130_blue.obj",
+"ua_airfields/vehicles/pm130_yellow.obj": "objects/vehicles/pm130_yellow.obj",
+"ua_airfields/vehicles/pr11_empty_khaki.obj": "objects/vehicles/pr11_empty_khaki.obj",
+"ua_airfields/vehicles/pr11_loaded_khaki.obj": "objects/vehicles/pr11_loaded_khaki.obj",
+"ua_airfields/vehicles/prv13_green.obj": "objects/vehicles/prv13_green.obj",
+"ua_airfields/vehicles/prv13_khaki.obj": "objects/vehicles/prv13_khaki.obj",
+"ua_airfields/vehicles/prv13_nod_green.obj": "objects/vehicles/prv13_nod_green.obj",
+"ua_airfields/vehicles/prv13_nod_khaki.obj": "objects/vehicles/prv13_nod_khaki.obj",
+"ua_airfields/vehicles/r140_green.obj": "objects/vehicles/r140_green.obj",
+"ua_airfields/vehicles/r140_khaki.obj": "objects/vehicles/r140_khaki.obj",
+"ua_airfields/vehicles/r409_deployed_green.obj": "objects/vehicles/r409_deployed_green.obj",
+"ua_airfields/vehicles/r409_deployed_khaki.obj": "objects/vehicles/r409_deployed_khaki.obj",
+"ua_airfields/vehicles/r409_green.obj": "objects/vehicles/r409_green.obj",
+"ua_airfields/vehicles/r409_khaki.obj": "objects/vehicles/r409_khaki.obj",
+"ua_airfields/vehicles/radars_control/apm90_khaki.obj": "objects/vehicles/apm90_khaki.obj",
+"ua_airfields/vehicles/radars_control/apm90_khaki_lit.obj": "objects/vehicles/apm90_khaki_lit.obj",
+"ua_airfields/vehicles/radars_control/apm90_orange.obj": "objects/vehicles/apm90_orange.obj",
+"ua_airfields/vehicles/radars_control/apm90_orange_lit.obj": "objects/vehicles/apm90_orange_lit.obj",
+"ua_airfields/vehicles/radars_control/p15_khaki.obj": "objects/vehicles/p15_khaki.obj",
+"ua_airfields/vehicles/radars_control/p15_rot_khaki.obj": "objects/vehicles/p15_rot_khaki.obj",
+"ua_airfields/vehicles/radars_control/p15_travel_khaki.obj": "objects/vehicles/p15_travel_khaki.obj",
+"ua_airfields/vehicles/radars_control/p18_antenna_green.obj": "objects/vehicles/p18_antenna_green.obj",
+"ua_airfields/vehicles/radars_control/p18_antenna_khaki.obj": "objects/vehicles/p18_antenna_khaki.obj",
+"ua_airfields/vehicles/radars_control/p18_antenna_rot_green.obj": "objects/vehicles/p18_antenna_rot_green.obj",
+"ua_airfields/vehicles/radars_control/p18_antenna_rot_khaki.obj": "objects/vehicles/p18_antenna_rot_khaki.obj",
+"ua_airfields/vehicles/radars_control/p18_van_green.obj": "objects/vehicles/p18_van_green.obj",
+"ua_airfields/vehicles/radars_control/p18_van_khaki.obj": "objects/vehicles/p18_van_khaki.obj",
+"ua_airfields/vehicles/radars_control/p19_green.obj": "objects/vehicles/p19_green.obj",
+"ua_airfields/vehicles/radars_control/p19_khaki.obj": "objects/vehicles/p19_khaki.obj",
+"ua_airfields/vehicles/radars_control/p19_rot_green.obj": "objects/vehicles/p19_rot_green.obj",
+"ua_airfields/vehicles/radars_control/p19_rot_khaki.obj": "objects/vehicles/p19_rot_khaki.obj",
+"ua_airfields/vehicles/radars_control/p37_green.obj": "objects/vehicles/p37_green.obj",
+"ua_airfields/vehicles/radars_control/p37_khaki.obj": "objects/vehicles/p37_khaki.obj",
+"ua_airfields/vehicles/radars_control/p37_rot_green.obj": "objects/vehicles/p37_rot_green.obj",
+"ua_airfields/vehicles/radars_control/p37_rot_khaki.obj": "objects/vehicles/p37_rot_khaki.obj",
+"ua_airfields/vehicles/radars_control/prv13_green.obj": "objects/vehicles/prv13_green.obj",
+"ua_airfields/vehicles/radars_control/prv13_khaki.obj": "objects/vehicles/prv13_khaki.obj",
+"ua_airfields/vehicles/radars_control/prv13_nod_green.obj": "objects/vehicles/prv13_nod_green.obj",
+"ua_airfields/vehicles/radars_control/prv13_nod_khaki.obj": "objects/vehicles/prv13_nod_khaki.obj",
+"ua_airfields/vehicles/radars_control/r140_green.obj": "objects/vehicles/r140_green.obj",
+"ua_airfields/vehicles/radars_control/r140_khaki.obj": "objects/vehicles/r140_khaki.obj",
+"ua_airfields/vehicles/radars_control/r409_deployed_green.obj": "objects/vehicles/r409_deployed_green.obj",
+"ua_airfields/vehicles/radars_control/r409_deployed_khaki.obj": "objects/vehicles/r409_deployed_khaki.obj",
+"ua_airfields/vehicles/radars_control/r409_green.obj": "objects/vehicles/r409_green.obj",
+"ua_airfields/vehicles/radars_control/r409_khaki.obj": "objects/vehicles/r409_khaki.obj",
+"ua_airfields/vehicles/radars_control/rsp10_green.obj": "objects/vehicles/rsp10_green.obj",
+"ua_airfields/vehicles/radars_control/rsp10_khaki.obj": "objects/vehicles/rsp10_khaki.obj",
+"ua_airfields/vehicles/radars_control/rsp6_camo.obj": "objects/vehicles/rsp6_camo.obj",
+"ua_airfields/vehicles/radars_control/rsp6_checker.obj": "objects/vehicles/rsp6_checker.obj",
+"ua_airfields/vehicles/radars_control/rsp6_comms_camo.obj": "objects/vehicles/rsp6_comms_camo.obj",
+"ua_airfields/vehicles/radars_control/rsp6_comms_checker.obj": "objects/vehicles/rsp6_comms_checker.obj",
+"ua_airfields/vehicles/radars_control/rsp6_comms_khaki.obj": "objects/vehicles/rsp6_comms_khaki.obj",
+"ua_airfields/vehicles/radars_control/rsp6_khaki.obj": "objects/vehicles/rsp6_khaki.obj",
+"ua_airfields/vehicles/radars_control/rsp6_rot_camo.obj": "objects/vehicles/rsp6_rot_camo.obj",
+"ua_airfields/vehicles/radars_control/rsp6_rot_checker.obj": "objects/vehicles/rsp6_rot_checker.obj",
+"ua_airfields/vehicles/radars_control/rsp6_rot_khaki.obj": "objects/vehicles/rsp6_rot_khaki.obj",
+"ua_airfields/vehicles/radars_control/skp11_checker.obj": "objects/vehicles/skp11_checker.obj",
+"ua_airfields/vehicles/radars_control/skp11_stripes.obj": "objects/vehicles/skp11_stripes.obj",
+"ua_airfields/vehicles/radars_control/snr125_green.obj": "objects/vehicles/snr125_green.obj",
+"ua_airfields/vehicles/radars_control/snr125_khaki.obj": "objects/vehicles/snr125_khaki.obj",
+"ua_airfields/vehicles/radars_control/ural_command_post_deployed_green.obj": "objects/vehicles/ural_command_post_deployed_green.obj",
+"ua_airfields/vehicles/radars_control/ural_command_post_deployed_khaki.obj": "objects/vehicles/ural_command_post_deployed_khaki.obj",
+"ua_airfields/vehicles/radars_control/ural_command_post_green.obj": "objects/vehicles/ural_command_post_green.obj",
+"ua_airfields/vehicles/radars_control/ural_command_post_khaki.obj": "objects/vehicles/ural_command_post_khaki.obj",
+"ua_airfields/vehicles/rsp10_green.obj": "objects/vehicles/rsp10_green.obj",
+"ua_airfields/vehicles/rsp10_khaki.obj": "objects/vehicles/rsp10_khaki.obj",
+"ua_airfields/vehicles/rsp6_camo.obj": "objects/vehicles/rsp6_camo.obj",
+"ua_airfields/vehicles/rsp6_checker.obj": "objects/vehicles/rsp6_checker.obj",
+"ua_airfields/vehicles/rsp6_comms_camo.obj": "objects/vehicles/rsp6_comms_camo.obj",
+"ua_airfields/vehicles/rsp6_comms_checker.obj": "objects/vehicles/rsp6_comms_checker.obj",
+"ua_airfields/vehicles/rsp6_comms_khaki.obj": "objects/vehicles/rsp6_comms_khaki.obj",
+"ua_airfields/vehicles/rsp6_khaki.obj": "objects/vehicles/rsp6_khaki.obj",
+"ua_airfields/vehicles/rsp6_rot_camo.obj": "objects/vehicles/rsp6_rot_camo.obj",
+"ua_airfields/vehicles/rsp6_rot_checker.obj": "objects/vehicles/rsp6_rot_checker.obj",
+"ua_airfields/vehicles/rsp6_rot_khaki.obj": "objects/vehicles/rsp6_rot_khaki.obj",
+"ua_airfields/vehicles/s125_launcher_empty.obj": "objects/vehicles/s125_launcher_empty.obj",
+"ua_airfields/vehicles/s125_launcher_loaded.obj": "objects/vehicles/s125_launcher_loaded.obj",
+"ua_airfields/vehicles/s75_launcher_empty.obj": "objects/vehicles/s75_launcher_empty.obj",
+"ua_airfields/vehicles/s75_launcher_loaded.obj": "objects/vehicles/s75_launcher_loaded.obj",
+"ua_airfields/vehicles/skp11_checker.obj": "objects/vehicles/skp11_checker.obj",
+"ua_airfields/vehicles/skp11_stripes.obj": "objects/vehicles/skp11_stripes.obj",
+"ua_airfields/vehicles/snr125_green.obj": "objects/vehicles/snr125_green.obj",
+"ua_airfields/vehicles/snr125_khaki.obj": "objects/vehicles/snr125_khaki.obj",
+"ua_airfields/vehicles/spt114_blue_45.obj": "objects/vehicles/spt114_blue_45.obj",
+"ua_airfields/vehicles/spt114_blue_54.obj": "objects/vehicles/spt114_blue_54.obj",
+"ua_airfields/vehicles/spt114_white_45.obj": "objects/vehicles/spt114_white_45.obj",
+"ua_airfields/vehicles/spt114_white_54.obj": "objects/vehicles/spt114_white_54.obj",
+"ua_airfields/vehicles/spt154_blue_26.obj": "objects/vehicles/spt154_blue_26.obj",
+"ua_airfields/vehicles/spt154_blue_33.obj": "objects/vehicles/spt154_blue_33.obj",
+"ua_airfields/vehicles/spt154_white_26.obj": "objects/vehicles/spt154_white_26.obj",
+"ua_airfields/vehicles/spt154_white_33.obj": "objects/vehicles/spt154_white_33.obj",
+"ua_airfields/vehicles/t16_blue.obj": "objects/vehicles/t16_blue.obj",
+"ua_airfields/vehicles/t16_red.obj": "objects/vehicles/t16_red.obj",
+"ua_airfields/vehicles/tavria_blue.obj": "objects/vehicles/tavria_blue.obj",
+"ua_airfields/vehicles/tavria_red.obj": "objects/vehicles/tavria_red.obj",
+"ua_airfields/vehicles/tavria_white.obj": "objects/vehicles/tavria_white.obj",
+"ua_airfields/vehicles/thermal_truck_khaki.obj": "objects/vehicles/thermal_truck_khaki.obj",
+"ua_airfields/vehicles/thermal_truck_orange.obj": "objects/vehicles/thermal_truck_orange.obj",
+"ua_airfields/vehicles/tms65_khaki.obj": "objects/vehicles/tms65_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/dt75_red.obj": "objects/vehicles/dt75_red.obj",
+"ua_airfields/vehicles/trucks_tractors/dt75_yellow.obj": "objects/vehicles/dt75_yellow.obj",
+"ua_airfields/vehicles/trucks_tractors/forklift_lviv_blue.obj": "objects/vehicles/forklift_lviv_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/forklift_lviv_orange.obj": "objects/vehicles/forklift_lviv_orange.obj",
+"ua_airfields/vehicles/trucks_tractors/forklift_lviv_yellow.obj": "objects/vehicles/forklift_lviv_yellow.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz51_khaki.obj": "objects/vehicles/gaz51_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz53_blue.obj": "objects/vehicles/gaz53_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz53_khaki.obj": "objects/vehicles/gaz53_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz63_kung_khaki.obj": "objects/vehicles/gaz63_kung_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz66_kung_grey.obj": "objects/vehicles/gaz66_kung_grey.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz66_kung_khaki.obj": "objects/vehicles/gaz66_kung_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz66_tent_khaki.obj": "objects/vehicles/gaz66_tent_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz66_truck_khaki.obj": "objects/vehicles/gaz66_truck_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/gaz66_truck_orange.obj": "objects/vehicles/gaz66_truck_orange.obj",
+"ua_airfields/vehicles/trucks_tractors/kamaz5320_tent_khaki.obj": "objects/vehicles/kamaz5320_tent_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/kamaz5320_tent_orange.obj": "objects/vehicles/kamaz5320_tent_orange.obj",
+"ua_airfields/vehicles/trucks_tractors/kung_box_khaki.obj": "objects/vehicles/kung_box_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/kung_ground_grey.obj": "objects/vehicles/kung_ground_grey.obj",
+"ua_airfields/vehicles/trucks_tractors/kung_ground_khaki.obj": "objects/vehicles/kung_ground_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/kung_truck_grey.obj": "objects/vehicles/kung_truck_grey.obj",
+"ua_airfields/vehicles/trucks_tractors/kung_truck_khaki.obj": "objects/vehicles/kung_truck_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/mtz80_blue.obj": "objects/vehicles/mtz80_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/mtz80_red.obj": "objects/vehicles/mtz80_red.obj",
+"ua_airfields/vehicles/trucks_tractors/t16_blue.obj": "objects/vehicles/t16_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/t16_red.obj": "objects/vehicles/t16_red.obj",
+"ua_airfields/vehicles/trucks_tractors/ural_kung_green.obj": "objects/vehicles/ural_kung_green.obj",
+"ua_airfields/vehicles/trucks_tractors/ural_kung_khaki.obj": "objects/vehicles/ural_kung_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/zil130_semitrailer_blue.obj": "objects/vehicles/zil130_semitrailer_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/zil131_kung_green.obj": "objects/vehicles/zil131_kung_green.obj",
+"ua_airfields/vehicles/trucks_tractors/zil131_kung_khaki.obj": "objects/vehicles/zil131_kung_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/zil157_blue.obj": "objects/vehicles/zil157_blue.obj",
+"ua_airfields/vehicles/trucks_tractors/zil157_khaki.obj": "objects/vehicles/zil157_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/zil157_tent_khaki.obj": "objects/vehicles/zil157_tent_khaki.obj",
+"ua_airfields/vehicles/trucks_tractors/zis5_khaki.obj": "objects/vehicles/zis5_khaki.obj",
+"ua_airfields/vehicles/tugs/belaz7421_yellow.obj": "objects/vehicles/belaz7421_yellow.obj",
+"ua_airfields/vehicles/tugs/ep006_orange.obj": "objects/vehicles/ep006_orange.obj",
+"ua_airfields/vehicles/tugs/ep006_orange_loaded.obj": "objects/vehicles/ep006_orange_loaded.obj",
+"ua_airfields/vehicles/tugs/ep006_yellow.obj": "objects/vehicles/ep006_yellow.obj",
+"ua_airfields/vehicles/tugs/ep006_yellow_loaded.obj": "objects/vehicles/ep006_yellow_loaded.obj",
+"ua_airfields/vehicles/tugs/kraz_tug_khaki.obj": "objects/vehicles/kraz_tug_khaki.obj",
+"ua_airfields/vehicles/tugs/kraz_tug_yellow.obj": "objects/vehicles/kraz_tug_yellow.obj",
+"ua_airfields/vehicles/tugs/maz537_green.obj": "objects/vehicles/maz537_green.obj",
+"ua_airfields/vehicles/tugs/maz537_khaki.obj": "objects/vehicles/maz537_khaki.obj",
+"ua_airfields/vehicles/tugs/zil130_tug_blue.obj": "objects/vehicles/zil130_tug_blue.obj",
+"ua_airfields/vehicles/tugs/zil130_tug_yellow.obj": "objects/vehicles/zil130_tug_yellow.obj",
+"ua_airfields/vehicles/tz22_khaki.obj": "objects/vehicles/tz22_khaki.obj",
+"ua_airfields/vehicles/tz22_yellow.obj": "objects/vehicles/tz22_yellow.obj",
+"ua_airfields/vehicles/tz5_khaki.obj": "objects/vehicles/tz5_khaki.obj",
+"ua_airfields/vehicles/tz5_yellow.obj": "objects/vehicles/tz5_yellow.obj",
+"ua_airfields/vehicles/tz60_khaki.obj": "objects/vehicles/tz60_khaki.obj",
+"ua_airfields/vehicles/tz60_orange.obj": "objects/vehicles/tz60_orange.obj",
+"ua_airfields/vehicles/uaz452_airstair.obj": "objects/vehicles/uaz452_airstair.obj",
+"ua_airfields/vehicles/uaz452_blue.obj": "objects/vehicles/uaz452_blue.obj",
+"ua_airfields/vehicles/uaz452_follow_me.obj": "objects/vehicles/uaz452_follow_me.obj",
+"ua_airfields/vehicles/uaz452_green.obj": "objects/vehicles/uaz452_green.obj",
+"ua_airfields/vehicles/uaz469_green.obj": "objects/vehicles/uaz469_green.obj",
+"ua_airfields/vehicles/uaz469_grey.obj": "objects/vehicles/uaz469_grey.obj",
+"ua_airfields/vehicles/ump350_hoses_khaki.obj": "objects/vehicles/ump350_hoses_khaki.obj",
+"ua_airfields/vehicles/ump350_hoses_yellow.obj": "objects/vehicles/ump350_hoses_yellow.obj",
+"ua_airfields/vehicles/ump350_khaki.obj": "objects/vehicles/ump350_khaki.obj",
+"ua_airfields/vehicles/ump350_yellow.obj": "objects/vehicles/ump350_yellow.obj",
+"ua_airfields/vehicles/upg300_khaki.obj": "objects/vehicles/upg300_khaki.obj",
+"ua_airfields/vehicles/upg300_yellow.obj": "objects/vehicles/upg300_yellow.obj",
+"ua_airfields/vehicles/ural_command_post_deployed_green.obj": "objects/vehicles/ural_command_post_deployed_green.obj",
+"ua_airfields/vehicles/ural_command_post_deployed_khaki.obj": "objects/vehicles/ural_command_post_deployed_khaki.obj",
+"ua_airfields/vehicles/ural_command_post_green.obj": "objects/vehicles/ural_command_post_green.obj",
+"ua_airfields/vehicles/ural_command_post_khaki.obj": "objects/vehicles/ural_command_post_khaki.obj",
+"ua_airfields/vehicles/ural_kung_green.obj": "objects/vehicles/ural_kung_green.obj",
+"ua_airfields/vehicles/ural_kung_khaki.obj": "objects/vehicles/ural_kung_khaki.obj",
+"ua_airfields/vehicles/vaz2101_blue.obj": "objects/vehicles/vaz2101_blue.obj",
+"ua_airfields/vehicles/vaz2101_red.obj": "objects/vehicles/vaz2101_red.obj",
+"ua_airfields/vehicles/vaz2101_white.obj": "objects/vehicles/vaz2101_white.obj",
+"ua_airfields/vehicles/volga_black.obj": "objects/vehicles/volga_black.obj",
+"ua_airfields/vehicles/volga_grey.obj": "objects/vehicles/volga_grey.obj",
+"ua_airfields/vehicles/volga_white.obj": "objects/vehicles/volga_white.obj",
+"ua_airfields/vehicles/vz20_khaki.obj": "objects/vehicles/vz20_khaki.obj",
+"ua_airfields/vehicles/wind_machine_khaki.obj": "objects/vehicles/wind_machine_khaki.obj",
+"ua_airfields/vehicles/wind_machine_yellow.obj": "objects/vehicles/wind_machine_yellow.obj",
+"ua_airfields/vehicles/wreck_laz695_red.obj": "objects/vehicles/wreck_laz695_red.obj",
+"ua_airfields/vehicles/wreck_zaz968_blue.obj": "objects/vehicles/wreck_zaz968_blue.obj",
+"ua_airfields/vehicles/wreck_zil157_khaki.obj": "objects/vehicles/wreck_zil157_khaki.obj",
+"ua_airfields/vehicles/wrecks/wreck_gaz51_cab_green.obj": "objects/vehicles/wreck_gaz51_cab_green.obj",
+"ua_airfields/vehicles/wrecks/wreck_gaz69_rust.obj": "objects/vehicles/wreck_gaz69_rust.obj",
+"ua_airfields/vehicles/wrecks/wreck_laz695_red.obj": "objects/vehicles/wreck_laz695_red.obj",
+"ua_airfields/vehicles/wrecks/wreck_luaz967_khaki.obj": "objects/vehicles/wreck_luaz967_khaki.obj",
+"ua_airfields/vehicles/wrecks/wreck_raf2203_white.obj": "objects/vehicles/wreck_raf2203_white.obj",
+"ua_airfields/vehicles/wrecks/wreck_zaz968_blue.obj": "objects/vehicles/wreck_zaz968_blue.obj",
+"ua_airfields/vehicles/wrecks/wreck_zil157_khaki.obj": "objects/vehicles/wreck_zil157_khaki.obj",
+"ua_airfields/vehicles/zaz968_beige.obj": "objects/vehicles/zaz968_beige.obj",
+"ua_airfields/vehicles/zaz968_blue.obj": "objects/vehicles/zaz968_blue.obj",
+"ua_airfields/vehicles/zaz968_orange.obj": "objects/vehicles/zaz968_orange.obj",
+"ua_airfields/vehicles/zil130_semitrailer_blue.obj": "objects/vehicles/zil130_semitrailer_blue.obj",
+"ua_airfields/vehicles/zil130_tug_blue.obj": "objects/vehicles/zil130_tug_blue.obj",
+"ua_airfields/vehicles/zil130_tug_yellow.obj": "objects/vehicles/zil130_tug_yellow.obj",
+"ua_airfields/vehicles/zil131_kung_green.obj": "objects/vehicles/zil131_kung_green.obj",
+"ua_airfields/vehicles/zil131_kung_khaki.obj": "objects/vehicles/zil131_kung_khaki.obj",
+"ua_airfields/vehicles/zil157_blue.obj": "objects/vehicles/zil157_blue.obj",
+"ua_airfields/vehicles/zil157_khaki.obj": "objects/vehicles/zil157_khaki.obj",
+"ua_airfields/vehicles/zil157_tent_khaki.obj": "objects/vehicles/zil157_tent_khaki.obj",
+"ua_airfields/vehicles/zu23_khaki.obj": "objects/vehicles/zu23_khaki.obj",
+"ua_airfields/weather_station/icing_stand.obj": "objects/weather_station/icing_stand.obj",
+"ua_airfields/weather_station/instrument_shelter.obj": "objects/weather_station/instrument_shelter.obj",
+"ua_airfields/weather_station/observer_steps.obj": "objects/weather_station/observer_steps.obj",
+"ua_airfields/weather_station/plot_22x19m.obj": "objects/weather_station/plot_22x19m.obj",
+"ua_airfields/weather_station/plot_26x26m.obj": "objects/weather_station/plot_26x26m.obj",
+"ua_airfields/weather_station/plot_fence_22x19m.obj": "objects/weather_station/plot_fence_22x19m.obj",
+"ua_airfields/weather_station/plot_fence_26x26m.obj": "objects/weather_station/plot_fence_26x26m.obj",
+"ua_airfields/weather_station/pluviograph.obj": "objects/weather_station/pluviograph.obj",
+"ua_airfields/weather_station/rain_gauge.obj": "objects/weather_station/rain_gauge.obj",
+"ua_airfields/weather_station/snow_stake.obj": "objects/weather_station/snow_stake.obj",
+"ua_airfields/weather_station/sunshine_recorder.obj": "objects/weather_station/sunshine_recorder.obj",
+"ua_airfields/weather_station/wind_mast_12m.obj": "objects/weather_station/wind_mast_12m.obj"
+},
+"version": "1.0.2"
+}

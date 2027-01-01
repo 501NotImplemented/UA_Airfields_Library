@@ -29,6 +29,7 @@ TOL = .25                                                                    # �
 CORRECTED = {**{'objects/aircraft/su25_%s.obj' % v: {4: 5.10} for v in ('camo', 'pixel')},      # Су-25: кіль за кресленням, верх 5,10 замість 5,70 м
              **{'objects/aircraft/mi2_%s.obj' % v: {5: 9.56} for v in ('white', 'yellow', 'crimson')},      # Мі-2: плече хвостового гвинта 8,82 замість 8,44 м
              **{'objects/aircraft/an12_%s.obj' % v: {4: 10.53} for v in ('blue', 'grey', 'grey_26', 'red')},      # Ан-12: паспортна висота 10,53 замість 10,12 м
+             'objects/aircraft/wreck_mi8_blue.obj': {2: -8.42},      # Мі-8: справжня довжина носа; у літаючих межі задають лопаті, колеса на місці
              'objects/aircraft/tu95_grey.obj': {2: -24.91, 4: 13.12, 5: 24.01},      # Ту-95МС за кресленням: довший ніс зі штангою, корма, нижчий кіль; колеса на місці
              **{'objects/vehicles/%s.obj' % v: {2: -7.33} for v in ('ac40_ural_khaki ac40_ural_red apa5d_green apa5d_khaki atmz5_khaki atmz5_orange p18_antenna_green p18_antenna_khaki p18_antenna_rot_green p18_antenna_rot_khaki p18_van_green p18_van_khaki tms65_khaki tz5_khaki tz5_yellow ural_command_post_deployed_green ural_command_post_deployed_khaki ural_command_post_green ural_command_post_khaki ural_kung_green ural_kung_khaki').split()},      # Урали за кресленням: передній звис 1,28 замість 1,71 м; колеса на місці
              **{'objects/flying_start/%s%s.obj' % (n, o): b for o in ('', '_old') for n, b in {
