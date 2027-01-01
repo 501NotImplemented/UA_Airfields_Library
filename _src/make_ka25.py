@@ -13,7 +13,7 @@ from scipy.interpolate import PchipInterpolator
 from scipy.spatial import cKDTree
 
 import make_skp11 as Z
-from airframe import Body, Skin, Wing, blade, sdf, smooth, stand
+from airframe import Body, Skin, Wing, blade, dome, sdf, smooth, stand
 from asset_kit import Kit, Mesh, face, made, moved, sheet, turn
 from make_aeroclub import beads, common, tyre
 from make_il38 import aa, ensign, window
@@ -278,7 +278,7 @@ def surf(y, z, o=0.): return hx(H, y, z) + o
 
 def bubble(m, g, s):
     """опукле скло дверей кабіни"""
-    n = 7 if Z.LOW else 26; Y, Q = np.meshgrid(np.linspace(1.65, 2.395, n), np.linspace(2.12, 2.72, n), indexing='ij'); d = sdf(DOOR, Y, Q, .035); k = np.clip(-d / .13, 0, 1); T = [H.tz(y, z) for y, z in zip(Y.ravel(), Q.ravel())]; X = H.pos(Y.ravel(), np.array(T))[:, 0].reshape(Y.shape) + .05 * np.sin(k * math.pi / 2) - .004; P = np.stack([X, Y, Q], -1); N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)); N *= np.where(N[..., :1] < 0, -1, 1); N /= np.linalg.norm(N, axis=2, keepdims=True); f = np.array([s, 1, 1])
+    n = 9 if Z.LOW else 41; Y, Q = np.meshgrid(np.linspace(1.65, 2.395, n), np.linspace(2.12, 2.72, n), indexing='ij'); d = sdf(DOOR, Y, Q, .035); T = [H.tz(y, z) for y, z in zip(Y.ravel(), Q.ravel())]; X = H.pos(Y.ravel(), np.array(T))[:, 0].reshape(Y.shape); i = d < .02; A = lambda y, z: np.stack([y * 0 + 1, y, z, y * y, y * z, z * z, y ** 3, y * y * z, y * z * z, z ** 3], -1); y, z = Y - 2, Q - 2.4; X = A(y, z) @ np.linalg.lstsq(A(y[i], z[i]), X[i], rcond=None)[0]; h = (.745 / (n - 1), .60 / (n - 1)); P = np.stack([X + dome(d, h, .05), Y, Q], -1); N = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)); N *= np.where(N[..., :1] < 0, -1, 1); c = d < -max(h); e = cKDTree(np.stack([Y[c], Q[c]], 1)).query(np.stack([Y[~c], Q[~c]], 1))[1]; N[~c] = N[c][e]; N /= np.linalg.norm(N, axis=2, keepdims=True); P[..., 0] -= .004; f = np.array([s, 1, 1])      # біля краю - нормаль найближчої внутрішньої точки
     for i in range(n - 1):
         for j in range(n - 1):
             I = [(i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)]

@@ -4,7 +4,8 @@
 Зміни: прибрано камуфляж, знаки, номери й написи, ракети в блоках і прилади, спрощено, текстури перепечено, лопаті несного гвинта подовжено до справжнього діаметра 17,3 м; нові камуфляжі, шви, заклепки, знаки України.
 Камуфляжі за фото українських машин (spotters.net.ua), без бортових номерів. Осі: x праворуч, y ніс, z вгору; колеса на z = 0.
 Запуск: 1) python make_mi24.py prep робоча_тека модель.glb   2) blender ... prep_glb.py -- робоча_тека/prep.json
-        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_mi24.py paint робоча_тека [тека виводу]"""
+        3) blender ... aircraft_bake.py -- робоча_тека/cfg.json   4) python make_mi24.py paint робоча_тека [тека виводу]
+        5) python make_mi24_cabin.py тека_виводу - кабіни оператора й пілота, далі fix_inside_out.py і close_holes.py --fix"""
 import os
 import sys
 

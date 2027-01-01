@@ -37,6 +37,17 @@ def soft(d, w=.006):
     return np.clip(.5 + d / w, 0, 1)
 
 
+def dome(d, step, high, free=.0):
+    """гладка опуклість скла: d - відстань до краю на рівній сітці (усередині від'ємна), step - крок сітки, м; на краю 0, посередині high. Плівка сталого тиску: без гребенів, тож відбиття не мнуться"""
+    from scipy.sparse import coo_matrix, diags
+    from scipy.sparse.linalg import spsolve
+    k = -np.ones(d.shape, int); i, j = np.nonzero(d < free); k[i, j] = np.arange(len(i)); (a, b), n = step, len(i); R, C, W, D = [], [], [], np.zeros(n)
+    for u, v, h in ((1, 0, a), (-1, 0, a), (0, 1, b), (0, -1, b)):
+        q = np.stack([i + u, j + v]); ok = (q >= 0).all(0) & (q[0] < d.shape[0]) & (q[1] < d.shape[1]); t = np.full(n, -1); e = np.ones(n); t[ok] = k[q[0][ok], q[1][ok]]; o = ok & (t < 0); e[o] = np.clip((d[i, j][o] - free) / (d[i, j][o] - d[q[0][o], q[1][o]] - 1e-9), .05, 1)      # край проходить між вузлами
+        w = 1 / h ** 2 / e; D += w; m = t >= 0; R.append(np.flatnonzero(m)); C.append(t[m]); W.append(w[m])
+    u = spsolve((diags(D) - coo_matrix((np.concatenate(W), (np.concatenate(R), np.concatenate(C))), (n, n))).tocsc(), np.ones(n)); H = np.zeros(d.shape); H[i, j] = u / u.max() * high; return H
+
+
 class Skin:
     """фарбувальник однієї ділянки Kit: накопичує колір, шви, заклепки; маски в метрах"""
     def __init__(self, kit, key): self.k, self.key = kit, key; self.rgb, self.rel, self.gl, self.me, self.al = (kit.cut(a, key) for a in (kit.rgb, kit.rel, kit.gloss, kit.metal, kit.alpha))

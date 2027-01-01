@@ -316,8 +316,8 @@ def nosegear(m, s, v):
 
 def blister(m, g, s, v):
     """випукле вікно зсувних дверей кабіни: рама зі скругленням і шибка"""
-    B = HULL[v]; n = 6 if Z.LOW else 19; c = np.array(BF, float); w = np.linspace(0, 1, n); V, U = np.meshgrid(w, w, indexing='ij'); Y, Q = ((1 - U) * (1 - V) * c[1][i] + U * (1 - V) * c[0][i] + U * V * c[3][i] + (1 - U) * V * c[2][i] for i in (0, 1)); e = np.minimum.reduce([U, 1 - U, V, 1 - V])
-    X = np.array([[hx(B, y, z) for y, z in zip(a, b)] for a, b in zip(Y, Q)]) + np.where(e < 1e-6, -.012, .014 + .115 * np.sin(np.clip(e / .42, 0, 1) * math.pi / 2)); P = np.stack([X, Y, Q], -1); N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N *= np.where(N[..., :1] < 0, -1, 1); N /= np.linalg.norm(N, axis=2, keepdims=True); f = np.array([s, 1, 1])
+    B = HULL[v]; n = 7 if Z.LOW else 25; c = np.array(BF, float); w = np.linspace(0, 1, n); V, U = np.meshgrid(w, w, indexing='ij'); Y, Q = ((1 - U) * (1 - V) * c[1][i] + U * (1 - V) * c[0][i] + U * V * c[3][i] + (1 - U) * V * c[2][i] for i in (0, 1)); e = np.minimum.reduce([U, 1 - U, V, 1 - V]); g0 = lambda t: 1 - np.abs(2 * t - 1) ** 2.6; A = lambda y, z: np.stack([y * 0 + 1, y, z, y * y, y * z, z * z, y ** 3, y * y * z, y * z * z, z ** 3], -1)
+    X = np.array([[hx(B, y, z) for y, z in zip(a, b)] for a, b in zip(Y, Q)]); q = A(Y - 2.9, Q - 2.1).reshape(-1, 10); X = (q @ np.linalg.lstsq(q, X.ravel(), rcond=None)[0]).reshape(X.shape) + .014 + .115 * g0(U) * g0(V); P = np.stack([X, Y, Q], -1); N = np.cross(np.gradient(P, axis=1), np.gradient(P, axis=0)); N *= np.where(N[..., :1] < 0, -1, 1); N /= np.linalg.norm(N, axis=2, keepdims=True); P[..., 0] -= np.where(e < 1e-6, .026, 0); f = np.array([s, 1, 1])
     for M, key, o in ((m, 'blis' + ('R' if s > 0 else 'L'), 0.), (g, 'glass', .008)):
         uv = (lambda p: Z.uv(key, (p[1] - 2.28) / 1.28, (p[2] - 1.62) / .92)) if key != 'glass' else (lambda p: Z.uv('glass', .5, min(max((p[2] - 1.62) / .92, .05), .95)))
         for i in range(n - 1):
